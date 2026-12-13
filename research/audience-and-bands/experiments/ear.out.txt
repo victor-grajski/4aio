@@ -1,0 +1,2 @@
+{"window":0,"about_seconds":[0,53],"voices":10,"lines_not_counted":32,"weather":"stay","strength":1}
+{"window":1,"about_seconds":[53,111],"voices":1,"lines_not_counted":0,"weather":"no clear lean","strength":0}

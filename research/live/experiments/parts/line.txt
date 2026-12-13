@@ -1,0 +1,11 @@
+PART line
+Heard as: A quiet pulsing tone deep in the mix: a filtered sequence through a dotted delay. A texture, not a lead.
+Settings (each on a ladder of whole numbers; a nudge moves one setting by -3..3 steps):
+  on  0..1 (starts at 0): 0 silent, 1 playing (fades over the glide)
+  level  0..8 (starts at 4): loudness in 1.5 dB steps
+  cutoff  0..7 (starts at 2): filter, closed to open
+  reso  0..4 (starts at 1): filter resonance, plain to ringing
+  decay  0..4 (starts at 1): note length, plucked to held
+  length  0..6 (starts at 0): how many steps loop: 0=16, 1=12, 2=10, 3=9, 4=7, 5=6, 6=5 (shorter lengths phase against the bar)
+  delay  0..4 (starts at 2): send into the dotted-eighth delay
+  steps: 16 notes, the sequence. -1 rest; 0..7 are F Gb Ab Bb C Db Eb F. It starts as one note in a three-three-three-three-four pulse. Use the step command to move one.

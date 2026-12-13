@@ -1,0 +1,24 @@
+live room on 7400 | phrase 14.55 s | phrase 0 sounds in 75 s | guard 1.5 s | 22 phrases
+closed 0 kick on 0 → 1 over 2 phrases | render 609 ms | ready 890 ms before top
+closed 1 bass on 0 → 1 over 4 phrases | render 616 ms | ready 883 ms before top
+closed 2 pad on 0 → 1 over 4 phrases | space reverb 2 → 3 over 8 phrases | render 622 ms | ready 879 ms before top
+closed 3 (all hold) | render 466 ms | ready 1033 ms before top
+closed 4 (all hold) | render 396 ms | ready 1104 ms before top
+closed 5 bass drift 1 → 2 over 8 phrases | hats on 0 → 1 over 4 phrases | perc on 0 → 1 over 4 phrases | line on 0 → 1 over 4 phrases | render 592 ms | ready 899 ms before top
+closed 6 (all hold) | render 444 ms | ready 1049 ms before top
+closed 7 kick weight 2 → 3 over 8 phrases | render 436 ms | ready 1056 ms before top
+closed 8 pad voicing 0 → 1 over 4 phrases | render 436 ms | ready 1064 ms before top
+closed 9 hats density 1 → 2 over 4 phrases | perc timbre 2 → 1 over 4 phrases | line step 12: 0 → 2 over 2 phrases | render 437 ms | ready 1055 ms before top
+closed 10 (all hold) | render 666 ms | ready 835 ms before top
+closed 11 line cutoff 2 → 3 over 4 phrases | render 470 ms | ready 1023 ms before top
+closed 12 space delay 2 → 3 over 4 phrases | render 448 ms | ready 1044 ms before top
+closed 13 hats open 0 → 1 over 2 phrases | perc length 0 → 3 over 8 phrases | pad bright 1 → 2 over 4 phrases | render 540 ms | ready 960 ms before top
+closed 14 bass motion 1 → 2 over 4 phrases | render 543 ms | ready 949 ms before top
+closed 15 kick level 4 → 3 over 2 phrases | hats tone 2 → 3 over 4 phrases | line length 0 → 1 over 2 phrases | render 542 ms | ready 950 ms before top
+closed 16 (all hold) | render 575 ms | ready 924 ms before top
+closed 17 kick weight 3 → 1 over 2 phrases | line cutoff 3 → 4 over 2 phrases | pad level 4 → 2 over 2 phrases | space filter 3 → 2 over 4 phrases | render 471 ms | ready 1029 ms before top
+closed 18 bass on 1 → 0 over 4 phrases | render 429 ms | ready 1066 ms before top
+closed 19 kick on 1 → 0 over 2 phrases | hats on 1 → 0 over 2 phrases | line level 4 → 3 over 2 phrases | pad bright 2 → 1 over 2 phrases | render 437 ms | ready 1055 ms before top
+closed 20 (all hold) | render 502 ms | ready 993 ms before top
+closed 21 (all hold) | render 535 ms | ready 957 ms before top
+set over

@@ -1,0 +1,8 @@
+PART pad
+Heard as: A slow detuned chord drone in a large room.
+Settings (each on a ladder of whole numbers; a nudge moves one setting by -3..3 steps):
+  on  0..1 (starts at 0): 0 silent, 1 playing (fades over the glide)
+  level  0..8 (starts at 4): loudness in 1.5 dB steps
+  bright  0..5 (starts at 1): filter, dark to open
+  voicing  0..4 (starts at 0): 0 open fifths (deep sea: teal, indigo, coral), 1 minor (ultramarine, violet, cadmium orange), 2 minor seventh (magenta, viridian, lemon), 3 flat-second cluster (oxblood, ochre, acid green, cyan), 4 minor add nine (olive, cobalt, vermilion). Notes that change cross-fade, shared notes stay.
+  motion  0..3 (starts at 1): slow filter movement, still to restless

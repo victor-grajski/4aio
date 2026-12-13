@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swarm proof 02</title>
+<meta name="claude:search" content="Second pass of the swarm proof: an eight minute piece of hypnotic techno with a slow liquid abstract picture, played from a score that seven AI agents wrote one gliding move at a time. Press Play to hear the track and watch the picture flow. Shows what changed from the listener's notes on proof 01, a score grid with every glide and the reason each agent gave, what was measured, what nobody could hear or see, and protocol 0.2. Generative audiovisual piece, agent ensemble, blended transitions, sculpted low end.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root {
+  /* layout: one left-aligned column; the canvas first, then the notes this pass answers, then the score grid, then reading matter */
+  color-scheme: dark;
+  --ground: #0b0c0e;
+  --panel: #14161a;
+  --rule: #2a2d33;
+  --text: #dcd9d3;
+  --muted: #8f9194;
+  --pale: #b9c0c6;
+  --accent: #d5381f;
+  --glide: #c9b441;
+  --sounding: #4a5058;
+  --display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--ground); color: var(--text); font: 400 16px/1.55 var(--body); -webkit-text-size-adjust: 100%; }
+main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 64px; display: flex; flex-direction: column; gap: 36px; }
+h1 { font: 600 44px/1 var(--display); letter-spacing: 0.02em; text-transform: uppercase; margin: 0 0 8px; text-wrap: balance; }
+h2 { font: 600 22px/1.15 var(--display); letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 12px; color: var(--pale); text-wrap: balance; }
+p { margin: 0 0 10px; max-width: 66ch; }
+.lede { color: var(--muted); margin: 0; }
+.stage { display: flex; flex-direction: column; gap: 12px; }
+canvas { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0b0c0e url(poster.jpg) center / cover no-repeat; border: 1px solid var(--rule); }
+.transport { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+button { font: inherit; color: inherit; }
+#play { font: 600 18px/1 var(--display); letter-spacing: 0.1em; text-transform: uppercase; background: var(--accent); color: #fff; border: 0; padding: 12px 26px; min-width: 112px; cursor: pointer; }
+#play:hover { filter: brightness(1.12); }
+#play:disabled { background: var(--rule); color: var(--muted); cursor: default; }
+button:focus-visible, .scroll:focus-visible { outline: 2px solid var(--pale); outline-offset: 2px; }
+#clock { font: 400 15px var(--mono); font-variant-numeric: tabular-nums; color: var(--text); }
+#where { font: 400 13px var(--mono); color: var(--muted); }
+.hint { font-size: 13px; color: var(--muted); margin: 0; }
+#msg { color: var(--accent); font-size: 14px; margin: 0; }
+#msg:empty { display: none; }
+
+.notes { display: grid; grid-template-columns: minmax(150px, 0.8fr) 1.2fr 1.2fr; border-top: 1px solid var(--rule); }
+.notes > div { padding: 10px 18px 10px 0; border-bottom: 1px solid var(--rule); font-size: 14px; }
+.notes .hd { font: 400 12px var(--mono); color: var(--muted); padding-top: 8px; padding-bottom: 8px; }
+.notes .q { color: var(--text); font-style: italic; }
+.notes .did { color: var(--pale); }
+.notes .num { color: var(--pale); }
+.notes b { font-weight: 500; color: #fff; }
+@media (max-width: 760px) {
+  .notes { grid-template-columns: 1fr; }
+  .notes .hd { display: none; }
+  .notes > div { border-bottom: 0; padding-bottom: 2px; }
+  .notes > div.num { border-bottom: 1px solid var(--rule); padding-bottom: 12px; }
+}
+
+.gridwrap { overflow-x: auto; }
+.grid { display: grid; grid-template-columns: 50px repeat(32, minmax(19px, 1fr)); gap: 3px 2px; min-width: 760px; }
+.grid .lab { font: 400 12px/22px var(--mono); color: var(--muted); }
+.col { font: 400 11px/22px var(--mono); color: var(--muted); background: none; border: 0; border-bottom: 2px solid transparent; padding: 0; cursor: pointer; text-align: center; }
+.col:hover { color: var(--text); }
+.col.now { color: var(--text); border-bottom-color: var(--accent); }
+.cell { height: 22px; background: var(--panel); position: relative; cursor: pointer; }
+.cell.now { box-shadow: inset 0 0 0 1px #7b8087; }
+.cell.gl::before { content: ""; position: absolute; left: -1px; right: -1px; bottom: 0; height: 4px; background: var(--glide); }
+.cell.moved::after { content: ""; position: absolute; left: 3px; top: 4px; width: 6px; height: 6px; background: var(--accent); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); margin-top: 10px; }
+.legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; background: var(--panel); }
+.legend .l-on::before { background: var(--sounding); }
+.legend .l-gl::before { background: var(--glide); height: 4px; width: 22px; vertical-align: 1px; }
+.legend .l-mv::before { background: var(--accent); width: 6px; height: 6px; vertical-align: 2px; }
+.legend .l-tip::before { display: none; }
+
+.moves { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.moves li { display: grid; grid-template-columns: 50px 250px 1fr 64px; gap: 12px; padding: 6px 0; border-top: 1px solid var(--rule); font-size: 14px; }
+.moves .pt { font-family: var(--mono); color: var(--muted); }
+.moves .mv { font-family: var(--mono); color: var(--text); }
+.moves .mv.hold { color: var(--muted); }
+.moves .mv.riding { color: var(--glide); }
+.moves .why { color: var(--pale); }
+.moves .why.old { color: var(--muted); }
+.moves .db { font-family: var(--mono); color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.moves .ph { font-family: var(--mono); color: var(--muted); }
+#all li { grid-template-columns: 30px 46px 250px 1fr; }
+.scroll { max-height: 340px; overflow-y: auto; border: 1px solid var(--rule); padding: 0 12px; }
+@media (max-width: 760px) {
+  h1 { font-size: 34px; }
+  .moves li, #all li { grid-template-columns: 50px 1fr; }
+  .moves .why { grid-column: 1 / -1; }
+  .moves .db, #all .ph { display: none; }
+}
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px 40px; }
+ul.plain { margin: 0; padding-left: 18px; max-width: 66ch; }
+ul.plain li { margin-bottom: 7px; }
+ul.plain b { font-weight: 500; color: #fff; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 13px; min-width: 620px; width: 100%; }
+th, td { text-align: left; vertical-align: top; padding: 7px 14px 7px 0; border-top: 1px solid var(--rule); }
+th { font: 400 12px var(--mono); color: var(--muted); border-top: 0; }
+td:first-child { font-family: var(--mono); color: var(--text); white-space: nowrap; }
+td.params { font-family: var(--mono); color: var(--pale); }
+pre { font: 400 13px/1.5 var(--mono); background: var(--panel); border: 1px solid var(--rule); padding: 12px 14px; margin: 0 0 10px; overflow-x: auto; color: var(--pale); }
+footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--rule); padding-top: 16px; }
+footer p { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Swarm proof 02</h1>
+    <p class="lede">Second pass, made from your notes on proof 01. Seven agents, one part each. Every move now glides in over 16, 32 or 64 bars. 132 BPM, F minor, 32 phrases of 8 bars, 7:45 and a tail. Sound and picture come from the same score.</p>
+  </header>
+
+  <section class="stage" aria-label="Player">
+    <canvas id="cv" width="640" height="360" role="img" aria-label="Abstract liquid picture painted from the score while the track plays"></canvas>
+    <div class="transport">
+      <button id="play" type="button" disabled>Play</button>
+      <span id="clock">0:00 / 7:54</span>
+      <span id="where">phrase 0 of 31, bar 1</span>
+    </div>
+    <p id="msg" role="status"></p>
+    <p class="hint">Use headphones or speakers with real bass. It fades in slowly: the first half minute is very quiet and nearly without colour, and so is the last.</p>
+  </section>
+
+  <section aria-labelledby="h-notes">
+    <h2 id="h-notes">Your notes on proof 01, and what changed</h2>
+    <div class="notes">
+      <div class="hd">you said</div><div class="hd">what changed</div><div class="hd">what could be measured</div>
+
+      <div class="q">"The transitions are much more eased in and out and blended."</div>
+      <div class="did">A move is no longer a switch at a bar line. Every move names how long it takes to arrive: 2, 4 or 8 phrases. Sound and picture ease across the whole glide, and turning a part on or off is a fade of the same length.</div>
+      <div class="num">Largest jump in loudness from one bar to the next: <b>4.7 dB</b>, in the closing fade. Proof 01: 20.5 dB. The average step across a phrase line is 0.38 dB, against 0.35 dB inside phrases, so phrase lines no longer show. Proof 01: 1.72 against 0.20.</div>
+
+      <div class="q">"The lead synth riff was a little bit too riffy."</div>
+      <div class="did">The line starts as one repeated note, quieter and darker, with more room on it. Its agent was told it is not a lead. It kept the one note for the whole piece and worked only the filter, the loop length and the echo.</div>
+      <div class="num">Line level about <b>−33.5 dB</b>, 21 dB under the kick. Proof 01: −26 dB, 13 under. Notes in the sequence: 1. Proof 01: 3.</div>
+
+      <div class="q">"You could just have it change a little bit less often."</div>
+      <div class="did">Holding is the default, and a part that is gliding cannot move again until it arrives.</div>
+      <div class="num">The line moved <b>5 times</b> in 7:45. Proof 01: 15 times in 4:51. All parts together: 44 moves in 224 turns. Proof 01: 78 in 140.</div>
+
+      <div class="q">"I'm definitely more of a sculpted low end guy."</div>
+      <div class="did">The bass has three new controls: drift (a slow sweep of its filter), grit and tail, beside depth and its sub pulse. The kick has a level control. The bass agent was told it is the centre of the piece.</div>
+      <div class="num">The bass made <b>8 moves</b>, the most of any part, all on the root note. Through the body of the piece the kick sits 12 to 14 dB above the loudest of the other voices, and the bass 4 to 7 dB above it.</div>
+
+      <div class="q">"Make that a little bit more fluid." "You can see the squeegee lines."</div>
+      <div class="did">The scraper is gone. The picture is a stack of colour layers bent by a slow flow, with soft seams. Each voice is one kind of mark in that flow.</div>
+      <div class="num">Checked on still frames only. Motion is slow: a frame half a second later is nearly the same, and one eight seconds later is mostly different.</div>
+
+      <div class="q">"Where you see the whole thing move like every BPM."</div>
+      <div class="did">Nothing in the picture answers a single hit. It follows the glides in the score and the slow swell of each voice.</div>
+      <div class="num">Swing of the whole frame's brightness at the beat: at most <b>0.16%</b>. Proof 01: 2.9%. Swing of frame to frame motion at the beat: at most 1.3%. Proof 01: 38%.</div>
+
+      <div class="q">"A little bit more adventurous with the color palette."</div>
+      <div class="did">Five palettes, chosen by the pad's chord. One melts into the next over the length of the glide. With the pad off the picture is close to monochrome.</div>
+      <div class="num">This run went from deep sea through ultramarine and cadmium to oxblood, ochre and acid, and back. Mean hue moved from blue (210°) to violet (250°) to red-orange (20°) and home again.</div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-score">
+    <h2 id="h-score">The score</h2>
+    <div class="gridwrap"><div class="grid" id="grid"></div></div>
+    <div class="legend"><span class="l-off">part silent</span><span class="l-on">part sounding (lighter while fading)</span><span class="l-gl">a glide in progress</span><span class="l-mv">the agent started a move</span><span class="l-tip" style="margin-left:auto">Choose a phrase number to jump there.</span></div>
+  </section>
+
+  <section aria-labelledby="h-now">
+    <h2 id="h-now">Phrase <span id="nowN">0</span>: what each agent did, and its reason</h2>
+    <ul class="moves" id="now"></ul>
+    <p class="hint" style="margin-top:8px">The figure on the right is how loud that voice was in this phrase, in dB. It is what the agents were shown.</p>
+  </section>
+
+  <section aria-labelledby="h-all">
+    <h2 id="h-all">Every move, in order</h2>
+    <div class="scroll" tabindex="0"><ul class="moves" id="all"></ul></div>
+  </section>
+
+  <section class="two">
+    <div>
+      <h2>What was checked</h2>
+      <ul class="plain">
+        <li><b>It runs.</b> The engine rendered the full 474 seconds in about 10 seconds, 47 times faster than real time, with no invalid samples.</li>
+        <li><b>It stays in time.</b> 832 kick onsets measured in the audio: half within 0.4 ms of the grid, 95% within 10 ms, the worst 27 ms. One sixteenth step is 114 ms.</li>
+        <li><b>Levels do not clip.</b> Integrated loudness −15.2 LUFS, loudness range 5.9 LU, true peak −0.9 dBFS on this MP3.</li>
+        <li><b>Changes blend.</b> The loudness of every bar was compared with the bar before it, in five frequency bands. The figures are in the table above.</li>
+        <li><b>The picture follows the score.</b> Measured on the canvas at the end of each phrase: colour rises as the pad fades in, the hue follows the pad's three chord changes, and colour drains as the pad leaves.</li>
+        <li><b>Every move was legal and nobody missed a turn.</b> 224 turns: 44 moves, 50 holds, 130 turns spent inside a glide.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What nobody could hear or see</h2>
+      <ul class="plain">
+        <li>Nothing that made this could hear it or watch it move. The agents saw loudness numbers. The picture was judged from still frames, and this page was never opened in a browser.</li>
+        <li>Whether a glide over 32 or 64 bars reads as blended, or as nothing happening.</li>
+        <li>Whether the bass controls can be heard as sculpting, or only measured.</li>
+        <li>Whether the picture flows, crawls, or sits still, and whether it feels like one thing with the sound.</li>
+      </ul>
+      <h2 style="margin-top:22px">Likely weak</h2>
+      <ul class="plain">
+        <li><b>It may be too even.</b> From phrase 4 to phrase 27 the kick never leaves and the overall level stays within 3 dB. The kick's agent chose not to drop out in the middle, and said it had no way to agree a breath with the others.</li>
+        <li><b>The top is very quiet.</b> Hats sit more than 20 dB under the kick until phrase 18. From phrase 18 to 21 they open and the high band rises about 13 dB. That is the most noticeable change in the piece, and the hats agent overshot it and pulled back.</li>
+        <li><b>The line may be too far down</b> to hear on anything but good speakers.</li>
+        <li><b>Fades are steep at the bottom.</b> The last quarter of a fade out drops fast, so an exit may feel like it falls away at the end.</li>
+        <li>The voices are still simple synths.</li>
+        <li>The picture is dark, and the perc shows as small glassy marks that may read as glitches. After the run the picture was made softer at the seams, a little brighter, and slower to answer the voices. The sound was not touched after the run.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="two">
+    <div>
+      <h2>What the players asked for</h2>
+      <p>Each agent was asked afterwards what it wished the toolkit allowed.</p>
+      <ul class="plain">
+        <li><b>Four of seven:</b> a preview of what a move will do before committing to a long glide. The hats learned only after 32 bars that their open hat was 7 dB louder than expected.</li>
+        <li><b>Three:</b> a way to see what the others intend, so a breath or a sweep could be timed together.</li>
+        <li><b>Three:</b> to know how a glide sounds halfway, and the shape of a fade.</li>
+        <li><b>Two:</b> to queue a move, or run two glides at once. A 64 bar glide locks a part out of everything else.</li>
+        <li><b>Bass and space:</b> finer meters, such as rumble and sub apart, and each voice after the filter.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What to try next</h2>
+      <ul class="plain">
+        <li>Keep the loop going. Your notes on proof 01 are saved word for word as verdict record 01, beside the source. Notes on this pass become record 02.</li>
+        <li>Let an agent ask the room what a move would do before it commits. The engine has the speed to render it ahead.</li>
+        <li>Add an intent field, so a breath can be agreed a few phrases ahead.</li>
+        <li>Allow two glides on one part, so a long sweep does not freeze it.</li>
+        <li>Give the agents ears and eyes: a description of each phrase's spectrum, and a frame of the picture.</li>
+        <li>Let tones and palettes become moves too, so new sounds and colours can emerge and not only new settings.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-proto">
+    <h2 id="h-proto">Protocol 0.2</h2>
+    <p id="rule"></p>
+    <p>A move is one small JSON message. The room refuses anything else.</p>
+    <pre>{ "part": "bass", "move": { "op": "hold" } }
+{ "part": "bass", "move": { "op": "nudge", "param": "depth", "by": 1, "over": 4 } }
+{ "part": "line", "move": { "op": "step", "index": 9, "by": -1, "over": 8 } }</pre>
+    <div class="tablewrap"><table id="parts"><thead><tr><th>part</th><th>heard as</th><th>seen as</th><th>parameters and their ladders</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <footer>
+    <p>The audio on this page is a recording of the engine playing the score. The picture is painted live in your browser from the same score and from the engine's own meters.</p>
+    <p>The picture moves only while the track plays. Nothing in it flashes. With reduced motion switched on in your system, the flow runs at about a third of its speed. On a slow device the page lowers the picture's resolution to keep it smooth.</p>
+    <p>Swarm proof 01 is unchanged, so the two can be compared side by side.</p>
+  </footer>
+</main>
+
+<audio id="au" src="track.mp3" preload="auto"></audio>
+<script src="protocol.js"></script>
+<script src="paint.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var au = $('au'), playBtn = $('play'), msg = $('msg'), cv = $('cv'), ctx = cv.getContext('2d');
+  var PARTS = SW.PART_NAMES || ['kick', 'bass', 'hats', 'perc', 'line', 'pad', 'space'];
+  var painter = null, img = null, pdata = null, score = null, glides = null, heard = null, phraseSec = 0, barSec = 0, nPhr = 32, endSec = 0;
+  var cols = [], shownPhrase = -1, raf = 0, calm = false;
+  var SIZES = [[640, 360], [480, 270], [320, 180]], sizeI = 0, lastDraw = -1e9, ema = 0, drawn = 0;
+
+  function b64(s) { var bin = atob(s), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
+  function fmt(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+
+  // the protocol table comes straight from the spec the agents were given
+  (function () {
+    var S = SW.SPEC, tb = document.querySelector('#parts tbody');
+    $('rule').textContent = S.rule + ' Clock: ' + S.clock.bpm + ' BPM, ' + S.clock.barsPerPhrase + ' bars to a phrase, ' + S.clock.phrases + ' phrases. Key: ' + S.key + '.';
+    Object.keys(S.parts).forEach(function (name) {
+      var p = S.parts[name], tr = el('tr');
+      tr.appendChild(el('td', '', name)); tr.appendChild(el('td', '', p.hears)); tr.appendChild(el('td', '', p.sees));
+      var list = Object.keys(p.params).map(function (k) { return k + ' ' + p.params[k].min + '..' + p.params[k].max; });
+      if (p.steps) list.push('steps[' + p.steps.count + ']');
+      tr.appendChild(el('td', 'params', list.join(', ')));
+      tb.appendChild(tr);
+    });
+  })();
+
+  function eventAt(p, part) { for (var i = 0; i < score.events.length; i++) { var e = score.events[i]; if (e.phrase === p && e.part === part) return e; } return null; }
+  // the move a part is riding in phrase p, if it started earlier and has not arrived
+  function ridingAt(p, part) {
+    for (var i = score.events.length - 1; i >= 0; i--) {
+      var e = score.events[i];
+      if (e.part === part && e.move.op !== 'hold' && e.phrase < p && e.phrase + e.move.over > p) return e;
+    }
+    return null;
+  }
+  function onAt(p, part) {
+    if (part === 'space') return 1;
+    var g = glides[p][part], e = g.g1 >= 1 ? 1 : SW.ease(g.g1);
+    return g.from.on + (g.to.on - g.from.on) * e;
+  }
+  function mix(a, b, t) { return Math.round(a + (b - a) * t); }
+
+  function seekPhrase(p) {
+    if (!phraseSec) return;
+    try { au.currentTime = p * phraseSec + 0.002; } catch (e) {}
+    showPhrase(p); tick(); paint(true);
+  }
+
+  function buildGrid() {
+    var g = $('grid'), p;
+    g.appendChild(el('div', 'lab', ''));
+    for (p = 0; p < nPhr; p++) {
+      (function (p) {
+        var b = el('button', 'col', String(p)); b.type = 'button'; b.setAttribute('aria-label', 'Jump to phrase ' + p);
+        b.addEventListener('click', function () { seekPhrase(p); });
+        g.appendChild(b); cols[p] = [b];
+      })(p);
+    }
+    PARTS.forEach(function (part) {
+      g.appendChild(el('div', 'lab', part));
+      for (p = 0; p < nPhr; p++) {
+        (function (p) {
+          var ev = eventAt(p, part), moved = ev && ev.move.op !== 'hold', ride = ridingAt(p, part), a = onAt(p, part);
+          var c = el('div', 'cell' + (moved ? ' moved' : '') + (moved || ride ? ' gl' : ''));
+          // panel #14161a to sounding #4a5058 by how far the part is faded in
+          c.style.background = 'rgb(' + mix(20, 74, a) + ',' + mix(22, 80, a) + ',' + mix(26, 88, a) + ')';
+          var src = moved ? ev : ride;
+          c.title = part + ', phrase ' + p + ': ' + (src ? SW.moveText(src) + (moved ? '' : ' (gliding)') : 'hold');
+          c.addEventListener('click', function () { seekPhrase(p); });
+          g.appendChild(c); cols[p].push(c);
+        })(p);
+      }
+    });
+    var all = $('all');
+    score.events.forEach(function (e) {
+      if (e.move.op === 'hold') return;
+      var li = el('li');
+      li.appendChild(el('span', 'ph', String(e.phrase))); li.appendChild(el('span', 'pt', e.part));
+      li.appendChild(el('span', 'mv', SW.moveText(e))); li.appendChild(el('span', 'why', e.note || ''));
+      all.appendChild(li);
+    });
+  }
+
+  function showPhrase(p) {
+    if (p === shownPhrase || p < 0 || p >= nPhr) return;
+    if (shownPhrase >= 0) cols[shownPhrase].forEach(function (c) { c.classList.remove('now'); });
+    cols[p].forEach(function (c) { c.classList.add('now'); });
+    shownPhrase = p; $('nowN').textContent = String(p);
+    var ul = $('now'); ul.textContent = '';
+    PARTS.forEach(function (part) {
+      var e = eventAt(p, part), ride = ridingAt(p, part), li = el('li');
+      li.appendChild(el('span', 'pt', part));
+      if (e && e.move.op !== 'hold') {
+        li.appendChild(el('span', 'mv', SW.moveText(e))); li.appendChild(el('span', 'why', e.note || ''));
+      } else if (ride) {
+        li.appendChild(el('span', 'mv riding', 'gliding, phrase ' + (p - ride.phrase + 1) + ' of ' + ride.move.over));
+        li.appendChild(el('span', 'why old', SW.moveText(ride).replace(/ over \d+ phrases$/, '') + ', started in phrase ' + ride.phrase));
+      } else {
+        li.appendChild(el('span', 'mv hold', 'hold')); li.appendChild(el('span', 'why', e && e.note ? e.note : ''));
+      }
+      var r = heard && heard[p], v = r && part !== 'space' ? r[part] : null;
+      li.appendChild(el('span', 'db', v == null ? '' : v <= -100 ? 'silent' : v.toFixed(1)));
+      ul.appendChild(li);
+    });
+  }
+
+  function tick() {
+    var t = au.currentTime || 0, dur = isFinite(au.duration) && au.duration > 0 ? au.duration : endSec + 9;
+    $('clock').textContent = fmt(t) + ' / ' + fmt(dur);
+    var p = Math.min(nPhr - 1, Math.floor(t / phraseSec));
+    $('where').textContent = t >= endSec ? 'tail' : 'phrase ' + p + ' of ' + (nPhr - 1) + ', bar ' + (Math.floor((t - p * phraseSec) / barSec) + 1);
+    showPhrase(p);
+  }
+
+  function setSize(i) {
+    sizeI = i; cv.width = SIZES[i][0]; cv.height = SIZES[i][1];
+    painter = new SWPaint(cv.width, cv.height, pdata); painter.calm = calm;
+    img = ctx.createImageData(cv.width, cv.height); ema = 0; drawn = 0;
+  }
+
+  // paint the frame for the audio clock; at most 30 a second, and at a lower resolution if this device is slow
+  function paint(force) {
+    if (!painter) return;
+    var now = performance.now();
+    if (!force && now - lastDraw < 31) return;
+    lastDraw = now;
+    var t = au.currentTime || 0, fade = t > endSec ? Math.max(0, 1 - (t - endSec) / 8.5) : 1;
+    painter.draw(img.data, t, fade);
+    ctx.putImageData(img, 0, 0);
+    var ms = performance.now() - now;
+    ema = drawn ? ema * 0.9 + ms * 0.1 : ms; drawn++;
+    if (drawn > 24 && ema > 27 && sizeI < SIZES.length - 1) setSize(sizeI + 1);
+  }
+
+  function frame() {
+    raf = 0;
+    paint(false); tick();
+    if (!au.paused && !au.ended) raf = requestAnimationFrame(frame);
+  }
+
+  playBtn.addEventListener('click', function () {
+    msg.textContent = '';
+    if (au.paused) {
+      var pr = au.play();
+      if (pr && pr.catch) pr.catch(function () { msg.textContent = 'The browser would not start the audio. Press Play once more, or open the page in a browser tab.'; });
+    } else au.pause();
+  });
+  au.addEventListener('play', function () { playBtn.textContent = 'Pause'; if (!raf) raf = requestAnimationFrame(frame); });
+  au.addEventListener('pause', function () { playBtn.textContent = 'Play'; });
+  au.addEventListener('ended', function () { playBtn.textContent = 'Play'; });
+  au.addEventListener('seeked', function () { tick(); if (au.paused) paint(true); });
+  au.addEventListener('error', function () { msg.textContent = 'The track did not load. Reload the page to try again.'; });
+
+  fetch('data.json').then(function (r) { if (!r.ok) throw new Error('data'); return r.json(); }).then(function (arr) {
+    score = arr[0].score; heard = arr[1].reports; var bk = arr[2].baked, c = score.clock;
+    var stepSec = 60 / c.bpm / c.stepsPerBeat, spp = c.stepsPerBeat * c.beatsPerBar * c.barsPerPhrase;
+    nPhr = c.phrases; phraseSec = stepSec * spp; barSec = phraseSec / c.barsPerPhrase; endSec = phraseSec * nPhr;
+    glides = SW.glidesFromScore(score);
+    pdata = SWPaint.dataFrom(score, { fps: bk.fps, nm: bk.nm, scale: bk.scale, meters: b64(bk.meters) });
+    calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    setSize(0);
+    buildGrid(); showPhrase(0); tick();
+    playBtn.disabled = false;
+  }).catch(function () { msg.textContent = 'The score did not load, so the page cannot play. Reload to try again.'; });
+})();
+</script>
+</body>
+</html>

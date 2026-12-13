@@ -1,0 +1,8 @@
+PART kick
+Heard as: Four-on-the-floor kick drum.
+Settings (each on a ladder of whole numbers; a nudge moves one setting by -3..3 steps):
+  on  0..1 (starts at 0): 0 silent, 1 playing (fades over the glide)
+  level  0..8 (starts at 4): loudness in 1.5 dB steps
+  weight  0..4 (starts at 2): tail length: 0 short and dry, 4 long and heavy
+  tone  0..4 (starts at 1): pitch of the body, low to higher (sound only)
+  drive  0..4 (starts at 1): saturation and click, clean to hard

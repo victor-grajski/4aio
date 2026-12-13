@@ -1,0 +1,8 @@
+PART space
+Heard as: The room and the bus everything passes through.
+Settings (each on a ladder of whole numbers; a nudge moves one setting by -3..3 steps):
+  reverb  0..4 (starts at 2): room size and tail
+  delay  0..4 (starts at 2): delay feedback
+  filter  0..6 (starts at 3): DJ filter over the mix, swept over the glide: 3 open; 2,1,0 close a low-pass over everything but kick and bass (dark veil); 4,5,6 raise a high-pass over everything including kick and bass (bleached, thin)
+  duck  0..4 (starts at 2): sidechain pump from the kick, none to deep
+  noise  0..4 (starts at 1): air and hiss bed

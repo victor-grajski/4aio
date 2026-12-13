@@ -1,0 +1,3101 @@
+{
+ "version": "swarm-score/0.2",
+ "clock": {
+  "bpm": 132,
+  "stepsPerBeat": 4,
+  "beatsPerBar": 4,
+  "barsPerPhrase": 8,
+  "phrases": 32
+ },
+ "key": "F (minor with a flat second available)",
+ "initial": {
+  "kick": {
+   "on": 0,
+   "level": 4,
+   "weight": 2,
+   "tone": 1,
+   "drive": 1
+  },
+  "bass": {
+   "on": 0,
+   "level": 4,
+   "depth": 1,
+   "drift": 1,
+   "grit": 1,
+   "tail": 2,
+   "motion": 1,
+   "note": 0
+  },
+  "hats": {
+   "on": 0,
+   "level": 4,
+   "density": 1,
+   "open": 0,
+   "tone": 2,
+   "shuffle": 0
+  },
+  "perc": {
+   "on": 0,
+   "level": 4,
+   "hits": 3,
+   "rotate": 2,
+   "length": 0,
+   "timbre": 2,
+   "decay": 1
+  },
+  "line": {
+   "on": 0,
+   "level": 4,
+   "cutoff": 2,
+   "reso": 1,
+   "decay": 1,
+   "length": 0,
+   "delay": 2,
+   "steps": [
+    0,
+    -1,
+    -1,
+    0,
+    -1,
+    -1,
+    0,
+    -1,
+    -1,
+    0,
+    -1,
+    -1,
+    0,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "pad": {
+   "on": 0,
+   "level": 4,
+   "bright": 1,
+   "voicing": 0,
+   "motion": 1
+  },
+  "space": {
+   "reverb": 2,
+   "delay": 2,
+   "filter": 3,
+   "duck": 2,
+   "noise": 1
+  }
+ },
+ "events": [
+  {
+   "phrase": 0,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "nudge",
+    "param": "on",
+    "by": 1,
+    "over": 4
+   },
+   "before": 0,
+   "after": 1,
+   "note": "anchor arrives first: long 32-bar fade in so the floor rises out of the mist"
+  },
+  {
+   "phrase": 0,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "let the kick speak first; the rumble is made from it"
+  },
+  {
+   "phrase": 0,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "wait for kick and bass to establish before any hats"
+  },
+  {
+   "phrase": 0,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "nudge",
+    "param": "length",
+    "by": 3,
+    "over": 2
+   },
+   "before": 0,
+   "after": 3,
+   "note": "still silent: set pattern to 7 sixteenths so it will phase against the bar when I arrive later"
+  },
+  {
+   "phrase": 0,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "low end arrives first; the line waits in silence"
+  },
+  {
+   "phrase": 0,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "nudge",
+    "param": "on",
+    "by": 1,
+    "over": 4
+   },
+   "before": 0,
+   "after": 1,
+   "note": "open the piece: deep-sea fifths fade in over 32 bars, colour arriving before the drums"
+  },
+  {
+   "phrase": 0,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "nudge",
+    "param": "filter",
+    "by": -2,
+    "over": 2
+   },
+   "before": 3,
+   "after": 1,
+   "note": "begin under a dark veil while the room is still empty, so the parts can emerge through an opening filter"
+  },
+  {
+   "phrase": 1,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 1,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "nudge",
+    "param": "on",
+    "by": 1,
+    "over": 4
+   },
+   "before": 0,
+   "after": 1,
+   "note": "rise under the kick a phrase behind it: 32-bar fade, dark and shallow to begin"
+  },
+  {
+   "phrase": 1,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "kick and pad are fading in; hats stay out until the low end is there"
+  },
+  {
+   "phrase": 1,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 1,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "kick and pad are still rising; leave them the room"
+  },
+  {
+   "phrase": 1,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 1,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 2,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 2,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 2,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "bass just starting to rise; hats wait their turn"
+  },
+  {
+   "phrase": 2,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "nudge",
+    "param": "hits",
+    "by": -2,
+    "over": 2
+   },
+   "before": 3,
+   "after": 1,
+   "note": "still silent: thin to a single hit per 7-step cycle, so I arrive as one sparse phasing tick"
+  },
+  {
+   "phrase": 2,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "bass is rising under the kick; the line stays out until the low end has shape"
+  },
+  {
+   "phrase": 2,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 2,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "nudge",
+    "param": "filter",
+    "by": 2,
+    "over": 4
+   },
+   "before": 1,
+   "after": 3,
+   "note": "slow hand on the filter: lift the veil over 32 bars as kick, bass and pad finish arriving, open before the tops come in"
+  },
+  {
+   "phrase": 3,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 3,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 3,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "nudge",
+    "param": "tone",
+    "by": -1,
+    "over": 2
+   },
+   "before": 2,
+   "after": 1,
+   "note": "still silent: darken the hats so they arrive as a soft dull tick under the low end, leaving brightness as a later slow gesture"
+  },
+  {
+   "phrase": 3,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 3,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "one more phrase of floor alone before the pulse begins to surface"
+  },
+  {
+   "phrase": 3,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 3,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 4,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "arrived; listen where the kick settles once the filter opens before touching anything"
+  },
+  {
+   "phrase": 4,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 4,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 4,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "waiting: kick, bass and pad are still arriving; perc comes in the second quarter"
+  },
+  {
+   "phrase": 4,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "nudge",
+    "param": "on",
+    "by": 1,
+    "over": 4
+   },
+   "before": 0,
+   "after": 1,
+   "note": "kick and pad have landed; let one dark note surface over 32 bars, far behind the low end"
+  },
+  {
+   "phrase": 4,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "arrived; listen to where the level settles before touching anything"
+  },
+  {
+   "phrase": 4,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 5,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "kick sits at -13, near the mark; stay the same while the others arrive"
+  },
+  {
+   "phrase": 5,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "just arrived; listen to where the low end settles before sculpting"
+  },
+  {
+   "phrase": 5,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "nudge",
+    "param": "on",
+    "by": 1,
+    "over": 4
+   },
+   "before": 0,
+   "after": 1,
+   "note": "kick and bass are down; fade in dark off-beat eighths over 32 bars, thin and under the low end"
+  },
+  {
+   "phrase": 5,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "waiting: line is fading in, hats still to come; leaving room"
+  },
+  {
+   "phrase": 5,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 5,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "pad sits at -25, inside its window; sameness while the others arrive"
+  },
+  {
+   "phrase": 5,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 6,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "sameness is the ground: hold while hats and line fade in"
+  },
+  {
+   "phrase": 6,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "nudge",
+    "param": "depth",
+    "by": 1,
+    "over": 4
+   },
+   "before": 1,
+   "after": 2,
+   "note": "open the rumble's low-pass one step over 32 bars: the mass reaches up slowly as the tops arrive"
+  },
+  {
+   "phrase": 6,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 6,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "waiting: hats are fading in; I come last, after them"
+  },
+  {
+   "phrase": 6,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 6,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "still arriving around me; the fifths are the ground"
+  },
+  {
+   "phrase": 6,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "filter is open; stay still while hats and line fade in"
+  },
+  {
+   "phrase": 7,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "bass is opening its rumble; keep the kick steady so the low end moves one hand at a time"
+  },
+  {
+   "phrase": 7,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 7,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 7,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "one more phrase of quiet before my entry at the start of the second quarter"
+  },
+  {
+   "phrase": 7,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 7,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "hold through the last of the arrivals"
+  },
+  {
+   "phrase": 7,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "sameness is the ground; let the arrivals finish"
+  },
+  {
+   "phrase": 8,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "wait for the bass depth glide to land before I add weight; one low-end move at a time"
+  },
+  {
+   "phrase": 8,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 8,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 8,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "nudge",
+    "param": "on",
+    "by": 1,
+    "over": 4
+   },
+   "before": 0,
+   "after": 1,
+   "note": "arrive last: a single rim tick every 7 sixteenths fades in over 32 bars, drifting against the kick"
+  },
+  {
+   "phrase": 8,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "arrived; listen for one phrase to hear where the pulse settles before touching it"
+  },
+  {
+   "phrase": 8,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "nudge",
+    "param": "voicing",
+    "by": 1,
+    "over": 8
+   },
+   "before": 0,
+   "after": 1,
+   "note": "first palette melt: open fifths to minor over 64 bars, teal sea sliding into ultramarine and violet while the low end stays put"
+  },
+  {
+   "phrase": 8,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "nudge",
+    "param": "duck",
+    "by": 1,
+    "over": 4
+   },
+   "before": 2,
+   "after": 3,
+   "note": "deepen the sidechain breath one step over 32 bars so pad and tops bow to the kick and the low end stays the centre"
+  },
+  {
+   "phrase": 9,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "lots already in motion (perc, pad, duck); the kick stays the fixed point"
+  },
+  {
+   "phrase": 9,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 9,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "just arrived; listen to the settled level before the next slow gesture"
+  },
+  {
+   "phrase": 9,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 9,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "nudge",
+    "param": "length",
+    "by": 1,
+    "over": 4
+   },
+   "before": 0,
+   "after": 1,
+   "note": "same one note, but let the loop slip from 16 to 12 steps over 32 bars so the pulse drifts three-against-four over the kick"
+  },
+  {
+   "phrase": 9,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 9,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 10,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "nudge",
+    "param": "weight",
+    "by": 1,
+    "over": 4
+   },
+   "before": 2,
+   "after": 3,
+   "note": "bass depth has landed; lengthen the kick tail one step over 32 bars so the floor grows heavier without getting louder"
+  },
+  {
+   "phrase": 10,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "nudge",
+    "param": "tail",
+    "by": 1,
+    "over": 4
+   },
+   "before": 2,
+   "after": 3,
+   "note": "let the room under the kick ring a little longer over 32 bars: the low end softens and fills between the beats"
+  },
+  {
+   "phrase": 10,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "nudge",
+    "param": "density",
+    "by": 1,
+    "over": 4
+   },
+   "before": 1,
+   "after": 2,
+   "note": "main slow gesture: off-beat eighths ease into accented sixteenths over 32 bars; hats sit at -36 dB so there is room under the low end"
+  },
+  {
+   "phrase": 10,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 10,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 10,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 10,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 11,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 11,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 11,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 11,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 11,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 11,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 11,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 12,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 12,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 12,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 12,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "nudge",
+    "param": "level",
+    "by": -2,
+    "over": 4
+   },
+   "before": 4,
+   "after": 2,
+   "note": "I landed louder than hats and line; ease back 3 dB over 32 bars so the tick sits behind the low end"
+  },
+  {
+   "phrase": 12,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 12,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 12,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "several parts are mid-glide; the room stays still so their changes read clearly"
+  },
+  {
+   "phrase": 13,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 13,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 13,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 13,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 13,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "nudge",
+    "param": "cutoff",
+    "by": 2,
+    "over": 8
+   },
+   "before": 2,
+   "after": 4,
+   "note": "the one long gesture of the middle: open the filter two steps over 64 bars, ember toward amber, so the pulse warms without anyone hearing it change"
+  },
+  {
+   "phrase": 13,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 13,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "nudge",
+    "param": "filter",
+    "by": -2,
+    "over": 4
+   },
+   "before": 3,
+   "after": 1,
+   "note": "mid-piece breath: lower a low-pass veil over pad and tops across 32 bars, leaving kick and bass alone in the foreground"
+  },
+  {
+   "phrase": 14,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "space is veiling the tops to leave kick and bass in front; the kick's job in this breath is to stay"
+  },
+  {
+   "phrase": 14,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "nudge",
+    "param": "grit",
+    "by": 1,
+    "over": 4
+   },
+   "before": 1,
+   "after": 2,
+   "note": "while the veil lowers on the tops, warm the rumble one step of saturation over 32 bars so the low end carries the foreground"
+  },
+  {
+   "phrase": 14,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "nudge",
+    "param": "level",
+    "by": 2,
+    "over": 4
+   },
+   "before": 4,
+   "after": 6,
+   "note": "hats sit at -35 dB, below their place; lift 3 dB over 32 bars so they return at about -32 when the veil reopens, still well under kick and bass"
+  },
+  {
+   "phrase": 14,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 14,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 14,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 14,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 15,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "kick is at -12 with softClip 0.012; nothing to fix, keep the pulse constant under the veil"
+  },
+  {
+   "phrase": 15,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 15,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 15,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 15,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 15,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 15,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 16,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "the room's breath is the veil on the tops; a kick dropout on top of it would empty the floor, so I stay and carry it"
+  },
+  {
+   "phrase": 16,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 16,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 16,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "nudge",
+    "param": "hits",
+    "by": 1,
+    "over": 4
+   },
+   "before": 1,
+   "after": 2,
+   "note": "my one middle gesture: a second ghost hit grows into the 7-step cycle over 32 bars while the veil is down"
+  },
+  {
+   "phrase": 16,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 16,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "minor has just landed and the room's veil is down; let ultramarine sit still under it"
+  },
+  {
+   "phrase": 16,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 17,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "nudge",
+    "param": "drive",
+    "by": 1,
+    "over": 4
+   },
+   "before": 1,
+   "after": 2,
+   "note": "veil is fully down: add one step of saturation and click over 32 bars so the kick's edge sharpens slowly through the second half"
+  },
+  {
+   "phrase": 17,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 17,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 17,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 17,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 17,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "one more still phrase in minor before the second melt"
+  },
+  {
+   "phrase": 17,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "rest one phrase at the bottom of the veil while bass grit and hats finish their glides underneath"
+  },
+  {
+   "phrase": 18,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 18,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "nudge",
+    "param": "motion",
+    "by": 1,
+    "over": 4
+   },
+   "before": 1,
+   "after": 2,
+   "note": "the one rhythmic turn of the low end: off-beat sub pulse blends into off-beat pairs over 32 bars, on the root"
+  },
+  {
+   "phrase": 18,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "nudge",
+    "param": "open",
+    "by": 1,
+    "over": 4
+   },
+   "before": 0,
+   "after": 1,
+   "note": "the one bit of late novelty: a short open hat on the off-beat grows in over 32 bars while the veil is down, so it is only noticed once it is already there"
+  },
+  {
+   "phrase": 18,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 18,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 18,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "nudge",
+    "param": "voicing",
+    "by": 2,
+    "over": 4
+   },
+   "before": 1,
+   "after": 3,
+   "note": "second melt, the adventurous one: minor leans into the flat-second cluster over 32 bars, violet souring to oxblood, ochre and acid green as the late middle darkens"
+  },
+  {
+   "phrase": 18,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "nudge",
+    "param": "filter",
+    "by": 2,
+    "over": 4
+   },
+   "before": 1,
+   "after": 3,
+   "note": "lift the veil again over 32 bars so hats, line and pad return to full air by phrase 22, the piece's fullest stretch"
+  },
+  {
+   "phrase": 19,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 19,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 19,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 19,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 19,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 19,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 19,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 20,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 20,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 20,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 20,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "two-hit cycle has landed at about -29 dB; let it phase on its own through the fullest stretch"
+  },
+  {
+   "phrase": 20,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 20,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 20,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 21,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "nudge",
+    "param": "level",
+    "by": -1,
+    "over": 2
+   },
+   "before": 4,
+   "after": 3,
+   "note": "drive lifted the kick to -10.6 and softClip to 0.04; ease level back 1.5 dB over 16 bars to sit at -12 and keep the new edge without the push"
+  },
+  {
+   "phrase": 21,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 21,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 21,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "steady at -29 dB; the phasing is the novelty, no move needed"
+  },
+  {
+   "phrase": 21,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "nudge",
+    "param": "delay",
+    "by": 1,
+    "over": 2
+   },
+   "before": 2,
+   "after": 3,
+   "note": "filter has arrived; as the veil lifts into the fullest stretch, send the same note a little further into the dotted delay so it smears rather than speaks"
+  },
+  {
+   "phrase": 21,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 21,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 22,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 22,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "nudge",
+    "param": "drift",
+    "by": 1,
+    "over": 2
+   },
+   "before": 1,
+   "after": 2,
+   "note": "fullest stretch: widen the four-bar sweep of the rumble one step over 16 bars so the mass breathes more while staying on the root"
+  },
+  {
+   "phrase": 22,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "nudge",
+    "param": "level",
+    "by": -3,
+    "over": 2
+   },
+   "before": 6,
+   "after": 3,
+   "note": "the open hat landed louder than I meant (-24.6 dB, above my place); ease back 4.5 dB over 16 bars to sit near -29 under the low end"
+  },
+  {
+   "phrase": 22,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "others are balancing the full section; perc stays put"
+  },
+  {
+   "phrase": 22,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 22,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "cluster has landed in the fullest stretch; hold the oxblood and acid green still"
+  },
+  {
+   "phrase": 22,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "nudge",
+    "param": "reverb",
+    "by": 1,
+    "over": 2
+   },
+   "before": 2,
+   "after": 3,
+   "note": "widen the room one step over 16 bars at the fullest stretch, so the leaving parts will dissolve into a longer tail"
+  },
+  {
+   "phrase": 23,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "level has landed near -12 with softClip back to 0.013; let the fullest stretch simply run"
+  },
+  {
+   "phrase": 23,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 23,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 23,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "last phrase of the middle; I start leaving at 24"
+  },
+  {
+   "phrase": 23,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "everything is in and balanced; let the fullest stretch simply run with the pulse unchanged"
+  },
+  {
+   "phrase": 23,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "last still phrase of the cluster before the long way home"
+  },
+  {
+   "phrase": 23,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 24,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "nudge",
+    "param": "weight",
+    "by": -2,
+    "over": 4
+   },
+   "before": 3,
+   "after": 1,
+   "note": "begin leaving without leaving: shorten the tail two steps over 32 bars so the floor dries and lightens before the fade"
+  },
+  {
+   "phrase": 24,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "nudge",
+    "param": "depth",
+    "by": -2,
+    "over": 4
+   },
+   "before": 2,
+   "after": 0,
+   "note": "begin leaving from the top down: close the rumble's low-pass to sub only over 32 bars, the mass sinking while the others thin"
+  },
+  {
+   "phrase": 24,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "level has just settled near -29; give the full room one unchanged phrase before I start to leave"
+  },
+  {
+   "phrase": 24,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "nudge",
+    "param": "on",
+    "by": -1,
+    "over": 4
+   },
+   "before": 1,
+   "after": 0,
+   "note": "leave first: the phasing tick dissolves over 32 bars, handing the room back to the low end"
+  },
+  {
+   "phrase": 24,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "nudge",
+    "param": "on",
+    "by": -1,
+    "over": 8
+   },
+   "before": 1,
+   "after": 0,
+   "note": "begin leaving first and slowest: the pulse sinks back into its echoes over the last 64 bars so nobody hears it go and the low end has the ending"
+  },
+  {
+   "phrase": 24,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "nudge",
+    "param": "voicing",
+    "by": -3,
+    "over": 4
+   },
+   "before": 3,
+   "after": 0,
+   "note": "third and last melt: the cluster resolves back to open fifths over 32 bars, oxblood cooling to the deep-sea teal the piece began in, as the others start to leave"
+  },
+  {
+   "phrase": 24,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "nudge",
+    "param": "filter",
+    "by": -3,
+    "over": 8
+   },
+   "before": 3,
+   "after": 0,
+   "note": "the ending: one long hand on the filter, closing the low-pass fully over the last 64 bars so everything but the low end sinks into the dark"
+  },
+  {
+   "phrase": 25,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 25,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 25,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "nudge",
+    "param": "on",
+    "by": -1,
+    "over": 4
+   },
+   "before": 1,
+   "after": 0,
+   "note": "leave before the kick: hats and their open tick dissolve over 32 bars under the closing filter, gone by phrase 29"
+  },
+  {
+   "phrase": 25,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 25,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 25,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 25,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 26,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 26,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 26,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 26,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 26,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 26,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 26,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 27,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 27,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 27,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 27,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 27,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 27,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 27,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 28,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "nudge",
+    "param": "on",
+    "by": -1,
+    "over": 4
+   },
+   "before": 1,
+   "after": 0,
+   "note": "last move: fade the dried kick out over the final 32 bars, the anchor leaving last as the picture returns to mist"
+  },
+  {
+   "phrase": 28,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "nudge",
+    "param": "on",
+    "by": -1,
+    "over": 4
+   },
+   "before": 1,
+   "after": 0,
+   "note": "last gesture: the sub sinks out over the final 32 bars, reaching silence exactly as the piece ends"
+  },
+  {
+   "phrase": 28,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 28,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "gone; staying silent while the low end closes the piece"
+  },
+  {
+   "phrase": 28,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 28,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "nudge",
+    "param": "on",
+    "by": -1,
+    "over": 4
+   },
+   "before": 1,
+   "after": 0,
+   "note": "home in the fifths; close the piece by letting the colour drain to monochrome over the last 32 bars, under the closing filter"
+  },
+  {
+   "phrase": 28,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 29,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 29,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 29,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "hats are gone; the ending belongs to the kick and sub"
+  },
+  {
+   "phrase": 29,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "silent; nothing to add to the fade"
+  },
+  {
+   "phrase": 29,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 29,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 29,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 30,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 30,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 30,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "silent; let the low end close the piece"
+  },
+  {
+   "phrase": 30,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "silent to the end"
+  },
+  {
+   "phrase": 30,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 30,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 30,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 31,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 31,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 31,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(too late for a glide to arrive)",
+   "auto": true
+  },
+  {
+   "phrase": 31,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(too late for a glide to arrive)",
+   "auto": true
+  },
+  {
+   "phrase": 31,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 31,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 31,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  }
+ ],
+ "heard": [
+  {
+   "kick": -56.1,
+   "bass": -120,
+   "hats": -120,
+   "perc": -120,
+   "line": -120,
+   "pad": -67.2,
+   "noise": -43.2,
+   "delay": -120,
+   "reverb": -56.9,
+   "master": -48.1,
+   "low": -59.7,
+   "mid": -54.1,
+   "high": -51.6,
+   "peak": -33,
+   "softClippedShare": 0
+  },
+  {
+   "kick": -31.5,
+   "bass": -62.2,
+   "hats": -120,
+   "perc": -120,
+   "line": -120,
+   "pad": -42.9,
+   "noise": -44.6,
+   "delay": -120,
+   "reverb": -51.4,
+   "master": -34.1,
+   "low": -35.2,
+   "mid": -40.9,
+   "high": -59.6,
+   "peak": -16.9,
+   "softClippedShare": 0
+  },
+  {
+   "kick": -19.6,
+   "bass": -38.2,
+   "hats": -120,
+   "perc": -120,
+   "line": -120,
+   "pad": -31.4,
+   "noise": -47.3,
+   "delay": -120,
+   "reverb": -41.1,
+   "master": -22.3,
+   "low": -23.4,
+   "mid": -29.3,
+   "high": -52.7,
+   "peak": -7.9,
+   "softClippedShare": 0
+  },
+  {
+   "kick": -14.2,
+   "bass": -26.6,
+   "hats": -120,
+   "perc": -120,
+   "line": -120,
+   "pad": -25.8,
+   "noise": -45.8,
+   "delay": -120,
+   "reverb": -35.5,
+   "master": -16.8,
+   "low": -17.8,
+   "mid": -23.9,
+   "high": -47.2,
+   "peak": -4.3,
+   "softClippedShare": 0.002
+  },
+  {
+   "kick": -13.1,
+   "bass": -21.3,
+   "hats": -120,
+   "perc": -120,
+   "line": -76.6,
+   "pad": -25.1,
+   "noise": -44.9,
+   "delay": -88.8,
+   "reverb": -34.7,
+   "master": -15.4,
+   "low": -16.4,
+   "mid": -22.8,
+   "high": -45.8,
+   "peak": -4.1,
+   "softClippedShare": 0.008
+  },
+  {
+   "kick": -13.1,
+   "bass": -20.3,
+   "hats": -79.1,
+   "perc": -120,
+   "line": -51.6,
+   "pad": -24.9,
+   "noise": -47.3,
+   "delay": -63.7,
+   "reverb": -34.6,
+   "master": -15.2,
+   "low": -16.2,
+   "mid": -22.7,
+   "high": -45.9,
+   "peak": -4.3,
+   "softClippedShare": 0.008
+  },
+  {
+   "kick": -13.1,
+   "bass": -20.3,
+   "hats": -54.7,
+   "perc": -120,
+   "line": -40.2,
+   "pad": -24.9,
+   "noise": -47.6,
+   "delay": -52.1,
+   "reverb": -34.4,
+   "master": -15.2,
+   "low": -16.2,
+   "mid": -22.6,
+   "high": -45.7,
+   "peak": -4.1,
+   "softClippedShare": 0.009
+  },
+  {
+   "kick": -13.1,
+   "bass": -20.3,
+   "hats": -42.3,
+   "perc": -120,
+   "line": -34.4,
+   "pad": -25.1,
+   "noise": -45.1,
+   "delay": -46.4,
+   "reverb": -34.1,
+   "master": -15.2,
+   "low": -16.2,
+   "mid": -22.6,
+   "high": -43.4,
+   "peak": -4.1,
+   "softClippedShare": 0.009
+  },
+  {
+   "kick": -13.1,
+   "bass": -20.5,
+   "hats": -37.5,
+   "perc": -70.2,
+   "line": -33.5,
+   "pad": -24.9,
+   "noise": -45.6,
+   "delay": -45.3,
+   "reverb": -33.7,
+   "master": -15.2,
+   "low": -16.2,
+   "mid": -22.5,
+   "high": -41,
+   "peak": -4.1,
+   "softClippedShare": 0.009
+  },
+  {
+   "kick": -13.1,
+   "bass": -20.5,
+   "hats": -36.5,
+   "perc": -46.5,
+   "line": -33.3,
+   "pad": -25,
+   "noise": -48.2,
+   "delay": -45.3,
+   "reverb": -33.9,
+   "master": -15.2,
+   "low": -16.3,
+   "mid": -22.6,
+   "high": -40.5,
+   "peak": -3.7,
+   "softClippedShare": 0.009
+  },
+  {
+   "kick": -13.1,
+   "bass": -20.6,
+   "hats": -36.5,
+   "perc": -34.9,
+   "line": -33.1,
+   "pad": -25,
+   "noise": -46.5,
+   "delay": -44.6,
+   "reverb": -33.7,
+   "master": -15.2,
+   "low": -16.2,
+   "mid": -22.5,
+   "high": -40.3,
+   "peak": -3.9,
+   "softClippedShare": 0.009
+  },
+  {
+   "kick": -12.8,
+   "bass": -20.7,
+   "hats": -36,
+   "perc": -29.2,
+   "line": -33.6,
+   "pad": -24.9,
+   "noise": -44.8,
+   "delay": -43.5,
+   "reverb": -33.4,
+   "master": -15,
+   "low": -16,
+   "mid": -22.3,
+   "high": -39.5,
+   "peak": -3.3,
+   "softClippedShare": 0.009
+  },
+  {
+   "kick": -12.4,
+   "bass": -20.8,
+   "hats": -35.3,
+   "perc": -28.6,
+   "line": -33.1,
+   "pad": -25,
+   "noise": -46.8,
+   "delay": -42.7,
+   "reverb": -33.6,
+   "master": -14.7,
+   "low": -15.7,
+   "mid": -22.1,
+   "high": -39.1,
+   "peak": -2.9,
+   "softClippedShare": 0.01
+  },
+  {
+   "kick": -12.2,
+   "bass": -20.8,
+   "hats": -35.2,
+   "perc": -29.3,
+   "line": -33.2,
+   "pad": -24.9,
+   "noise": -48.1,
+   "delay": -42.6,
+   "reverb": -33.7,
+   "master": -14.5,
+   "low": -15.5,
+   "mid": -22,
+   "high": -39.5,
+   "peak": -3.1,
+   "softClippedShare": 0.011
+  },
+  {
+   "kick": -12.1,
+   "bass": -20.7,
+   "hats": -35.1,
+   "perc": -30.3,
+   "line": -33.4,
+   "pad": -24.8,
+   "noise": -45.4,
+   "delay": -43.1,
+   "reverb": -33.9,
+   "master": -14.5,
+   "low": -15.5,
+   "mid": -22,
+   "high": -41.7,
+   "peak": -3,
+   "softClippedShare": 0.012
+  },
+  {
+   "kick": -12.1,
+   "bass": -20.5,
+   "hats": -33.8,
+   "perc": -31,
+   "line": -33.1,
+   "pad": -25,
+   "noise": -45.2,
+   "delay": -43.3,
+   "reverb": -34.1,
+   "master": -14.5,
+   "low": -15.4,
+   "mid": -22,
+   "high": -43.8,
+   "peak": -3.2,
+   "softClippedShare": 0.011
+  },
+  {
+   "kick": -12.1,
+   "bass": -20.1,
+   "hats": -32.6,
+   "perc": -30.9,
+   "line": -33.5,
+   "pad": -24.8,
+   "noise": -47.8,
+   "delay": -43.3,
+   "reverb": -33.9,
+   "master": -14.4,
+   "low": -15.4,
+   "mid": -22,
+   "high": -44.7,
+   "peak": -3.5,
+   "softClippedShare": 0.011
+  },
+  {
+   "kick": -12,
+   "bass": -19.8,
+   "hats": -32.2,
+   "perc": -30.4,
+   "line": -33.4,
+   "pad": -24.9,
+   "noise": -47.1,
+   "delay": -43.3,
+   "reverb": -34,
+   "master": -14.3,
+   "low": -15.3,
+   "mid": -21.9,
+   "high": -44.9,
+   "peak": -3.4,
+   "softClippedShare": 0.013
+  },
+  {
+   "kick": -11.6,
+   "bass": -19.6,
+   "hats": -30.9,
+   "perc": -29.7,
+   "line": -33.5,
+   "pad": -24.9,
+   "noise": -44.9,
+   "delay": -43.2,
+   "reverb": -33.9,
+   "master": -13.9,
+   "low": -14.8,
+   "mid": -21.6,
+   "high": -44.3,
+   "peak": -3.2,
+   "softClippedShare": 0.02
+  },
+  {
+   "kick": -11,
+   "bass": -18.7,
+   "hats": -29,
+   "perc": -29.4,
+   "line": -33.5,
+   "pad": -24.7,
+   "noise": -46.1,
+   "delay": -43.1,
+   "reverb": -33.6,
+   "master": -13.2,
+   "low": -14.1,
+   "mid": -21.1,
+   "high": -42.4,
+   "peak": -2.8,
+   "softClippedShare": 0.032
+  },
+  {
+   "kick": -10.6,
+   "bass": -17.7,
+   "hats": -26,
+   "perc": -29,
+   "line": -33.7,
+   "pad": -24.9,
+   "noise": -48.2,
+   "delay": -43,
+   "reverb": -33.5,
+   "master": -12.7,
+   "low": -13.5,
+   "mid": -20.7,
+   "high": -36.6,
+   "peak": -2.5,
+   "softClippedShare": 0.041
+  },
+  {
+   "kick": -10.8,
+   "bass": -17.5,
+   "hats": -24.6,
+   "perc": -29,
+   "line": -33.6,
+   "pad": -24.8,
+   "noise": -45.9,
+   "delay": -42.7,
+   "reverb": -33.2,
+   "master": -12.6,
+   "low": -13.6,
+   "mid": -20.7,
+   "high": -30.8,
+   "peak": -2.3,
+   "softClippedShare": 0.036
+  },
+  {
+   "kick": -11.7,
+   "bass": -17.5,
+   "hats": -25,
+   "perc": -28.9,
+   "line": -33.6,
+   "pad": -24.7,
+   "noise": -44.9,
+   "delay": -41.4,
+   "reverb": -32.4,
+   "master": -13.3,
+   "low": -14.2,
+   "mid": -21.3,
+   "high": -30.6,
+   "peak": -2.5,
+   "softClippedShare": 0.013
+  },
+  {
+   "kick": -12,
+   "bass": -17.7,
+   "hats": -27.9,
+   "perc": -28.9,
+   "line": -33.7,
+   "pad": -24.9,
+   "noise": -47.3,
+   "delay": -41.1,
+   "reverb": -30.7,
+   "master": -13.6,
+   "low": -14.5,
+   "mid": -21.6,
+   "high": -33.2,
+   "peak": -2.7,
+   "softClippedShare": 0.006
+  },
+  {
+   "kick": -12.1,
+   "bass": -17.4,
+   "hats": -28.8,
+   "perc": -29.7,
+   "line": -33.8,
+   "pad": -24.7,
+   "noise": -47.7,
+   "delay": -41.4,
+   "reverb": -29.9,
+   "master": -13.6,
+   "low": -14.5,
+   "mid": -21.6,
+   "high": -34.1,
+   "peak": -2.7,
+   "softClippedShare": 0.006
+  },
+  {
+   "kick": -12.6,
+   "bass": -17.4,
+   "hats": -29.9,
+   "perc": -34.9,
+   "line": -35.2,
+   "pad": -24.8,
+   "noise": -45.1,
+   "delay": -43.1,
+   "reverb": -30.5,
+   "master": -14,
+   "low": -14.9,
+   "mid": -22,
+   "high": -36.1,
+   "peak": -3.1,
+   "softClippedShare": 0.004
+  },
+  {
+   "kick": -13.4,
+   "bass": -17.5,
+   "hats": -35,
+   "perc": -46.7,
+   "line": -38.3,
+   "pad": -24.7,
+   "noise": -45.6,
+   "delay": -46.7,
+   "reverb": -30.9,
+   "master": -14.5,
+   "low": -15.4,
+   "mid": -22.5,
+   "high": -42.3,
+   "peak": -3.4,
+   "softClippedShare": 0.003
+  },
+  {
+   "kick": -14.1,
+   "bass": -17.7,
+   "hats": -46.2,
+   "perc": -69.4,
+   "line": -42.1,
+   "pad": -24.6,
+   "noise": -48.1,
+   "delay": -50.4,
+   "reverb": -31,
+   "master": -15,
+   "low": -15.9,
+   "mid": -22.8,
+   "high": -45.8,
+   "peak": -3.3,
+   "softClippedShare": 0.002
+  },
+  {
+   "kick": -15.1,
+   "bass": -18.6,
+   "hats": -69.6,
+   "perc": -120,
+   "line": -48.6,
+   "pad": -25.6,
+   "noise": -46.3,
+   "delay": -56.9,
+   "reverb": -32.1,
+   "master": -16,
+   "low": -16.9,
+   "mid": -23.8,
+   "high": -47,
+   "peak": -3.6,
+   "softClippedShare": 0.001
+  },
+  {
+   "kick": -20.1,
+   "bass": -23.4,
+   "hats": -120,
+   "perc": -120,
+   "line": -57.8,
+   "pad": -30.5,
+   "noise": -44,
+   "delay": -65.9,
+   "reverb": -36.8,
+   "master": -20.9,
+   "low": -21.8,
+   "mid": -28.7,
+   "high": -51.9,
+   "peak": -6.9,
+   "softClippedShare": 0
+  },
+  {
+   "kick": -31.3,
+   "bass": -34.5,
+   "hats": -120,
+   "perc": -120,
+   "line": -71.5,
+   "pad": -42,
+   "noise": -45.3,
+   "delay": -79.3,
+   "reverb": -47.7,
+   "master": -32,
+   "low": -32.9,
+   "mid": -39.8,
+   "high": -63,
+   "peak": -15.7,
+   "softClippedShare": 0
+  },
+  {
+   "kick": -54.3,
+   "bass": -57.8,
+   "hats": -120,
+   "perc": -120,
+   "line": -96.7,
+   "pad": -65.3,
+   "noise": -46.4,
+   "delay": -104.3,
+   "reverb": -56.1,
+   "master": -54.9,
+   "low": -56,
+   "mid": -62,
+   "high": -81.9,
+   "peak": -35,
+   "softClippedShare": 0
+  }
+ ],
+ "started": "2026-12-12T21:49:36.796Z"
+}

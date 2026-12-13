@@ -1,0 +1,12 @@
+
+/mnt/project-files/4aio-swarm-proof/score.json  (swarm-score/0.1, 20 phrases of 14.5 s)
+  turns 140, moves 78 (56% of turns), moves started per phrase: mean 3.90, most 7, phrases with none 0
+  time a change takes to arrive: at once (no glides in this protocol)
+  parts in motion per phrase: mean 3.90, most 7, phrases where nothing is moving 0
+  biggest loudness step between neighbouring phrases, leaving out the first and last three (the fade in and out): master 5.5 dB at phrase 13; low 6.0 dB at phrase 13; mid 4.4 dB at phrase 13; high 4.2 dB at phrase 9; line 2.8 dB at phrase 6
+
+/mnt/project-files/4aio-swarm-proof/proof-02/score.json  (swarm-score/0.2, 32 phrases of 14.5 s)
+  turns 224, moves 44 (20% of turns), moves started per phrase: mean 1.38, most 6, phrases with none 11
+  time a change takes to arrive: mean 58 s, shortest 29 s
+  parts in motion per phrase: mean 5.44, most 7, phrases where nothing is moving 0
+  biggest loudness step between neighbouring phrases, leaving out the first and last three (the fade in and out): master 1.4 dB at phrase 4; low 1.4 dB at phrase 4; mid 1.1 dB at phrase 4; high 6.2 dB at phrase 26; line 11.4 dB at phrase 6

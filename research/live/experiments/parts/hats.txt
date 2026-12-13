@@ -1,0 +1,9 @@
+PART hats
+Heard as: Closed and open hi-hats.
+Settings (each on a ladder of whole numbers; a nudge moves one setting by -3..3 steps):
+  on  0..1 (starts at 0): 0 silent, 1 playing (fades over the glide)
+  level  0..8 (starts at 4): loudness in 1.5 dB steps
+  density  0..4 (starts at 1): closed hats: 0 none, 1 off-beat eighths, 2 accented sixteenths, 3 steady sixteenths, 4 sixteenths with ghost rolls
+  open  0..4 (starts at 0): open hat on the off-beat: 0 none, 1 short .. 4 long
+  tone  0..4 (starts at 2): dark to bright
+  shuffle  0..3 (starts at 0): swing of the in-between sixteenths, 0 straight

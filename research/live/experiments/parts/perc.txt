@@ -1,0 +1,10 @@
+PART perc
+Heard as: One percussion voice playing a euclidean pattern that can run against the bar.
+Settings (each on a ladder of whole numbers; a nudge moves one setting by -3..3 steps):
+  on  0..1 (starts at 0): 0 silent, 1 playing (fades over the glide)
+  level  0..8 (starts at 4): loudness in 1.5 dB steps
+  hits  1..9 (starts at 3): how many hits are spread over the pattern
+  rotate  0..15 (starts at 2): shift of the pattern in sixteenths (wraps)
+  length  0..4 (starts at 0): pattern length in sixteenths: 0=16, 1=12, 2=10, 3=7, 4=5 (shorter lengths phase against the kick)
+  timbre  0..4 (starts at 2): 0 low tom, 1 hand drum, 2 rim click, 3 metal, 4 high blip
+  decay  0..3 (starts at 1): short to long

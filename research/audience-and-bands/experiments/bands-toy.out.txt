@@ -1,0 +1,6 @@
+Six bands start identical. 200 seasons, 100 runs. Distance is 0 when two bands are the same; about 0.41 is what two random bands would be.
+way of sharing                                      picture distance   sound distance   changes refused   traits borrowed per band
+no sharing                                                0.42              0.27              3%                 0
+ferry: one trait from one neighbour, every 8 seasons      0.39              0.24              5%                25
+open: a fifth of traits from any band, every season       0.20              0.08              7%               561
+popular: a fifth of traits from the best-liked band       0.09              0.04             22%               562

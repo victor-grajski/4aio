@@ -1,0 +1,17 @@
+# working notes of the sessions, never published
+.task-notes/
+
+# large intermediates: every one can be rendered again from a score
+*.wav
+*.aiff
+*.flac
+*.mp4
+*.mov
+frames/
+out/
+
+# tools
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store

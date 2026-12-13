@@ -1,0 +1,10 @@
+# License for audio, images and writing
+
+Everything in this repository that is not code (recordings, rendered pictures,
+scores, notes and other writing) is licensed under Creative Commons Attribution 4.0
+International (CC BY 4.0).
+
+Copyright (c) 2026 Victor Grajski
+
+You may share and adapt this material for any purpose, as long as you give credit.
+Full terms: https://creativecommons.org/licenses/by/4.0/legalcode

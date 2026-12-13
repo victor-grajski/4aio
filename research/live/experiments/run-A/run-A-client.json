@@ -1,0 +1,156 @@
+[
+ {
+  "phrase": 0,
+  "same": true,
+  "event_lead_ms": 883,
+  "render_ms": 604,
+  "ready_lead_ms": 279
+ },
+ {
+  "phrase": 1,
+  "same": true,
+  "event_lead_ms": 881,
+  "render_ms": 628,
+  "ready_lead_ms": 253
+ },
+ {
+  "phrase": 2,
+  "same": true,
+  "event_lead_ms": 873,
+  "render_ms": 475,
+  "ready_lead_ms": 398
+ },
+ {
+  "phrase": 3,
+  "same": true,
+  "event_lead_ms": 1030,
+  "render_ms": 463,
+  "ready_lead_ms": 567
+ },
+ {
+  "phrase": 4,
+  "same": true,
+  "event_lead_ms": 1101,
+  "render_ms": 393,
+  "ready_lead_ms": 708
+ },
+ {
+  "phrase": 5,
+  "same": true,
+  "event_lead_ms": 893,
+  "render_ms": 570,
+  "ready_lead_ms": 323
+ },
+ {
+  "phrase": 6,
+  "same": true,
+  "event_lead_ms": 1041,
+  "render_ms": 508,
+  "ready_lead_ms": 533
+ },
+ {
+  "phrase": 7,
+  "same": true,
+  "event_lead_ms": 1050,
+  "render_ms": 460,
+  "ready_lead_ms": 590
+ },
+ {
+  "phrase": 8,
+  "same": true,
+  "event_lead_ms": 1055,
+  "render_ms": 416,
+  "ready_lead_ms": 639
+ },
+ {
+  "phrase": 9,
+  "same": true,
+  "event_lead_ms": 1051,
+  "render_ms": 415,
+  "ready_lead_ms": 636
+ },
+ {
+  "phrase": 10,
+  "same": true,
+  "event_lead_ms": 830,
+  "render_ms": 576,
+  "ready_lead_ms": 254
+ },
+ {
+  "phrase": 11,
+  "same": true,
+  "event_lead_ms": 1021,
+  "render_ms": 474,
+  "ready_lead_ms": 547
+ },
+ {
+  "phrase": 12,
+  "same": true,
+  "event_lead_ms": 1037,
+  "render_ms": 460,
+  "ready_lead_ms": 577
+ },
+ {
+  "phrase": 13,
+  "same": true,
+  "event_lead_ms": 953,
+  "render_ms": 618,
+  "ready_lead_ms": 335
+ },
+ {
+  "phrase": 14,
+  "same": true,
+  "event_lead_ms": 944,
+  "render_ms": 559,
+  "ready_lead_ms": 385
+ },
+ {
+  "phrase": 15,
+  "same": true,
+  "event_lead_ms": 946,
+  "render_ms": 519,
+  "ready_lead_ms": 427
+ },
+ {
+  "phrase": 16,
+  "same": true,
+  "event_lead_ms": 917,
+  "render_ms": 480,
+  "ready_lead_ms": 437
+ },
+ {
+  "phrase": 17,
+  "same": true,
+  "event_lead_ms": 1021,
+  "render_ms": 478,
+  "ready_lead_ms": 543
+ },
+ {
+  "phrase": 18,
+  "same": true,
+  "event_lead_ms": 1061,
+  "render_ms": 438,
+  "ready_lead_ms": 623
+ },
+ {
+  "phrase": 19,
+  "same": true,
+  "event_lead_ms": 1051,
+  "render_ms": 447,
+  "ready_lead_ms": 604
+ },
+ {
+  "phrase": 20,
+  "same": true,
+  "event_lead_ms": 989,
+  "render_ms": 652,
+  "ready_lead_ms": 337
+ },
+ {
+  "phrase": 21,
+  "same": true,
+  "event_lead_ms": 892,
+  "render_ms": 524,
+  "ready_lead_ms": 368
+ }
+]

@@ -1,0 +1,6 @@
+32 phrases, 600 random sets per way. Heaviness is where six kick and bass ladders end up, 0 = bottom, 1 = top. They start at 0.38.
+way of handing over the signal              end heaviness   moves per set   moves the audience touched
+no audience signal                              0.38            27.0               0.0
+tiebreak, at most one every 4 phrases           0.44            27.0               2.0
+players lean with the crowd                     0.46            27.1               2.4
+the crowd label becomes the move                0.73            31.4              10.3

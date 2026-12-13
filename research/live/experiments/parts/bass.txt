@@ -1,0 +1,11 @@
+PART bass
+Heard as: The low end under the kick: a rumble (the kick fed through a dark room) plus a sub pulse.
+Settings (each on a ladder of whole numbers; a nudge moves one setting by -3..3 steps):
+  on  0..1 (starts at 0): 0 silent, 1 playing (fades over the glide)
+  level  0..8 (starts at 4): loudness in 1.5 dB steps
+  depth  0..4 (starts at 1): low-pass of the rumble, 0 only sub, 4 growling
+  drift  0..3 (starts at 1): slow sweep of that low-pass over four bars, 0 still, 3 wide
+  grit  0..4 (starts at 1): saturation of the rumble, clean to gritty (adds harmonics small speakers can play)
+  tail  0..4 (starts at 2): how long the room under the kick rings, tight to long
+  motion  0..4 (starts at 1): sub pulse pattern: 0 none (rumble only), 1 off-beat, 2 off-beat pairs, 3 rolling sixteenths, 4 three-against-four
+  note  0..3 (starts at 0): pitch of the sub: 0 root, 1 flat second above, 2 flat seventh below, 3 minor third above
