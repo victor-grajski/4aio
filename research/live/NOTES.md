@@ -306,3 +306,54 @@ work produces per-phrase measures, they could be the same numbers.
 3. Port the painter to a shader; measure frame rate on his Mac.
 4. A 30-minute unattended run with fresh-call players, the understudy and one forced player crash.
 5. A second swarm joining as visitors over a real network connection.
+
+## 11. First live page (Dec 13, 01:05 UTC): "Swarm live room 01"
+
+Private page, source in `page-01/`. Built on his "We can still prototype the live piece". Nobody has heard or seen it yet, and it has not run in a real browser.
+
+What it is:
+- The proof-02 engine runs in the page's main thread and stays 1.5 s ahead of the speakers (4 s when the tab is hidden). A small audio worklet only plays the blocks it is sent; an older script node is the fallback.
+- A phrase closes when the render head reaches its top. `live.js` holds an open-ended score (`LiveScore`), the driver (`LiveSet`) and a painter that reads meters taken as the sound is made (`LivePainter`). The proof's `protocol.js` and `paint.js` are unchanged; `audio.js` differs by two marked lines that make the meter buffer a ring.
+- Three kinds of players (`players.js`): the recorded run A moves (22 phrases, ends by itself); code players (rules and dice on a slow rise and fall, endless, no model); agent players (each seat asked from the page with a small memoryless packet, two seats per phrase, an answer more than one phrase late is dropped, a failed call is a hold). The agent mode only shows where the page is allowed to ask the model.
+- The page shows each seat, every move with its note, and a health line (engine load, picture frames a second and ms a frame, dropouts, seconds ahead), which is the measurement still missing from a real laptop.
+
+Checks (all outside a browser, in Node):
+- `experiments/test_live.js`: live score walk equals the proof's walk; live driver audio equals the unmodified engine on 15,792,000 samples with irregular top-ups; live picture within 6 of 255 of the baked painter at 9 times.
+- `experiments/test_players.js`: code players, 70 phrases, 64 moves, 0 refused, peak 0.77, master about -11 dB by the end (kick level and drive creep up over time: worth a ceiling).
+- `experiments/test_app.js`: the page's own `app.js` and `worklet.js` run on a made-up clock with stand-ins for the DOM and Web Audio. Recorded mode played to its end and the worklet's output matched the offline engine on all 15,792,000 samples; code mode and a stand-in agent mode (answers after 1 to 4 s, some rubbish, some rate limits) started, took moves and ended on the End button with no error.
+
+Not known until it runs on his Mac: whether the worklet module loads inside the page viewer (else the fallback is used), dropouts under real scheduling, picture speed at 480 by 270, whether asking the model from the page works and how fast it answers.
+
+Open for the next stretch: fix the room flaws in section 7 (the page has no hold-wipes-queue flaw because a seat has one queue slot, but a glide still locks a part at the ending); shader port; a visitor seat; ceiling on the code players' loudness creep.
+
+## 12. Second live page: Light and fog on the graphics chip (Dec 13, 05:10 UTC)
+
+His feedback on room 01 (Dec 13, relayed): he dug the music for the most part, and the pictures that spoke to him most were Liquid and "the fog one". Those are the direction map's Liquid and Light and fog (v1_liquid, v4_lightfog). He did not say which player mode he used or what the coping line read.
+
+What was built: page "Swarm live room 02" (private to him; source in page-02/, room 01 untouched in page-01/).
+- fog.js: the map's first draft of Light and fog (directions/v4_lightfog/direction.py, read only) rewritten as one WebGL2 fragment shader. Six haze slabs, shaft, blades, floor, wall, veil, same formulas. Everything that depends on the clock is computed in JavaScript in double precision and passed as wrapped offsets, so the picture does not degrade over hours (the Python draft uses 32-bit time).
+- noise.json: the draft's three noise fields for seed 1 as 16-bit whole numbers in base64 (the page service does not serve raw binary files). Loaded into one RGB half-float texture, linear, repeating.
+- picture.js: compiles, uploads, draws; draws one 64x36 test frame at load and reads it back (expected mean brightness 78 of 255, accepted within 20%). Any failure, or the browser taking the chip away, puts the page back on the room 01 path (Liquid on a plain canvas).
+- Liquid is still the CPU painter at 480x270, uploaded as a texture each time it is painted (30 a second at most) and only while it shows.
+- Dissolve: a soft patch mask from two noise lookups, spread across the whole turn. Drift mode: fog 5 phrases, turn 3, liquid 5, turn 3 (a 16 phrase cycle, about 3:53). A choice made by hand dissolves over 8 seconds.
+- From the set to the four curves (curvesFromState in fog.js; my own first guess, the map only fixed what each curve does): low = kick and bass presence weighted by level, weight, depth, tail, cut by a raised high-pass; top = hats by level, density, open, dulled by a closed filter, plus a little line by cutoff; tex = perc by level, hits, length, plus room noise and delay; tension = 0.22 + filter closed or thinned + kick out while others play + a little drive, resonance, grit. The values are the eased settings at the moment being heard, then the draft's own 0.7 s followers and 8 s afterglow follower.
+
+Checks (experiments/fog/, experiments/test_app2.js):
+- verify.py: shader run offscreen (moderngl, EGL, Mesa llvmpipe software renderer) against the Python draft at 320x180 (the draft's haze grid, so nothing is resampled), grain off on both sides, 14 moments: the nine arc times, an afterglow, two times hours into a set, both extremes of the curves. Largest difference 0.32 of one step in 255; under 0.1 for every time inside the 64 s arc.
+- test_app2.js: whole page on a made-up clock. Without a chip: recorded session, 15,792,000 samples, 0 differ from the proof engine (sound path unchanged from room 01). With a stand-in chip: code players and agent players (stand-in model) run with no errors, fog share goes 1 to 0 and back, liquid is not painted while only fog shows, taking the chip away mid-set falls back to Liquid without an error.
+- dissolve-sheet.png: eight moments of a code-player set, five fog shares each, rendered with the software chip. Looked at by me only.
+
+Not known:
+- Nothing has run on a real graphics chip or in a real browser. Frame rate at 1280x720 and 1920x1080 on his M2 Air is the number to get (the page shows it and drops a size after four slow seconds).
+- Whether a real chip's coarser texture filtering shows as stepping in the slow warp fields.
+- Whether the mapping makes the fog feel tied to the set. With code players the curves move little after the opening (low about 0.8, tension about 0.2), because those players rarely touch the filter and never drop the kick.
+- The two pictures keep their own colours, so the dissolve is also a palette change.
+
+Open, for the map thread's information (not a request): the port is of its first draft; if the draft changes, fog.js needs the same change, and verify.py will show the difference. The port keeps the draft's five palette roles as uniforms, so a palette from the set is one uniform away.
+
+Still open from sections 10 and 11: the room's flaws (a glide locks a part at the ending, stamped moves, no shared plan), a visitor seat, a loudness ceiling for code players, Liquid on the chip, a run over an hour.
+
+Added 05:12 UTC, after reading the map's notes again and the main chat:
+- The map's own blend scores put Liquid with Light and fog among its worst pairs (screen 0.23, crossfade 0.20), and its section 10 says a set that leans on both needs a bridge between them. Room 02 does not layer them as partners; it passes through a patch dissolve for three phrases (about 44 s) each way. That turn is the part of the page most likely to look wrong. If the map builds a bridge picture, the drift should go through it.
+- He confirmed in the main chat (Dec 12, 9:07 PM his time) that "the liquid and the fog thing" meant the direction map's pictures.
+- In the same message (sent to the toolkit and map threads, not to this one) he spoke of taking over one part himself, such as the lead's sequencer, of those takeovers being kept as learning moments, and of skipping ahead to the next phrase. Information only here: a seat a person can take and a skip are both changes to the live room (LiveSet.collect already takes a move per seat per phrase from any source; a skip means closing the phrase early, which the engine does not do today).

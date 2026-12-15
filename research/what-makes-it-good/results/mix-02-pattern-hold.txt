@@ -1,0 +1,42 @@
+== Liquid layers (20 phrases)
+  SILENT    line  steps[12] 0 -> 2  phrases 0 to 2  at -120 dB  
+  SILENT    perc  length    0 -> 1  phrases 0 to 2  at -120 dB  
+  FADING IN hats  density   1 -> 2  phrases 8 to 10  at -31 dB  0 phrase(s) after its level rise ends
+  STEADY    perc  rotate    2 -> 3  phrases 8 to 12  at -27 dB  
+  FADING IN hats  open      0 -> 1  phrases 10 to 12  at -24 dB  0 phrase(s) after its last change, itself made while fading in
+  STEADY    perc  hits      3 -> 4  phrases 13 to 15  at -26 dB  in the mixer's fade-out of the track
+== Sand plate (20 phrases)
+  SILENT    line  length    0 -> 2  phrases 0 to 2  at -120 dB  
+  SILENT    line  length    2 -> 3  phrases 2 to 4  at -120 dB  
+  FADING IN bass  motion    1 -> 4  phrases 4 to 6  at -23 dB  in the mixer's fade-in of the track
+  SILENT    line  steps[6]  0 -> 2  phrases 4 to 6  at -120 dB  
+  FADING IN perc  length    0 -> 3  phrases 5 to 7  at -25 dB  0 phrase(s) after its fade-in ends; in the mixer's fade-in of the track
+  FADING IN hats  density   1 -> 2  phrases 8 to 10  at -32 dB  0 phrase(s) after its level rise ends
+  STEADY    perc  hits      3 -> 5  phrases 9 to 13  at -23 dB  
+  FADING IN hats  open      0 -> 1  phrases 11 to 13  at -25 dB  1 phrase(s) after its last change, itself made while fading in
+  STEADY    perc  rotate    2 -> 3  phrases 14 to 16  at -22 dB  in the mixer's fade-out of the track
+  STEADY    perc  hits      5 -> 3  phrases 16 to 20  at -23 dB  in the mixer's fade-out of the track
+  STEADY    hats  open      1 -> 0  phrases 17 to 19  at -28 dB  in the mixer's fade-out of the track
+== Cut glass (20 phrases)
+  SILENT    line  steps[12] 0 -> 2  phrases 0 to 2  at -120 dB  
+  SILENT    perc  timbre    2 -> 3  phrases 0 to 2  at -120 dB    [sound switched per hit]
+  FADING IN hats  density   1 -> 2  phrases 8 to 10  at -32 dB  0 phrase(s) after its level rise ends
+  STEADY    perc  length    0 -> 1  phrases 8 to 10  at -28 dB  
+  FADING IN hats  open      0 -> 1  phrases 11 to 13  at -25 dB  1 phrase(s) after its last change, itself made while fading in
+  STEADY    bass  motion    1 -> 2  phrases 14 to 16  at -22 dB  in the mixer's fade-out of the track
+  STEADY    perc  hits      3 -> 4  phrases 14 to 18  at -27 dB  in the mixer's fade-out of the track
+  STEADY    hats  open      1 -> 0  phrases 16 to 20  at -25 dB  in the mixer's fade-out of the track
+== Night window (20 phrases)
+  SILENT    line  steps[12] 0 -> 3  phrases 0 to 2  at -120 dB  
+  SILENT    perc  timbre    2 -> 1  phrases 0 to 2  at -120 dB    [sound switched per hit]
+  STEADY    perc  length    0 -> 1  phrases 8 to 10  at -24 dB  
+  FADING IN hats  open      0 -> 1  phrases 10 to 12  at -23 dB  0 phrase(s) after its level rise ends
+  STEADY    perc  decay     1 -> 2  phrases 12 to 14  at -22 dB    [sound switched per hit]
+== pattern changes by part: silent / fading in / rising / steady / phrases of shuffled pattern
+  line  6 / 0 / 0 / 0 / 0
+  perc  1 / 1 / 0 / 8 / 26
+  hats  0 / 7 / 0 / 2 / 20
+  bass  0 / 1 / 0 / 1 / 4
+  FLAG  pattern changes while a part is fading in: 9 (limit 0)
+  PASS  pattern changes while a part is still rising: 0 (limit 0)
+  INFO  pattern changes while heard at a settled level: 11; while silent: 7; phrases with a shuffled pattern, all parts: 50

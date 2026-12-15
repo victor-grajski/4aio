@@ -1,0 +1,62 @@
+mix phrase  0 (0:00) | Liquid layers p0 master -36.9 kick -35.1 high -50.8 moves: kick on+1, bass on+1, perc length+1, pad on+1, texture on+1
+mix phrase  1 (0:15) | Liquid layers p1 master -18.5 kick -16.3 high -45
+mix phrase  2 (0:29) | Liquid layers p2 master -15.4 kick -13.1 high -43.7 moves: bass depth+1, hats on+1, perc on+1, line on+1, space reverb+1
+mix phrase  3 (0:44) | Liquid layers p3 master -15.3 kick -13.1 high -44
+mix phrase  4 (0:58) | Liquid layers p4 master -15.2 kick -13.1 high -37.9 moves: pad bright+1, texture kind+2
+mix phrase  5 (1:13) | Liquid layers p5 master -15.1 kick -13.1 high -39
+mix phrase  6 (1:27) | Liquid layers p6 master -15.1 kick -13.1 high -38.2 moves: bass drift+1, hats level+3, line cutoff+2
+mix phrase  7 (1:42) | Liquid layers p7 master -15.1 kick -13.1 high -36.5
+mix phrase  8 (1:56) | Liquid layers p8 master -15 kick -13.1 high -37.5 moves: bass tail+2, hats density+1, perc rotate+1, pad voicing+1, space filter-2
+mix phrase  9 (2:11) | Liquid layers p9 master -15.1 kick -13.1 high -41.9
+mix phrase 10 (2:25) | Liquid layers p10 master -14.9 kick -12.8 high -41.8 moves: kick drive+1, bass tail-2, hats open+1, line step+2, space filter+2, texture kind+1
+mix phrase 11 (2:40) | Liquid layers p11 master -13.9 kick -11.9 high -31.5
+mix phrase 12 (2:55) | Liquid layers p12 master -13.8 kick -11.8 high -28.4 moves: kick level-1, line level+2, space duck+1
+mix phrase 13 (3:09) | Liquid layers p13 master -14.5 kick -12.8 high -28.8 moves: bass grit+1, hats level-1, perc hits+1, pad motion+1
+mix phrase 14 (3:24) | Liquid layers p14 master -14.7 kick -13.1 high -29.8 moves: line delay+1 | Sand plate p0 master -37 kick -35.1 high -51 moves: kick on+1, bass on+1, line length+3, space reverb-1, texture on+1
+mix phrase 15 (3:38) | Liquid layers p15 master -14.7 kick -13.1 high -29.9 | Sand plate p1 master -18.5 kick -16.3 high -48.5 moves: perc on+1, pad on+1
+mix phrase 16 (3:53) | Liquid layers p16 master -14.7 kick -13.1 high -29.9 | Sand plate p2 master -15.4 kick -13.1 high -46 moves: bass tail-1, hats on+1, line on+1
+mix phrase 17 (4:07) | Liquid layers p17 master -14.7 kick -13.1 high -30 | Sand plate p3 master -15.3 kick -13.2 high -43.8 moves: kick weight-1
+mix phrase 18 (4:22) | Liquid layers p18 master -14.7 kick -13.1 high -29.9 | Sand plate p4 master -15.4 kick -13.5 high -38.2 moves: bass motion+3, space delay+1, texture kind+2
+mix phrase 19 (4:36) | Liquid layers p19 master -14.7 kick -13.1 high -30 | Sand plate p5 master -15.7 kick -13.9 high -39.6 moves: perc length+3, pad level-2
+mix phrase 20 (4:51) | Sand plate p6 master -16.1 kick -14.2 high -38.4 moves: bass level+2, hats level+3, line reso+1
+mix phrase 21 (5:05) | Sand plate p7 master -15.9 kick -14.3 high -36.4 moves: pad voicing+1, texture tone+1
+mix phrase 22 (5:20) | Sand plate p8 master -15.7 kick -14.3 high -35.9 moves: bass depth+2, hats density+1
+mix phrase 23 (5:35) | Sand plate p9 master -17.4 kick -16.8 high -37 moves: kick on-1, perc hits+2, line cutoff+2, space filter-2
+mix phrase 24 (5:49) | Sand plate p10 master -21.2 kick -33.8 high -40.6
+mix phrase 25 (6:04) | Sand plate p11 master -20.5 kick -36.3 high -39.8 moves: kick on+1, hats open+1, pad bright+2, space filter+2, texture kind+3
+mix phrase 26 (6:18) | Sand plate p12 master -17.6 kick -17.4 high -31.4 moves: bass grit+1
+mix phrase 27 (6:33) | Sand plate p13 master -15.3 kick -14.1 high -28.9 moves: kick weight+1, hats level-2, line length+3, space duck+1
+mix phrase 28 (6:47) | Sand plate p14 master -14.9 kick -13.4 high -30.7 moves: bass drift+1, perc rotate+1 | Cut glass p0 master -37.2 kick -35.1 high -50.8 moves: kick on+1, bass on+1, perc timbre+1, pad on+1, space reverb-1, texture on+1
+mix phrase 29 (7:02) | Sand plate p15 master -14.7 kick -13.1 high -31.1 moves: line delay+1, texture kind-2 | Cut glass p1 master -18.7 kick -16.3 high -45.1 moves: line step+1
+mix phrase 30 (7:16) | Sand plate p16 master -14.7 kick -13.1 high -31.2 moves: bass depth-2, perc hits-2, pad voicing-1, space delay-1 | Cut glass p2 master -15.5 kick -13.1 high -43.7 moves: hats on+1, perc on+1, texture kind+1
+mix phrase 31 (7:31) | Sand plate p17 master -14.6 kick -13.1 high -32.3 moves: hats open-1, line cutoff-2 | Cut glass p3 master -15.4 kick -13.1 high -43.8 moves: line on+1
+mix phrase 32 (7:45) | Sand plate p18 master -14.6 kick -13.1 high -34.5 | Cut glass p4 master -15.4 kick -13.2 high -39.5 moves: kick weight-1, pad level-2
+mix phrase 33 (8:00) | Sand plate p19 master -14.6 kick -13.1 high -36.1 | Cut glass p5 master -15.6 kick -13.5 high -36.9 moves: bass depth+2
+mix phrase 34 (8:15) | Cut glass p6 master -15.9 kick -13.9 high -36.3 moves: hats level+3, perc level-3, line cutoff+2, texture level+2
+mix phrase 35 (8:29) | Cut glass p7 master -16.3 kick -14.2 high -35.9
+mix phrase 36 (8:44) | Cut glass p8 master -16.4 kick -14.3 high -35.6 moves: hats density+1, perc length+1
+mix phrase 37 (8:58) | Cut glass p9 master -16.4 kick -14.3 high -36.4 moves: bass grit+1, pad voicing+1, space filter-2, texture kind+1
+mix phrase 38 (9:13) | Cut glass p10 master -16.4 kick -14.3 high -41
+mix phrase 39 (9:27) | Cut glass p11 master -15.9 kick -14 high -42.5 moves: kick drive+1, bass tail-1, hats open+1, line delay+1, space filter+2
+mix phrase 40 (9:42) | Cut glass p12 master -15 kick -13 high -32.2
+mix phrase 41 (9:56) | Cut glass p13 master -14.8 kick -13 high -28.8 moves: kick level-1, pad bright+1
+mix phrase 42 (10:11) | Cut glass p14 master -15.5 kick -13.9 high -29.2 moves: bass motion+1, hats level-1, perc hits+1, line reso+1, texture level-1 | Night window p0 master -37.4 kick -35.1 high -50.9 moves: kick on+1, bass on+1, perc timbre-1, line delay+1, space reverb+1, texture on+1
+mix phrase 43 (10:25) | Cut glass p15 master -15.8 kick -14.3 high -29.8 moves: space delay+1 | Night window p1 master -18.7 kick -16.3 high -48.5
+mix phrase 44 (10:40) | Cut glass p16 master -15.8 kick -14.3 high -30.1 moves: bass depth-1, hats open-1, line cutoff-2, pad bright-1, texture depth+1 | Night window p2 master -15.4 kick -13.1 high -46 moves: kick weight+1, bass tail+1, hats on+1, perc on+1, line on+1, pad on+1
+mix phrase 45 (10:55) | Cut glass p17 master -15.8 kick -14.3 high -31.8 | Night window p3 master -15.1 kick -12.8 high -44.4
+mix phrase 46 (11:09) | Cut glass p18 master -15.9 kick -14.3 high -32.9 | Night window p4 master -14.6 kick -12.4 high -37.6 moves: space delay+1, texture level+2
+mix phrase 47 (11:24) | Cut glass p19 master -15.8 kick -14.3 high -35.6 | Night window p5 master -14.2 kick -12.2 high -39.5
+mix phrase 48 (11:38) | Night window p6 master -14.1 kick -12.2 high -38.4 moves: kick drive-1, bass depth+1, hats level+3, perc level-2, line cutoff+2
+mix phrase 49 (11:53) | Night window p7 master -14.5 kick -12.5 high -36.9
+mix phrase 50 (12:07) | Night window p8 master -14.9 kick -13 high -34.2 moves: hats level+1, perc length+1, pad voicing+1, texture kind+3
+mix phrase 51 (12:22) | Night window p9 master -15.2 kick -13.4 high -35.1
+mix phrase 52 (12:36) | Night window p10 master -15.3 kick -13.5 high -35.4 moves: bass depth-2, hats open+1, line length+3, space filter-2
+mix phrase 53 (12:51) | Night window p11 master -15.2 kick -13.5 high -41
+mix phrase 54 (13:05) | Night window p12 master -15.2 kick -13.5 high -42.3 moves: kick tone+1, bass depth+3, hats level-3, perc decay+1, line step+2, pad bright+1, space filter+2, texture tone+1
+mix phrase 55 (13:20) | Night window p13 master -14.8 kick -13.5 high -33.2
+mix phrase 56 (13:35) | Night window p14 master -14.7 kick -13.5 high -32.9 moves: bass tail+1, hats on-1, perc level-2, line delay+1, pad motion-1, space reverb+1
+mix phrase 57 (13:49) | Night window p15 master -14.9 kick -13.5 high -38.6 moves: texture on-1
+mix phrase 58 (14:04) | Night window p16 master -15.4 kick -13.5 high -43.7 moves: bass on-1, perc on-1, line on-1, space filter-3
+mix phrase 59 (14:18) | Night window p17 master -18.1 kick -16 high -45.4 moves: kick on-1
+mix phrase 60 (14:33) | Night window p18 master -27.1 kick -32.9 high -49.3 moves: pad on-1
+mix phrase 61 (14:47) | Night window p19 master -44.3 kick -120 high -66.3

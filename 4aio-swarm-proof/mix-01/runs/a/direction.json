@@ -1,0 +1,8 @@
+{
+ "name": "Liquid layers",
+ "line": "A slow liquid surface: soft layers of colour bent by a flow, thin glowing threads riding it, a dark mass rising from below, and a fine second surface drifting on top.",
+ "sound": "The reference sound of the mix: deep, even and patient, with a sculpted low end and every change blended in.",
+ "dialect": { "bpm": 132, "root": 0, "delaySteps": 3, "hatMetal": 1, "padDetune": 1, "rumble": 1 },
+ "phrases": 20,
+ "mix": { "slot": 1, "of": 4, "note": "This track opens a mix of four tracks, so it starts from silence and has to make its own beginning. From your phrase 14 the next track is blended in over you: a mixer slowly fades your top end out and hands the low end (below 200 Hz) to the next track around your phrase 17. So do not empty the track yourselves at the end. Stay full and steady through phrase 16, and keep kick and bass on to the end. Phrases 4 to 13 are where this track is heard alone and its own idea has to be clear." }
+}

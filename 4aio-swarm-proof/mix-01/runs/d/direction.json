@@ -1,0 +1,30 @@
+{
+ "name": "Night window",
+ "line": "A dark window with a far city behind it, all out of focus: separate round and many-sided discs of light at several depths slide past sideways, the near ones faster than the far ones, over wet ground that mirrors each lamp as a long streak of ripples, with a garland of small lamps tracing the melody and beads of water on the glass.",
+ "sound": "The last track and the furthest away: play everything as if heard through glass from across the water, with weight instead of bite in the kick, long echoes left to ring, a wide slow pad, thin sparse hats, and in the last phrases let the parts leave one at a time so that the room empties and the mix ends close to silence.",
+ "sees": {
+  "kick": "Your lamps are the nearest ones, very large dim red discs that pass fastest: on brings them in one at a time and sets the whole window travelling faster, level makes them brighter, weight makes them larger, tone warms them from deep red toward amber, and drive hardens their soft edge into a bright ring.",
+  "bass": "You are the wet ground under the lamps: on and level bring up the long reflections and the sheen at the waterline, depth makes the streaks reach further toward the viewer, drift shifts their dashes further sideways, grit makes the dashes harder and more uneven, tail closes the gaps until each streak runs unbroken, motion sends the ripples down the streaks faster, and note changes the tint of the ground.",
+  "hats": "You are the beads of water on the glass, each one catching the light of the lamp behind it: on brings them in one by one, level makes them brighter, density puts more of them on the pane, open swells them into small clear rings with a highlight, tone turns them from warm grey to cold white, and shuffle makes their paths down the pane waver.",
+  "perc": "Your marks are the many-sided discs at a middle depth: on brings them in one by one, level makes them brighter, hits puts more of them along the way, rotate turns every disc about its centre, length makes them larger, timbre changes how many sides they have (eight down to four) and which colour of the set they take, and decay softens their edges and rounds their corners.",
+  "line": "You are the garland, one small lamp for every note of your sequence at the height of its pitch, with gaps for the rests: on lights the lamps one by one, level makes them brighter, cutoff turns them from deep orange toward pale gold, reso puts a hard bright point in the middle of each, decay makes them larger, length changes after how many lamps the shape of the chain repeats, and delay trails up to three larger, fainter echoes behind each lamp.",
+  "pad": "You are the city and its colour: on brings up the round lamps at three depths one at a time and gives every lamp in the picture its colour (without you all light is pale sodium), level deepens the colour, bright makes the lamps and the air above the ground brighter, voicing melts the whole set of lamp colours into another set, and motion makes the lamps swell, dim and bob more.",
+  "space": "You are the lens and the pane: reverb throws every lamp further out of focus with wider halos, delay puts a faint second image beside each city lamp and spreads the garland's echoes, filter below the middle dims and softens everything while above the middle it hollows the lamps into rings and lifts the dark, duck favours the near red lamps a little over the rest, and noise adds grain and haze around the lamps.",
+  "texture": "You are the mist on the glass, where the sharp lamps dim and their soft light spreads: on and level bring it up, kind changes its shape (wide patches, speckled dust, long streaks down the pane, a band that climbs and falls, a few large clouds, a sweep from one side), tone makes it paler, motion makes it drift faster, and depth makes it glow more with wider, softer edges."
+ },
+ "dialect": {
+  "bpm": 132,
+  "root": 5,
+  "delaySteps": 6,
+  "hatMetal": 1.1,
+  "padDetune": 1.6,
+  "rumble": 1.25
+ },
+ "dialectWhy": "The longest echo, the widest pad and the largest dark room put this track furthest away, like lights across water, while slightly higher hat metal keeps the beads on the glass fine and close.",
+ "phrases": 20,
+ "mix": {
+  "slot": 4,
+  "of": 4,
+  "note": "This track is the last of four in a mix. Your phrases 0 to 5 are heard under the previous track: a mixer fades your top end in slowly and hands you the low end (below 200 Hz) during your phrase 3, so kick and bass should be up by phrase 2 and the rest can come in behind them. From phrase 6 on the track is heard alone: that is where its own idea has to be clear. You close the whole mix: bring it to rest yourselves over the last four phrases or so, the parts leaving one at a time, ending by phrase 20."
+ }
+}

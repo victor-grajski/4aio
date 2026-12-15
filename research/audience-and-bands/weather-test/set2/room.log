@@ -1,0 +1,33 @@
+room on 7412
+phrase 0 kick on 0 → 1 over 4 phrases | hats level 4 → 3 over 2 phrases | perc timbre 2 → 1 over 2 phrases | pad on 0 → 1 over 4 phrases | space filter 3 → 1 over 2 phrases | master -48.1
+phrase 1 bass on 0 → 1 over 4 phrases | line level 4 → 3 over 2 phrases | master -34.1
+phrase 2 hats tone 2 → 1 over 2 phrases | perc level 4 → 3 over 2 phrases | master -22.3
+phrase 3 (all hold) | master -16.7
+phrase 4 hats on 0 → 1 over 4 phrases | master -15.4
+phrase 5 (all hold) | master -15.2
+phrase 6 bass tail 2 → 3 over 4 phrases | perc on 0 → 1 over 4 phrases | line on 0 → 1 over 8 phrases | space filter 1 → 2 over 4 phrases | master -15.2
+phrase 7 (all hold) | master -15.3
+phrase 8 (all hold) | master -15.2
+phrase 9 (all hold) | master -15.2
+phrase 10 (all hold) | master -15.1
+phrase 11 perc level 3 → 2 over 4 phrases | master -15.1
+phrase 12 kick weight 2 → 3 over 4 phrases | bass level 4 → 5 over 4 phrases | master -15.1
+phrase 13 (all hold) | master -14.8
+phrase 14 (all hold) | master -14.5
+phrase 15 (all hold) | master -14.3
+phrase 16 hats density 1 → 2 over 4 phrases | perc length 0 → 1 over 4 phrases | line step 12: 0 → 2 over 4 phrases | pad voicing 0 → 1 over 8 phrases | master -14.2
+phrase 17 bass depth 1 → 2 over 4 phrases | master -14.2
+phrase 18 (all hold) | master -14.2
+phrase 19 (all hold) | master -14.2
+phrase 20 kick level 4 → 5 over 4 phrases | master -14.1
+phrase 21 (all hold) | master -13.8
+phrase 22 (all hold) | master -13.3
+phrase 23 line on 1 → 0 over 8 phrases | master -13
+phrase 24 bass level 5 → 6 over 2 phrases | hats density 2 → 1 over 2 phrases | pad on 1 → 0 over 8 phrases | space filter 2 → 0 over 8 phrases | master -12.9
+phrase 25 perc on 1 → 0 over 4 phrases | master -12.8
+phrase 26 hats on 1 → 0 over 4 phrases | master -12.9
+phrase 27 (all hold) | master -13
+phrase 28 kick on 1 → 0 over 4 phrases | bass on 1 → 0 over 4 phrases | master -13.8
+phrase 29 (all hold) | master -19
+phrase 30 (all hold) | master -30.3
+phrase 31 (all hold) | master -53.1

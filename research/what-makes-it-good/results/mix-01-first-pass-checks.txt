@@ -1,0 +1,13 @@
+FLAG  eased changes: hard edges in the spectrum                          54           <= 2       verdict  at 73 s, 74 s, 138 s, 140 s, 142 s, 164 s, 198 s, 200 s, 298 s, 302 s, 356 s, 358 s, 360 s, 369 s
+FLAG  lead: level of the plucked voice against the mix (dB, about +-2)   -16.5        <= -17     verdict  
+PASS  low end: mono below 150 Hz (1 = fully mono)                        0.991        >= 0.95    sources  
+PASS  low end: bar-to-bar wobble of the sub level (dB)                   0.33         <= 0.5     verdict  weak: he did not fault either low end
+INFO  low end: strongest sub frequency (Hz)                              50.6                    none     should sit on the key note
+INFO  low end: how far the sub falls inside one beat (dB)                16.8                    none     
+INFO  low end: sub minus low-mid (dB)                                    7.1                     none     
+PASS  tempo (BPM)                                                        132.0        120..140   sources  
+INFO  a loop that runs against the bar (repeat length in sixteenths)     none heard              sources  strength 0.74 against 0.80 at 16
+INFO  sameness: change one bar apart (dB)                                0.88                    none     
+INFO  novelty: change 32 bars apart (dB)                                 4.4                     none     needs reference tracks to set a band
+INFO  share of movement in 11 to 50 s cycles                             0.13                    sources  one thesis puts most slow modulation here
+INFO  mid band 350 Hz..1.4 kHz share of the mix (dB)                     -15.9                   none     

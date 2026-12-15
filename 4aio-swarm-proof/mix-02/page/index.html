@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swarm mix 02</title>
+<meta name="description" content="Swarm mix 02: a fifteen minute audiovisual techno mix. Four tracks, each written one gliding move at a time by a group of agents, blended into one continuous set, with four abstract pictures that dissolve into each other. Press Play to hear the mix and watch the picture; the page shows every move and the words each agent gave for it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root {
+  /* layout: one left-aligned column; the canvas first, then the timeline of the whole mix, then what is happening now, then reading matter */
+  color-scheme: dark;
+  --ground: #0b0c0e;
+  --panel: #14161a;
+  --rule: #2a2d33;
+  --text: #dcd9d3;
+  --muted: #8f9194;
+  --pale: #b9c0c6;
+  --accent: #d5381f;
+  --glide: #c9b441;
+  --sounding: #4a5058;
+  --display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--ground); color: var(--text); font: 400 16px/1.55 var(--body); -webkit-text-size-adjust: 100%; }
+main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 64px; display: flex; flex-direction: column; gap: 36px; }
+main > * { min-width: 0; }
+h1 { font: 600 44px/1 var(--display); letter-spacing: 0.02em; text-transform: uppercase; margin: 0 0 8px; text-wrap: balance; }
+h2 { font: 600 22px/1.15 var(--display); letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 12px; color: var(--pale); text-wrap: balance; }
+h3 { font: 600 17px/1.2 var(--display); letter-spacing: 0.06em; text-transform: uppercase; margin: 14px 0 6px; color: var(--pale); }
+p { margin: 0 0 10px; max-width: 66ch; }
+.lede { color: var(--muted); margin: 0 0 10px; }
+#intro p:last-child { margin-bottom: 0; }
+.stage { display: flex; flex-direction: column; gap: 12px; }
+#cv { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0b0c0e; border: 1px solid var(--rule); }
+.transport { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+button { font: inherit; color: inherit; }
+#play { font: 600 18px/1 var(--display); letter-spacing: 0.1em; text-transform: uppercase; background: var(--accent); color: #fff; border: 0; padding: 12px 26px; min-width: 112px; cursor: pointer; }
+#play:hover { filter: brightness(1.12); }
+#play:disabled { background: var(--rule); color: var(--muted); cursor: default; }
+button:focus-visible, .scroll:focus-visible, summary:focus-visible, input:focus-visible, .tlbox:focus-visible { outline: 2px solid var(--pale); outline-offset: 2px; }
+#clock { font: 400 15px var(--mono); font-variant-numeric: tabular-nums; color: var(--text); }
+#where { font: 400 13px var(--mono); color: var(--muted); }
+#seek { flex: 1 1 100%; width: 100%; margin: 0; accent-color: var(--accent); cursor: pointer; }
+#title { font: 600 24px/1.15 var(--display); letter-spacing: 0.05em; text-transform: uppercase; color: var(--text); margin: 0; min-height: 28px; max-width: none; }
+#cap { font: 400 17px/1.4 var(--body); font-style: italic; color: var(--pale); margin: 0; min-height: 2.8em; max-width: none; opacity: 0; transition: opacity 0.7s ease; }
+#cap.on { opacity: 0.85; }
+.hint { font-size: 13px; color: var(--muted); margin: 0; }
+#msg { color: var(--accent); font-size: 14px; margin: 0; }
+#msg:empty { display: none; }
+
+.tlbox { overflow-x: auto; border: 1px solid var(--rule); padding: 10px; }
+.tl { position: relative; display: grid; gap: 5px 1px; min-width: 620px; cursor: pointer; }
+.tl .ov { background: rgba(201, 180, 65, 0.08); }
+.tl #lv { display: block; width: 100%; height: 26px; }
+.band { display: grid; grid-template-columns: repeat(20, 1fr); grid-auto-rows: 5px; gap: 1px; z-index: 1; }
+.cell { background: var(--panel); }
+.cell.gl { box-shadow: inset 0 -2px 0 var(--glide); }
+.cell.mv { background: var(--accent) !important; }
+.blab { font: 400 11px/1.2 var(--mono); color: var(--muted); align-self: center; padding: 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; z-index: 1; }
+.blab.left { text-align: right; }
+.vrow { position: relative; height: 12px; border-top: 1px solid var(--rule); z-index: 1; }
+.vmark { position: absolute; top: 4px; height: 5px; min-width: 3px; background: var(--pale); }
+.playhead { position: absolute; top: 0; bottom: 0; width: 1px; background: #fff; opacity: 0.8; pointer-events: none; z-index: 2; left: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); margin-top: 10px; }
+.legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; background: var(--panel); }
+.legend .l-on::before { background: var(--sounding); }
+.legend .l-gl::before { background: var(--glide); height: 3px; width: 22px; vertical-align: 2px; }
+.legend .l-mv::before { background: var(--accent); height: 5px; vertical-align: 2px; }
+.legend .l-ov::before { background: rgba(201, 180, 65, 0.25); }
+.legend .l-vo::before { background: var(--pale); height: 5px; vertical-align: 2px; }
+
+.moves { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.moves li { display: grid; grid-template-columns: 62px 250px 1fr 64px; gap: 12px; padding: 6px 0; border-top: 1px solid var(--rule); font-size: 14px; }
+.moves .pt { font-family: var(--mono); color: var(--muted); }
+.moves .mv { font-family: var(--mono); color: var(--text); }
+.moves .why { color: var(--pale); overflow-wrap: anywhere; }
+.moves .db { font-family: var(--mono); color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.moves .ph { font-family: var(--mono); color: var(--muted); }
+.moves li.hold .mv, .moves li.hold .why, .moves li.ride .why { color: var(--muted); }
+.moves li.hold, .moves li.ride { opacity: 0.72; }
+.moves li.ride .mv { color: var(--glide); }
+.all li { grid-template-columns: 30px 62px 250px 1fr; }
+.scroll { max-height: 340px; overflow-y: auto; border: 1px solid var(--rule); padding: 0 12px; }
+#now .nt + .nt { margin-top: 22px; }
+#now h3 { margin-top: 0; }
+#now h3 span { font: 400 13px var(--mono); letter-spacing: 0; text-transform: none; color: var(--muted); margin-left: 10px; }
+
+details { border-top: 1px solid var(--rule); padding: 10px 0; }
+details:last-child { border-bottom: 1px solid var(--rule); }
+summary { cursor: pointer; font: 600 19px/1.2 var(--display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text); }
+summary span { font: 400 13px var(--mono); letter-spacing: 0; text-transform: none; color: var(--muted); margin-left: 10px; }
+details > div { padding-top: 10px; }
+dl { display: grid; grid-template-columns: 110px 1fr; gap: 6px 14px; margin: 0 0 6px; font-size: 14px; max-width: 86ch; }
+dt { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+dd { margin: 0; color: var(--pale); overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  h1 { font-size: 34px; }
+  .moves li, .all li { grid-template-columns: 62px 1fr; }
+  .moves .why { grid-column: 1 / -1; }
+  .moves .db, .all .ph { display: none; }
+  dl { grid-template-columns: 1fr; gap: 0 0; }
+  dd { margin-bottom: 8px; }
+}
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px 40px; }
+ul.plain { margin: 0; padding-left: 18px; max-width: 66ch; }
+ul.plain li { margin-bottom: 7px; }
+footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--rule); padding-top: 16px; }
+footer p { margin-bottom: 6px; }
+@media (prefers-reduced-motion: reduce) { #cap { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Swarm mix 02</h1>
+    <p class="lede" id="lede"></p>
+    <div id="intro"></div>
+  </header>
+
+  <section class="stage" aria-label="Player">
+    <canvas id="cv" width="640" height="360" role="img" aria-label="Abstract picture painted from the scores while the mix plays"></canvas>
+    <div class="transport">
+      <button id="play" type="button" disabled>Play</button>
+      <span id="clock">0:00 / 15:10</span>
+      <span id="where">mix phrase 0</span>
+      <input id="seek" type="range" min="0" max="910" step="0.1" value="0" aria-label="Position in the mix, in seconds">
+    </div>
+    <p id="title" aria-live="off"></p>
+    <p id="cap"></p>
+    <p id="msg" role="status"></p>
+    <p class="hint">Use headphones or speakers with real bass. The mix fades in slowly: the first half minute is quiet and nearly dark.</p>
+  </section>
+
+  <section aria-labelledby="h-tl">
+    <h2 id="h-tl">The whole mix</h2>
+    <div class="tlbox" tabindex="0" aria-label="Timeline of the mix. Choose a place to jump there; the seek bar under the picture does the same from the keyboard."><div class="tl" id="tl"></div></div>
+    <div class="legend"><span class="l-off">part silent</span><span class="l-on">part sounding (lighter while fading)</span><span class="l-gl">a glide in progress</span><span class="l-mv">the agent started a move</span><span class="l-ov">two tracks blended</span><span class="l-vo">a spoken line</span></div>
+    <p class="hint" style="margin-top:8px">One column is one phrase of 8 bars. Each band is one track, eight parts from top to bottom: <span id="partnames"></span>. The strip on top is the level of the finished mix, bar by bar.</p>
+  </section>
+
+  <section aria-labelledby="h-now">
+    <h2 id="h-now">Now: mix phrase <span id="nowN">0</span></h2>
+    <div id="now"></div>
+    <p class="hint" style="margin-top:8px">The words are each agent's own, written as it made its move. The figure on the right is how loud that voice was in this phrase, in dB: it is what the agents were shown.</p>
+  </section>
+
+  <section aria-labelledby="h-tracks">
+    <h2 id="h-tracks">The four tracks</h2>
+    <div id="tracks"></div>
+  </section>
+
+  <div class="two" id="sections"></div>
+
+  <footer>
+    <p>The audio on this page is a recording of the engine playing the four scores, blended by the mixer. The picture is painted live in your browser from the same scores and from the engine's own meters.</p>
+    <p>The picture moves only while the mix plays. Nothing in it flashes. With reduced motion switched on in your system, everything that travels runs at about a third of its speed. On a slow device the page lowers the picture's resolution to keep it smooth.</p>
+  </footer>
+</main>
+
+<audio id="au" src="mix.mp3" preload="metadata"></audio>
+<script src="protocol.js"></script>
+<script src="blend.js"></script>
+<script>self.SWPAINTERS = [];</script>
+<script src="paint-a.js"></script>
+<script>self.SWPAINTERS.push(self.SWPaint);</script>
+<script src="paint-b.js"></script>
+<script>self.SWPAINTERS.push(self.SWPaint);</script>
+<script src="paint-c.js"></script>
+<script>self.SWPAINTERS.push(self.SWPaint);</script>
+<script src="paint-d.js"></script>
+<script>self.SWPAINTERS.push(self.SWPaint);</script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var au = $('au'), playBtn = $('play'), msg = $('msg'), cv = $('cv'), ctx = cv.getContext('2d'), seek = $('seek'), cap = $('cap'), titleEl = $('title');
+  var PAINTERS = self.SWPAINTERS || [], PARTS = SW.PART_NAMES;
+  var data = null, tracks = [], voice = [], phraseSec = 0, barSec = 0, nPhr = 62, endSec = 0, total = 0, perTrack = 20;
+  var decks = null, blend = null, img = null, calm = false, started = false, posterT = 0, built = 0;
+  var SIZES = [[640, 360], [480, 270], [320, 180]], sizeI = 0, lastDraw = -1e9, ema = 0, drawn = 0, frameNo = 0, raf = 0;
+  var FADE_IN = 6, TAIL_FADE = 8.5, CAP_AFTER = 2, CAP_FADE = 0.7;
+  var shownPhrase = -1, shownTitle = null, shownCap = null, capOn = false, dragging = false, playhead = null;
+
+  function b64(s) { var bin = atob(s), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
+  function fmt(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function mixc(a, b, t) { return Math.round(a + (b - a) * t); }
+  function list(x) { return x == null ? [] : Array.isArray(x) ? x : [x]; }
+
+  // ---- one track's score, read the way the old page read its only score ----
+  function eventAt(tr, p, part) { var ev = tr.d.score.events; for (var i = 0; i < ev.length; i++) if (ev[i].phrase === p && ev[i].part === part) return ev[i]; return null; }
+  function ridingAt(tr, p, part) {   // the move a part is riding in phrase p, if it started earlier and has not arrived
+    var ev = tr.d.score.events;
+    for (var i = ev.length - 1; i >= 0; i--) { var e = ev[i]; if (e.part === part && e.move.op !== 'hold' && e.phrase < p && e.phrase + e.move.over > p) return e; }
+    return null;
+  }
+  function onAt(tr, p, part) {
+    var g = tr.glides[p] && tr.glides[p][part];
+    if (!g || g.from.on === undefined) return 1;
+    var e = g.g1 >= 1 ? 1 : SW.ease(g.g1);
+    return g.from.on + (g.to.on - g.from.on) * e;
+  }
+  // the tracks sounding at mix time t, in order; one or two
+  function liveAt(t) {
+    var out = [], k;
+    for (k = 0; k < tracks.length; k++) if (t >= tracks[k].start && t < tracks[k].end) out.push(k);
+    if (!out.length) { var last = 0; for (k = 0; k < tracks.length; k++) if (t >= tracks[k].start) last = k; out.push(last); }
+    return out.length > 2 ? out.slice(out.length - 2) : out;
+  }
+
+  function seekTo(t) {
+    if (!data) return;
+    t = Math.max(0, Math.min(total - 0.05, t));
+    started = true;
+    try { au.currentTime = t; } catch (e) {}
+    tick(); paint(true);
+  }
+
+  // ---- the timeline: a level strip, four bands in a staircase, a voice row ----
+  function buildTimeline() {
+    var tl = $('tl'), k, i, p;
+    tl.style.gridTemplateColumns = 'repeat(' + nPhr + ', minmax(9px, 1fr))';
+    for (k = 1; k < tracks.length; k++) {     // tint where two tracks sound together
+      var ov = el('div', 'ov'), from = tracks[k].d.startPhrase, to = tracks[k - 1].d.startPhrase + perTrack;
+      ov.style.gridColumn = (from + 1) + ' / ' + (to + 1); ov.style.gridRow = '1 / ' + (tracks.length + 3);
+      tl.appendChild(ov);
+    }
+    var lv = el('canvas'); lv.id = 'lv'; lv.setAttribute('aria-hidden', 'true'); lv.style.gridColumn = '1 / -1'; lv.style.gridRow = '1';
+    tl.appendChild(lv); drawLevels(lv);
+    tracks.forEach(function (tr, k) {
+      var band = el('div', 'band'), sp = tr.d.startPhrase;
+      band.style.gridColumn = (sp + 1) + ' / span ' + perTrack; band.style.gridRow = String(k + 2);
+      PARTS.forEach(function (part) {
+        for (p = 0; p < perTrack; p++) {
+          var ev = eventAt(tr, p, part), moved = ev && ev.move.op !== 'hold', ride = ridingAt(tr, p, part), a = onAt(tr, p, part);
+          var c = el('div', 'cell' + (moved ? ' mv' : '') + (moved || ride ? ' gl' : ''));
+          // panel #14161a to sounding #4a5058 by how far the part is faded in
+          c.style.background = 'rgb(' + mixc(20, 74, a) + ',' + mixc(22, 80, a) + ',' + mixc(26, 88, a) + ')';
+          var src = moved ? ev : ride;
+          c.title = tr.d.name + ', ' + part + ', its phrase ' + p + ': ' + (src ? SW.moveText(src) + (moved ? '' : ' (gliding)') : 'hold');
+          band.appendChild(c);
+        }
+      });
+      tl.appendChild(band);
+      var lab = el('div', 'blab', tr.d.name), right = sp + perTrack < nPhr - 6;
+      lab.style.gridRow = String(k + 2);
+      if (right) lab.style.gridColumn = (sp + perTrack + 1) + ' / -1'; else { lab.style.gridColumn = '1 / ' + (sp + 1); lab.className = 'blab left'; }
+      tl.appendChild(lab);
+    });
+    var vrow = el('div', 'vrow'); vrow.style.gridColumn = '1 / -1'; vrow.style.gridRow = String(tracks.length + 2);
+    voice.forEach(function (v) {
+      var m = el('div', 'vmark'); m.style.left = (100 * v.t / endSec).toFixed(3) + '%'; m.style.width = (100 * v.seconds / endSec).toFixed(3) + '%';
+      m.title = fmt(v.t) + '  ' + v.text; vrow.appendChild(m);
+    });
+    tl.appendChild(vrow);
+    playhead = el('div', 'playhead'); tl.appendChild(playhead);
+    tl.addEventListener('click', function (ev) {
+      var r = tl.getBoundingClientRect(); if (!r || !r.width) return;
+      var p = Math.floor((ev.clientX - r.left) / r.width * nPhr);
+      seekTo(Math.max(0, Math.min(nPhr - 1, p)) * phraseSec + 0.002);
+    });
+    $('partnames').textContent = PARTS.join(', ');
+  }
+  function drawLevels(lv) {
+    var bars = data.mixBars && data.mixBars.full || [], low = data.mixBars && data.mixBars.low || [], n = nPhr * (data.clock.barsPerPhrase || 8), H = 26, i;
+    lv.width = n; lv.height = H;
+    var c = lv.getContext && lv.getContext('2d'); if (!c || !bars.length) return;
+    function y(db) { var v = (db + 48) / 40; return Math.round(H * (v < 0 ? 0 : v > 1 ? 1 : v)); }
+    c.clearRect(0, 0, n, H);
+    c.fillStyle = '#4a5058'; for (i = 0; i < n && i < bars.length; i++) { var h = y(bars[i]); c.fillRect(i, H - h, 1, h); }
+    c.fillStyle = '#8f9194'; for (i = 0; i < n && i < low.length; i++) { var hl = y(low[i]); if (hl > 0) c.fillRect(i, H - hl, 1, 1); }
+  }
+
+  // ---- what each agent did and said in the phrase that is playing ----
+  // words written in the first pass (mix 01) by a part that is a recording here are marked as such
+  function why(e) { return (e && e.replayed && e.note ? '(mix 01) ' : '') + ((e && e.note) || ''); }
+  function rowsFor(tr, lp) {
+    var moves = [], holds = [], rides = [], heard = tr.d.heard && tr.d.heard[lp];
+    PARTS.forEach(function (part) {
+      var e = eventAt(tr, lp, part), ride = ridingAt(tr, lp, part), li = el('li'), v = heard && part !== 'space' ? heard[part] : null;
+      li.appendChild(el('span', 'pt', part));
+      if (e && e.move.op !== 'hold') {
+        li.appendChild(el('span', 'mv', SW.moveText(e))); li.appendChild(el('span', 'why', why(e))); moves.push(li);
+      } else if (e && !(ride && (e.auto || !e.note || e.note === '(gliding)'))) {    // a hold the agent chose, with its words
+        li.className = 'hold'; li.appendChild(el('span', 'mv', 'hold')); li.appendChild(el('span', 'why', why(e))); holds.push(li);
+      } else if (ride) {                                                             // no turn: the part is inside a glide
+        li.className = 'ride'; li.appendChild(el('span', 'mv', 'gliding, phrase ' + (lp - ride.phrase + 1) + ' of ' + ride.move.over));
+        li.appendChild(el('span', 'why', SW.moveText(ride).replace(/ over \d+ phrases$/, '') + ', started in its phrase ' + ride.phrase)); rides.push(li);
+      } else return;
+      li.appendChild(el('span', 'db', v == null ? '' : v <= -100 ? 'silent' : v.toFixed(1)));
+    });
+    return moves.concat(holds, rides);
+  }
+  function showPhrase(p) {
+    if (p === shownPhrase || p < 0 || p >= nPhr) return;
+    shownPhrase = p; $('nowN').textContent = p + ' of ' + (nPhr - 1);
+    var box = $('now'); box.textContent = '';
+    tracks.forEach(function (tr) {
+      var lp = p - tr.d.startPhrase; if (lp < 0 || lp >= perTrack) return;
+      var d = el('div', 'nt'), h = el('h3', '', tr.d.name);
+      h.appendChild(el('span', '', 'its phrase ' + lp + ' of ' + (perTrack - 1)));
+      d.appendChild(h);
+      var ul = el('ul', 'moves'); rowsFor(tr, lp).forEach(function (li) { ul.appendChild(li); });
+      d.appendChild(ul); box.appendChild(d);
+    });
+  }
+
+  // ---- one collapsible block per track ----
+  function buildTracks() {
+    var box = $('tracks');
+    tracks.forEach(function (tr, k) {
+      var d = tr.d, det = el('details'), sum = el('summary', '', (k + 1) + '. ' + d.name), body = el('div');
+      sum.appendChild(el('span', '', d.key ? String(d.key).replace(/ \(.*$/, '') + ', from ' + fmt(d.startSeconds) : 'from ' + fmt(d.startSeconds)));
+      det.appendChild(sum);
+      var dl = el('dl');
+      function row(k2, v) { if (v === undefined || v === null || v === '') return; dl.appendChild(el('dt', '', k2)); dl.appendChild(el('dd', '', String(v))); }
+      row('direction', d.name); row('picture', d.line); row('sound', d.sound); row('key', d.key);
+      var dia = d.dialect || {}, nums = Object.keys(dia).map(function (x) { return x + ' ' + dia[x]; }).join(', ');
+      row('sound accent', nums + (d.dialectWhy ? '. ' + d.dialectWhy : ''));
+      if (d.timing && d.timing.roundMedianMs != null) row('pace', 'Second pass: two agents played live over six recorded parts. A round took ' + (d.timing.roundMedianMs / 1000).toFixed(1) + ' s at the median, ' + (d.timing.roundMaxMs / 1000).toFixed(1) + ' s at the longest.');
+      if (d.standIn) row('note', 'The score of this track was not finished when the page was built. A test score is playing in its place, with the right picture.');
+      body.appendChild(dl);
+      body.appendChild(el('h3', '', 'What each part looks like'));
+      var sees = el('dl'); PARTS.forEach(function (part) { if (d.sees && d.sees[part]) { sees.appendChild(el('dt', '', part)); sees.appendChild(el('dd', '', d.sees[part])); } });
+      body.appendChild(sees);
+      body.appendChild(el('h3', '', 'Every move, in order'));
+      var sc = el('div', 'scroll'), ul = el('ul', 'moves all'); sc.tabIndex = 0;
+      d.score.events.forEach(function (e) {
+        if (e.move.op === 'hold') return;
+        var li = el('li');
+        li.appendChild(el('span', 'ph', String(e.phrase))); li.appendChild(el('span', 'pt', e.part));
+        li.appendChild(el('span', 'mv', SW.moveText(e))); li.appendChild(el('span', 'why', why(e)));
+        ul.appendChild(li);
+      });
+      sc.appendChild(ul); body.appendChild(sc); det.appendChild(body); box.appendChild(det);
+    });
+  }
+
+  // ---- written sections: plain text only, set with textContent ----
+  function buildText() {
+    var tx = data.text || {}, head = tx.lede || tx.headline || tx.head, i;
+    var cnt = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'][tracks.length] || String(tracks.length);
+    $('lede').textContent = head ? list(head).join(' ') : cnt + ' tracks, ' + cnt.toLowerCase() + ' pictures, one clock. ' + data.clock.bpm + ' BPM, ' + nPhr + ' phrases of ' + data.clock.barsPerPhrase + ' bars, ' + fmt(total) + ' with the tail.';
+    list(tx.intro).forEach(function (s) { $('intro').appendChild(el('p', '', String(s))); });
+    var defs = [['how', 'How the mix was made', 'p'], ['talk', 'How the agents talk', 'p'], ['voice', 'The voice', 'p'], ['checked', 'What was checked', 'ul'],
+      ['notHeard', 'What nobody could hear or see', 'ul'], ['weak', 'Likely weak', 'ul'], ['live', 'Live', 'p']];
+    var titles = tx.titles || {}, box = $('sections');
+    defs.forEach(function (d) {
+      var v = tx[d[0]]; if (v === undefined || v === null) return;
+      var items = list(v); if (!items.length) return;
+      var sec = el('section'); sec.appendChild(el('h2', '', typeof titles[d[0]] === 'string' ? titles[d[0]] : d[1]));
+      if (d[2] === 'ul') { var ul = el('ul', 'plain'); items.forEach(function (s) { ul.appendChild(el('li', '', String(s))); }); sec.appendChild(ul); }
+      else items.forEach(function (s) { sec.appendChild(el('p', '', String(s))); });
+      box.appendChild(sec);
+    });
+  }
+
+  // ---- clock, title, caption, playhead ----
+  function tick() {
+    if (!data) return;
+    var t = started ? (au.currentTime || 0) : 0;
+    $('clock').textContent = fmt(t) + ' / ' + fmt(total);
+    if (!dragging) seek.value = String(Math.round(t * 10) / 10);
+    var p = Math.min(nPhr - 1, Math.floor(t / phraseSec));
+    $('where').textContent = t >= endSec ? 'tail' : 'mix phrase ' + p + ' of ' + (nPhr - 1) + ', bar ' + (Math.floor((t - p * phraseSec) / barSec) + 1);
+    showPhrase(p);
+    var live = liveAt(t), name = live.map(function (k) { return tracks[k].d.name; }).join(' into ');
+    if (name !== shownTitle) { shownTitle = name; titleEl.textContent = name; }
+    // the spoken line: its text while it is spoken and for two seconds after, fading at the end
+    var cur = null, i;
+    for (i = 0; i < voice.length; i++) if (t >= voice[i].t && t < voice[i].t + voice[i].seconds + CAP_AFTER) cur = voice[i];
+    if (cur !== shownCap) { shownCap = cur; cap.textContent = cur ? cur.text : ''; }
+    var on = !!cur && t < cur.t + cur.seconds + CAP_AFTER - CAP_FADE;
+    if (on !== capOn) { capOn = on; if (on) cap.classList.add('on'); else cap.classList.remove('on'); }
+    if (playhead) playhead.style.left = (100 * Math.min(1, t / endSec)).toFixed(3) + '%';
+  }
+
+  // ---- the picture ----
+  function makeDeck(k, W, H) {
+    var tr = tracks[k], p = null, deck = { start: tr.start, end: tr.end, built: false };
+    // the painter is built the first time the blend asks for it
+    Object.defineProperty(deck, 'painter', { get: function () { if (!p) { p = new PAINTERS[k](W, H, tr.pdata); p.calm = calm; deck.built = true; built++; } return p; } });
+    return deck;
+  }
+  function setSize(i) {
+    sizeI = i; cv.width = SIZES[i][0]; cv.height = SIZES[i][1];
+    decks = tracks.map(function (tr, k) { return makeDeck(k, cv.width, cv.height); });
+    blend = new SWBlend(cv.width, cv.height, decks);
+    img = ctx.createImageData(cv.width, cv.height); ema = 0; drawn = 0;
+    warm(blend);
+  }
+  // build the painters that are not needed yet one at a time, so that no frame has to wait for one later
+  function warm(mine) {
+    setTimeout(function next() {
+      if (blend !== mine) return;
+      for (var k = 0; k < decks.length; k++) if (!decks[k].built) { void decks[k].painter; setTimeout(next, 80); return; }
+    }, 250);
+  }
+  // paint the frame for the audio clock; at most 30 a second, and at a lower resolution if this device is slow
+  function paint(force) {
+    if (!blend) return;
+    var now = performance.now();
+    if (!force && now - lastDraw < 31) return;
+    lastDraw = now;
+    var t = started ? (au.currentTime || 0) : posterT;
+    var fade = !started ? 1 : t > endSec ? Math.max(0, 1 - (t - endSec) / TAIL_FADE) : t < FADE_IN ? SW.ease(t / FADE_IN) : 1;
+    var at = blend.where(t), b0 = built;
+    void decks[at.a].painter; if (at.b >= 0) void decks[at.b].painter;     // built outside the timed part
+    var t0 = performance.now();
+    blend.draw(img.data, t, frameNo++, fade);
+    ctx.putImageData(img, 0, 0);
+    var ms = performance.now() - t0;
+    if (built !== b0 || blend.redrawn > 1) return;      // a frame that built a painter or painted two is not a fair sample
+    ema = drawn ? ema * 0.9 + ms * 0.1 : ms; drawn++;
+    if (drawn > 24 && ema > 27 && sizeI < SIZES.length - 1) setSize(sizeI + 1);
+  }
+
+  function frame() {
+    raf = 0;
+    paint(false); tick();
+    if (!au.paused && !au.ended) raf = requestAnimationFrame(frame);
+  }
+
+  playBtn.addEventListener('click', function () {
+    msg.textContent = '';
+    if (au.paused) {
+      started = true;
+      var pr = au.play();
+      if (pr && pr.catch) pr.catch(function () { msg.textContent = 'The browser would not start the audio. Press Play once more, or open the page in a browser tab.'; });
+    } else au.pause();
+  });
+  au.addEventListener('play', function () { started = true; playBtn.textContent = 'Pause'; if (!raf) raf = requestAnimationFrame(frame); });
+  au.addEventListener('pause', function () { playBtn.textContent = 'Play'; });
+  au.addEventListener('ended', function () { playBtn.textContent = 'Play'; });
+  au.addEventListener('seeked', function () { if (au.currentTime > 0) started = true; tick(); if (au.paused) paint(true); });
+  au.addEventListener('error', function () { msg.textContent = 'The mix did not load. Reload the page to try again.'; });
+  seek.addEventListener('input', function () { dragging = true; seekTo(parseFloat(seek.value) || 0); });
+  seek.addEventListener('change', function () { dragging = false; seekTo(parseFloat(seek.value) || 0); });
+
+  fetch('data.json').then(function (r) { if (!r.ok) throw new Error('data'); return r.json(); }).then(function (d) {
+    if (PAINTERS.length < d.tracks.length) throw new Error('painters');
+    data = d; phraseSec = d.phraseSeconds; barSec = phraseSec / d.clock.barsPerPhrase; nPhr = d.totalPhrases; perTrack = d.phrasesPerTrack;
+    endSec = phraseSec * nPhr; total = d.seconds; voice = d.voice || [];
+    tracks = d.tracks.map(function (td, k) {
+      var bk = td.baked, last = k === d.tracks.length - 1;
+      return { d: td, start: td.startSeconds, end: last ? total + 60 : td.startSeconds + perTrack * phraseSec, glides: SW.glidesFromScore(td.score),
+        pdata: PAINTERS[k].dataFrom(td.score, { fps: bk.fps, nm: bk.nm, scale: bk.scale, meters: b64(bk.meters) }) };
+    });
+    seek.max = String(Math.floor(total * 10) / 10);
+    posterT = tracks[0].start + 9.5 * phraseSec;       // before Play: a still from the middle of the first track
+    calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    buildText(); buildTimeline(); buildTracks();
+    setSize(0); tick(); paint(true);
+    playBtn.disabled = false;
+  }).catch(function () { msg.textContent = 'The scores did not load, so the page cannot play. Reload to try again.'; });
+})();
+</script>
+</body>
+</html>

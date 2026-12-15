@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Direction map 01</title>
+<meta name="claude:search" content="Map of eight picture directions, four hypnotic techno sound dialects and eight textures, all sketched from code on one shared 64 second arc, with blend tests and pairings.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<style>
+/* Layout: one column, 1120px at most. Sticky player at the top of the page body, then map, directions, sound, textures,
+   pairings, blends, regions, and what was and was not checked. Single dark theme on purpose: the samples are dark pictures. */
+:root{
+  color-scheme: dark;
+  --ground:#0b0d10; --surface:#14181d; --line:#2a313a; --text:#e7e9ec; --muted:#98a2ad; --accent:#e0a458;
+  --c-low:#e0a458; --c-top:#7fd1c7; --c-tex:#c792ea; --c-ten:#ef6f6c;
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--ground);color:var(--text)}
+body{margin:0;font:16px/1.55 var(--font-body);background:var(--ground);color:var(--text)}
+main{max-width:1120px;margin:0 auto;padding:28px 20px 80px}
+h1{font-size:34px;line-height:1.15;margin:0 0 10px;letter-spacing:-0.01em}
+h2{font-size:23px;margin:64px 0 6px;letter-spacing:-0.005em}
+h3{font-size:17px;margin:0}
+p{margin:10px 0;max-width:74ch}
+.lede{font-size:18px;color:var(--text)}
+.sub{color:var(--muted);margin-top:0}
+a{color:var(--accent)}
+ul{padding-left:20px;max-width:78ch} li{margin:6px 0}
+button{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.player{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:22px}
+.stage{position:relative;background:#000;border-radius:8px;overflow:hidden;aspect-ratio:16/9}
+.stage video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
+.stage .big{position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;background:rgba(11,13,16,.72);border:1px solid var(--muted);font-size:15px}
+.now{display:flex;gap:12px;align-items:center;margin:12px 2px 6px;flex-wrap:wrap}
+.now b{font-weight:600}
+.now .t{font-family:var(--font-mono);color:var(--muted);margin-left:auto}
+canvas#arc{width:100%;height:92px;display:block;border-radius:6px;background:var(--ground);cursor:pointer}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:6px 2px 12px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.pickrow{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:8px 0}
+.pk{padding:0;overflow:hidden;display:flex;flex-direction:column;text-align:left}
+.pk img{width:100%;height:auto;display:block}
+.pk span{font-size:12px;padding:5px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sndrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.sk2{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25}
+.sk2 small{color:var(--muted);font-size:12px}
+.deck{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px;color:var(--muted);font-size:14px}
+select{font:inherit;color:var(--text);background:var(--ground);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+input[type=range]{accent-color:var(--accent)}
+.label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 2px 0}
+.maps{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.maps svg{width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.st{fill:var(--text);font:600 13px var(--font-body)} .sl{fill:var(--muted);font:12px var(--font-body)} .sn{fill:var(--muted);font:11px var(--font-mono)}
+.sk{fill:var(--text);font:11px var(--font-body);paint-order:stroke;stroke:var(--surface);stroke-width:3px}
+.sp{fill:none;stroke:var(--line)} .sg{stroke:var(--line);stroke-width:.5;opacity:.6} .sf{fill:none;stroke:var(--muted);stroke-width:.6}
+.tablewrap{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--surface)}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+tbody th{font-weight:600;white-space:nowrap}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.card img{width:100%;height:auto;display:block;border-radius:6px}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--muted);white-space:nowrap}
+.tag.ok{color:var(--c-top);border-color:var(--c-top)}
+.kv{margin:10px 0 0;display:grid;gap:6px}
+.kv div{display:grid;grid-template-columns:128px 1fr;gap:10px;font-size:14px}
+.kv dt{color:var(--muted)} .kv dd{margin:0}
+.num{font-family:var(--font-mono);font-size:12px;color:var(--muted);max-width:none}
+.btns{white-space:nowrap} .btns button{margin-right:6px;font-size:13px;padding:5px 10px}
+.pair td{text-align:center} .pair button{font-size:13px;padding:4px 10px;width:100%}
+.pair .p2 button{border-color:var(--accent);color:var(--accent)} .pair .p0 button{color:var(--muted);border-style:dashed}
+.bm td{text-align:center;font-family:var(--font-mono);font-size:13px} .bm .self{background:var(--ground)}
+.figs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+figure{margin:0} figure img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line)}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px} figcaption b{color:var(--text);font-weight:600}
+.route{list-style:none;padding:0;max-width:none;margin-top:14px}
+.route li{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;margin:0}
+.route li img{border-radius:6px;flex:none}
+.route li.bridge{background:none;border:0;border-left:2px solid var(--line);border-radius:0;margin:0 0 0 80px;padding:6px 14px;color:var(--muted);font:12px var(--font-mono)}
+.route button{font-size:13px;padding:3px 9px;margin-left:6px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.checked{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+.checked section{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.checked h3{margin-bottom:6px} .checked ul{font-size:14px}
+footer{margin-top:60px;color:var(--muted);font-size:13px}
+@media (max-width:820px){.pickrow{grid-template-columns:repeat(4,1fr)}.maps,.cards,.cols,.checked{grid-template-columns:1fr}.figs{grid-template-columns:1fr 1fr}.kv div{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<h1>Direction map 01</h1>
+<p class="lede">{{INTRO}}</p>
+{{FINDINGS}}
+
+<section class="player" id="player" aria-label="Mix and match player">
+  <div class="stage">
+    <video id="vid" muted playsinline loop preload="none" poster="media/v4_lightfog_poster.jpg"></video>
+    <button class="big" id="play" aria-label="Play">Play</button>
+  </div>
+  <div class="now"><span><b id="np">Light and fog</b> with <b id="ns">Rumble hall</b></span><button id="pp">Play</button><span class="t" id="tt">0.0 / 64.0 s</span></div>
+  <canvas id="arc" width="1100" height="92" aria-label="The four shared curves over 64 seconds, with a playhead. Click to jump."></canvas>
+  <div class="legend"><span><i style="background:var(--c-low)"></i>low: weight</span><span><i style="background:var(--c-top)"></i>top: fine and bright</span><span><i style="background:var(--c-tex)"></i>tex: the texture layer</span><span><i style="background:var(--c-ten)"></i>tension: closing in, then release at 50 s</span></div>
+  <p class="label">Picture</p>
+  <div class="pickrow">{{PIC_BTNS}}</div>
+  <p class="label">Sound</p>
+  <div class="sndrow">{{SND_BTNS}}</div>
+  <div class="deck"><label for="decksel">Third deck</label><select id="decksel">{{DECK_OPTS}}</select><label for="deckvol">level</label><input type="range" id="deckvol" min="0" max="1" step="0.01" value="0.45" aria-label="Third deck level"><span>Tonal textures are tuned to F and C. They sit in key over Rumble hall and Polymeter roll and will rub against Tone loop (G) and Beating tones (E).</span></div>
+  <audio id="snd" loop preload="none"></audio><audio id="deck" loop preload="none"></audio><audio id="tx" preload="none"></audio>
+</section>
+<p class="sub">Every picture and every sound reads the same four curves and nothing else, so any picture can play against any sound and stay together. The pictures were never given a tempo. Nothing in them moves on the beat.</p>
+
+<h2>The map of pictures</h2>
+<p class="sub">Each thumbnail sits where its own clip measured. These two charts are the measured axes. The table under them holds the axes that are named by hand.</p>
+<div class="maps">{{MAP_A}}{{MAP_B}}</div>
+<div class="tablewrap">{{PIC_TABLE}}</div>
+<p class="sub">One axis was not varied at all: how picture and sound are coupled. All eight follow slow shared curves and ignore the kick, the bar and single notes. That is one corner of a much longer axis.</p>
+
+<h2>Eight picture directions</h2>
+<p class="sub">Stills at 6, 24, 43 and 56 seconds. At 43 seconds the weight is out and texture and tension are high. At 56 the weight is back.</p>
+<div class="cards">{{PIC_CARDS}}</div>
+
+<h2>Four dialects of the sound</h2>
+<p class="sub">All stay inside hypnotic techno and close to proof 02's balance. They differ in tempo, in how the low end is built and in what turns against the bar.</p>
+<div class="cards">{{SOUND_CARDS}}</div>
+
+<h2>Eight textures for the third deck</h2>
+<p class="sub">The layer you called sauce, as a catalogue of materials. Each is 16 seconds, made from scratch, kept above 200 Hz so the low end stays with the kick and bass. Over the bed each sits 11 to 14 dB under it.</p>
+<div class="tablewrap"><table><thead><tr><th>Material</th><th>What it is</th><th>Where I would try it first</th><th>Listen</th></tr></thead><tbody>{{TEX_ROWS}}</tbody></table></div>
+
+<h2>What goes with what</h2>
+<p class="sub">These pairings are reasoning from how each thing is built. Nobody has watched or heard a pair. Each button loads that pair in the player.</p>
+<div class="tablewrap">{{PAIR_TABLE}}</div>
+{{PAIR_WHY}}
+
+<h2>What blends with what</h2>
+<p class="sub">Measured on frames from the clips at 24, 43 and 56 seconds. The score asks how much of each picture's edges survive when the two are laid together as two lights on one wall. 1 would mean both fully legible, 0 means one is lost. The score favours fine grained pictures and cannot see crowding, so read it beside the stills. Hover a cell for the other ways of blending.</p>
+<div class="tablewrap">{{BLEND_MATRIX}}</div>
+<div class="figs">{{BLEND_FIGS}}</div>
+
+<h2>A route through the map</h2>
+<p class="sub">One way to string five different ideas so that each picture blends into the next. Offered to the mix as a starting order, not a tested set. The dialects differ in key and tempo, so a real mix has to bring them together or glide between them.</p>
+{{ROUTE}}
+
+<h2>Empty and promising regions</h2>
+<div class="cols">
+<div><h3>Where others seem not to be</h3><p class="sub">From reading about live audiovisual work. These are inferences from what turned up, and absence in a search is weak evidence.</p>{{REGIONS_EMPTY}}</div>
+<div><h3>Where this map has nothing yet</h3><p class="sub">Regions no agent sketched in this round.</p>{{REGIONS_UNSKETCHED}}</div>
+</div>
+
+<h2>What was checked and what was not</h2>
+<div class="checked">
+<section><h3>Measured</h3><ul><li>Every sound: loudness, true peak, band balance against two minutes of proof 02, tempo, whether the low end is mono, the biggest loudness step.</li><li>Every picture clip: brightness, colour, grain, pace at five time scales, flicker, and how each follows the four curves.</li><li>All 28 picture pairs: edge survival under four ways of blending.</li></ul></section>
+<section><h3>Looked at as stills only</h3><ul><li>One strip of frames for each picture direction, and one sheet of twelve blend stills. I judged from those.</li><li>The spectrogram pictures of the four dialects, for shape only.</li></ul></section>
+<section><h3>Nobody saw or heard</h3><ul><li>Any clip in motion. Any sound. Any pairing. Any texture. Any blend in motion.</li><li>So every statement here about what suits what, and whether a picture flows, is still a guess until you play it.</li></ul></section>
+</div>
+<ul>
+<li>Fourteen agents started: eight for pictures, four for sound, one for textures, one for reading. Each kept a file on a shared board and read the others. Several changed course because of what a neighbour posted: one moved its palette and its texture away from another's, one moved its loop from seven steps to five so it would not coincide with a neighbour's.</li>
+<li>The account's usage limit stopped eleven of them partway. Growth, Trails and the reading finished. The other six pictures and all four dialects are first drafts as their agents left them, with no second look.</li>
+<li>I made two repairs myself. Polymeter roll got level changes to bring it near the targets, and it is still 0.8 dB over the loudness step target. Particles came out nearly black at full size, so its exposure was raised. The agents' own versions are kept beside them.</li>
+<li>The flash count follows the common web guideline loosely and errs on the high side: it counts, point by point, swings of a tenth of full brightness, and reports the share of the frame with three or more flashes inside any one second. No clip has a jump of whole picture brightness above 1.1% of full scale between two frames.</li>
+<li>Quotes and figures from the reading came through a tool that summarises pages. Check them at the source before repeating them in public.</li>
+</ul>
+<footer>All pictures and sounds on this page were generated from code written for this map. No samples, no recordings, no outside services.</footer>
+</main>
+<script>
+const D = {{DATA}};
+const POINTS = {low:[[0,.50],[10,.80],[34,.85],[40,.25],[46,.20],[50,.90],[64,.90]], top:[[0,0],[8,0],[20,.60],[32,.80],[40,.35],[46,.30],[52,.75],[64,.70]], tex:[[0,0],[16,0],[26,.70],[34,.25],[42,.90],[48,.50],[56,.30],[64,.30]], ten:[[0,.30],[30,.50],[46,1.0],[50,.20],[64,.25]]};
+const DUR = 64, $ = id => document.getElementById(id);
+const vid = $('vid'), snd = $('snd'), deck = $('deck'), tx = $('tx');
+let pic = 'v4_lightfog', sound = 'a1_rumble', playing = false, vidSrc = '', sndSrc = '';
+function curve(pts, t){ for (let i = 0; i < pts.length - 1; i++){ const [a, va] = pts[i], [b, vb] = pts[i + 1]; if (t <= b){ let u = (t - a) / (b - a); u = u * u * (3 - 2 * u); return va + (vb - va) * u; } } return pts[pts.length - 1][1]; }
+function now(){ return sound ? (snd.currentTime || 0) % DUR : (vid.currentTime || 0) % DUR; }
+function css(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+function draw(){
+  const c = $('arc'), r = c.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  if (c.width !== Math.round(r.width * dpr)){ c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr); }
+  const g = c.getContext('2d'), W = c.width, H = c.height, pad = 8 * dpr;
+  g.clearRect(0, 0, W, H);
+  g.strokeStyle = css('--line'); g.lineWidth = 1; for (let s = 0; s <= DUR; s += 8){ const x = s / DUR * W; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+  for (const [k, col] of [['low', '--c-low'], ['top', '--c-top'], ['tex', '--c-tex'], ['ten', '--c-ten']]){
+    g.strokeStyle = css(col); g.lineWidth = 2 * dpr; g.beginPath();
+    for (let x = 0; x <= W; x += 2){ const y = H - pad - curve(POINTS[k], x / W * DUR) * (H - 2 * pad); x ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
+  }
+  const t = now(), x = t / DUR * W; g.strokeStyle = css('--text'); g.lineWidth = 1.5 * dpr; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke();
+  $('tt').textContent = t.toFixed(1) + ' / 64.0 s';
+}
+function marks(){
+  document.querySelectorAll('.pk').forEach(b => b.setAttribute('aria-pressed', b.dataset.pic === pic));
+  document.querySelectorAll('.sk2').forEach(b => b.setAttribute('aria-pressed', b.dataset.snd === sound));
+  $('np').textContent = D.pics[pic].name; $('ns').textContent = sound ? D.sounds[sound].name : 'silence';
+  $('pp').textContent = playing ? 'Pause' : 'Play'; $('play').hidden = playing;
+}
+function loadVid(t){
+  const src = 'media/' + pic + '.mp4';
+  if (vidSrc !== src){ vidSrc = src; vid.poster = 'media/' + pic + '_poster.jpg'; vid.src = src;
+    vid.addEventListener('loadedmetadata', () => { try { vid.currentTime = t; } catch (e) {} if (playing) vid.play().catch(() => {}); }, {once: true}); vid.load(); }
+  else if (playing) vid.play().catch(() => {});
+}
+function loadSnd(t){
+  if (!sound){ snd.pause(); sndSrc = ''; return; }
+  const src = 'media/' + sound + '.mp3';
+  if (sndSrc !== src){ sndSrc = src; snd.src = src;
+    snd.addEventListener('loadedmetadata', () => { try { snd.currentTime = t; } catch (e) {} if (playing) snd.play().catch(() => {}); }, {once: true}); snd.load(); }
+  else if (playing) snd.play().catch(() => {});
+}
+function loadDeck(){ const k = $('decksel').value; deck.volume = +$('deckvol').value; if (!k){ deck.pause(); deck.removeAttribute('src'); return; } const src = 'media/tx_' + k + '_solo.mp3'; if (!deck.src.endsWith(src)) deck.src = src; if (playing) deck.play().catch(() => {}); }
+function play(){ const t = now(); playing = true; tx.pause(); stopTx(); loadVid(t); loadSnd(t); loadDeck(); marks(); }
+function pause(){ playing = false; vid.pause(); snd.pause(); deck.pause(); marks(); }
+function choose(p, s){ const t = now(); if (p) pic = p; if (s !== undefined) sound = s; if (playing){ loadVid(t); loadSnd(t); } else { vid.poster = 'media/' + pic + '_poster.jpg'; if (vidSrc){ vidSrc = ''; vid.removeAttribute('src'); vid.load(); } } marks(); }
+function stopTx(){ document.querySelectorAll('.tx').forEach(b => { b.setAttribute('aria-pressed', 'false'); }); }
+$('play').onclick = play; $('pp').onclick = () => playing ? pause() : play();
+document.querySelectorAll('.pk').forEach(b => b.onclick = () => choose(b.dataset.pic));
+document.querySelectorAll('.sk2').forEach(b => b.onclick = () => choose(null, b.dataset.snd));
+document.querySelectorAll('.try').forEach(b => b.onclick = () => { choose(b.dataset.pic, b.dataset.snd); play(); $('player').scrollIntoView({block: 'start'}); });
+$('decksel').onchange = loadDeck; $('deckvol').oninput = () => { deck.volume = +$('deckvol').value; };
+document.querySelectorAll('.tx').forEach(b => b.onclick = () => {
+  const on = b.getAttribute('aria-pressed') === 'true'; stopTx(); tx.pause(); if (on) return; pause(); tx.src = b.dataset.src; tx.play().catch(() => {}); b.setAttribute('aria-pressed', 'true'); });
+tx.onended = stopTx;
+$('arc').onclick = e => { const r = e.target.getBoundingClientRect(), t = Math.max(0, Math.min(DUR - 0.05, (e.clientX - r.left) / r.width * DUR)); if (sound && sndSrc) snd.currentTime = t; if (vidSrc) vid.currentTime = t; draw(); };
+function tick(){ if (playing && sound && sndSrc && vid.readyState >= 2 && !snd.paused){ const t = snd.currentTime % DUR, d = Math.abs(vid.currentTime - t); if (d > 0.15 && d < DUR - 0.3) { try { vid.currentTime = t; } catch (e) {} } } draw(); requestAnimationFrame(tick); }
+marks(); tick();
+</script>
+</body>
+</html>

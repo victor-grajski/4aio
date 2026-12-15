@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Direction map 01</title>
+<meta name="claude:search" content="Map of eight picture directions, four hypnotic techno sound dialects and eight textures, all sketched from code on one shared 64 second arc, with blend tests and pairings.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<style>
+/* Layout: one column, 1120px at most. Sticky player at the top of the page body, then map, directions, sound, textures,
+   pairings, blends, regions, and what was and was not checked. Single dark theme on purpose: the samples are dark pictures. */
+:root{
+  color-scheme: dark;
+  --ground:#0b0d10; --surface:#14181d; --line:#2a313a; --text:#e7e9ec; --muted:#98a2ad; --accent:#e0a458;
+  --c-low:#e0a458; --c-top:#7fd1c7; --c-tex:#c792ea; --c-ten:#ef6f6c;
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--ground);color:var(--text)}
+body{margin:0;font:16px/1.55 var(--font-body);background:var(--ground);color:var(--text)}
+main{max-width:1120px;margin:0 auto;padding:28px 20px 80px}
+h1{font-size:34px;line-height:1.15;margin:0 0 10px;letter-spacing:-0.01em}
+h2{font-size:23px;margin:64px 0 6px;letter-spacing:-0.005em}
+h3{font-size:17px;margin:0}
+p{margin:10px 0;max-width:74ch}
+.lede{font-size:18px;color:var(--text)}
+.sub{color:var(--muted);margin-top:0}
+a{color:var(--accent)}
+ul{padding-left:20px;max-width:78ch} li{margin:6px 0}
+button{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.player{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:22px}
+.stage{position:relative;background:#000;border-radius:8px;overflow:hidden;aspect-ratio:16/9}
+.stage video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
+.stage .big{position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;background:rgba(11,13,16,.72);border:1px solid var(--muted);font-size:15px}
+.now{display:flex;gap:12px;align-items:center;margin:12px 2px 6px;flex-wrap:wrap}
+.now b{font-weight:600}
+.now .t{font-family:var(--font-mono);color:var(--muted);margin-left:auto}
+canvas#arc{width:100%;height:92px;display:block;border-radius:6px;background:var(--ground);cursor:pointer}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:6px 2px 12px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.pickrow{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:8px 0}
+.pk{padding:0;overflow:hidden;display:flex;flex-direction:column;text-align:left}
+.pk img{width:100%;height:auto;display:block}
+.pk span{font-size:12px;padding:5px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sndrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.sk2{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25}
+.sk2 small{color:var(--muted);font-size:12px}
+.deck{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px;color:var(--muted);font-size:14px}
+select{font:inherit;color:var(--text);background:var(--ground);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+input[type=range]{accent-color:var(--accent)}
+.label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 2px 0}
+.maps{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.maps svg{width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.st{fill:var(--text);font:600 13px var(--font-body)} .sl{fill:var(--muted);font:12px var(--font-body)} .sn{fill:var(--muted);font:11px var(--font-mono)}
+.sk{fill:var(--text);font:11px var(--font-body);paint-order:stroke;stroke:var(--surface);stroke-width:3px}
+.sp{fill:none;stroke:var(--line)} .sg{stroke:var(--line);stroke-width:.5;opacity:.6} .sf{fill:none;stroke:var(--muted);stroke-width:.6}
+.tablewrap{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--surface)}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+tbody th{font-weight:600;white-space:nowrap}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.card img{width:100%;height:auto;display:block;border-radius:6px}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--muted);white-space:nowrap}
+.tag.ok{color:var(--c-top);border-color:var(--c-top)}
+.kv{margin:10px 0 0;display:grid;gap:6px}
+.kv div{display:grid;grid-template-columns:128px 1fr;gap:10px;font-size:14px}
+.kv dt{color:var(--muted)} .kv dd{margin:0}
+.num{font-family:var(--font-mono);font-size:12px;color:var(--muted);max-width:none}
+.btns{white-space:nowrap} .btns button{margin-right:6px;font-size:13px;padding:5px 10px}
+.pair td{text-align:center} .pair button{font-size:13px;padding:4px 10px;width:100%}
+.pair .p2 button{border-color:var(--accent);color:var(--accent)} .pair .p0 button{color:var(--muted);border-style:dashed}
+.bm td{text-align:center;font-family:var(--font-mono);font-size:13px} .bm .self{background:var(--ground)}
+.figs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+figure{margin:0} figure img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line)}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px} figcaption b{color:var(--text);font-weight:600}
+.route{list-style:none;padding:0;max-width:none;margin-top:14px}
+.route li{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;margin:0}
+.route li img{border-radius:6px;flex:none}
+.route li.bridge{background:none;border:0;border-left:2px solid var(--line);border-radius:0;margin:0 0 0 80px;padding:6px 14px;color:var(--muted);font:12px var(--font-mono)}
+.route button{font-size:13px;padding:3px 9px;margin-left:6px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.checked{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+.checked section{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.checked h3{margin-bottom:6px} .checked ul{font-size:14px}
+footer{margin-top:60px;color:var(--muted);font-size:13px}
+@media (max-width:820px){.pickrow{grid-template-columns:repeat(4,1fr)}.maps,.cards,.cols,.checked{grid-template-columns:1fr}.figs{grid-template-columns:1fr 1fr}.kv div{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<h1>Direction map 01</h1>
+<p class="lede">Eight picture directions, four dialects of the sound and eight textures, all made from code by a swarm of agents in one round. Every one of them follows the same 64 second arc, so you can play any picture against any sound below and judge the pairs yourself.</p>
+<ul><li><b>The pictures diverged for real.</b> Two are places, one is a figure, five are fields. Measured grain runs from 4 to 26 cycles across the width and pace differs by a factor of 6.</li><li><b>A figure or a place plus a field blends. Field on field crowds.</b> That is my eye on twelve blend stills. The edge score agrees that Lattice, Body and Trails are good partners (0.59 to 0.65 with each other) and disagrees on Liquid with Interference, which it rates highest (0.67) and I find the most crowded.</li><li><b>Growth is the strongest single picture and the worst equal partner.</b> Its fine detail covers whatever it meets (scores 0.07 to 0.29). It works as a skin inside another picture's shape.</li><li><b>Two pictures sit nearer a sensory limit than the rest.</b> By a conservative flash count, at the worst second 12% of the frame in Interference and 10% in Particles has points swinging three or more times. The common limit is a quarter of the frame. Interference is also made of fine parallel lines. The other six stay at 1.3% or under.</li><li><b>The sound stayed close, as you asked.</b> Four dialects at 128 to 134 BPM, each within about 4 dB of proof 02 in overall balance, differing in how the low end is built.</li><li><b>Nobody has watched or heard any of it.</b> Everything was measured, and I looked at stills. Six of the eight pictures and all four dialects are first drafts, because the usage limit stopped most of the agents partway.</li></ul>
+
+<section class="player" id="player" aria-label="Mix and match player">
+  <div class="stage">
+    <video id="vid" muted playsinline loop preload="none" poster="media/v4_lightfog_poster.jpg"></video>
+    <button class="big" id="play" aria-label="Play">Play</button>
+  </div>
+  <div class="now"><span><b id="np">Light and fog</b> with <b id="ns">Rumble hall</b></span><button id="pp">Play</button><span class="t" id="tt">0.0 / 64.0 s</span></div>
+  <canvas id="arc" width="1100" height="92" aria-label="The four shared curves over 64 seconds, with a playhead. Click to jump."></canvas>
+  <div class="legend"><span><i style="background:var(--c-low)"></i>low: weight</span><span><i style="background:var(--c-top)"></i>top: fine and bright</span><span><i style="background:var(--c-tex)"></i>tex: the texture layer</span><span><i style="background:var(--c-ten)"></i>tension: closing in, then release at 50 s</span></div>
+  <p class="label">Picture</p>
+  <div class="pickrow"><button class="pk" data-pic="v1_liquid"><img src="media/v1_liquid_thumb.jpg" alt="" width="160" height="90"><span>Liquid</span></button><button class="pk" data-pic="v2_interference"><img src="media/v2_interference_thumb.jpg" alt="" width="160" height="90"><span>Interference</span></button><button class="pk" data-pic="v3_particles"><img src="media/v3_particles_thumb.jpg" alt="" width="160" height="90"><span>Particles</span></button><button class="pk" data-pic="v4_lightfog"><img src="media/v4_lightfog_thumb.jpg" alt="" width="160" height="90"><span>Light and fog</span></button><button class="pk" data-pic="v5_growth"><img src="media/v5_growth_thumb.jpg" alt="" width="160" height="90"><span>Growth</span></button><button class="pk" data-pic="v6_lattice"><img src="media/v6_lattice_thumb.jpg" alt="" width="160" height="90"><span>Lattice</span></button><button class="pk" data-pic="v7_body"><img src="media/v7_body_thumb.jpg" alt="" width="160" height="90"><span>Body</span></button><button class="pk" data-pic="v8_trails"><img src="media/v8_trails_thumb.jpg" alt="" width="160" height="90"><span>Trails</span></button></div>
+  <p class="label">Sound</p>
+  <div class="sndrow"><button class="sk2" data-snd="a1_rumble">Rumble hall<small>132 BPM</small></button><button class="sk2" data-snd="a2_toneloop">Tone loop<small>128 BPM</small></button><button class="sk2" data-snd="a3_beating">Beating tones<small>130 BPM</small></button><button class="sk2" data-snd="a4_roll">Polymeter roll<small>134 BPM</small></button><button class="sk2" data-snd="">Silence<small>picture only</small></button></div>
+  <div class="deck"><label for="decksel">Third deck</label><select id="decksel"><option value="">nothing</option><option value="air">Air</option><option value="dust">Dust</option><option value="metal">Metal</option><option value="glass">Glass</option><option value="ghost">Ghost</option><option value="field">Field</option><option value="swell">Swell</option><option value="machine">Machine</option></select><label for="deckvol">level</label><input type="range" id="deckvol" min="0" max="1" step="0.01" value="0.45" aria-label="Third deck level"><span>Tonal textures are tuned to F and C. They sit in key over Rumble hall and Polymeter roll and will rub against Tone loop (G) and Beating tones (E).</span></div>
+  <audio id="snd" loop preload="none"></audio><audio id="deck" loop preload="none"></audio><audio id="tx" preload="none"></audio>
+</section>
+<p class="sub">Every picture and every sound reads the same four curves and nothing else, so any picture can play against any sound and stay together. The pictures were never given a tempo. Nothing in them moves on the beat.</p>
+
+<h2>The map of pictures</h2>
+<p class="sub">Each thumbnail sits where its own clip measured. These two charts are the measured axes. The table under them holds the axes that are named by hand.</p>
+<div class="maps"><svg viewBox="0 0 560 400" role="img" aria-label="Slow and broad at bottom left, quick and fine at top right">
+<text x="58" y="18" class="st">Slow and broad at bottom left, quick and fine at top right</text>
+<rect x="58" y="34" width="486" height="320" class="sp"/>
+<text x="58" y="369" class="sn" text-anchor="middle">0.00</text>
+<text x="52" y="358" class="sn" text-anchor="end">0</text>
+<line x1="58" y1="34" x2="58" y2="354" class="sg"/>
+<line x1="58" y1="354" x2="544" y2="354" class="sg"/>
+<text x="180" y="369" class="sn" text-anchor="middle">0.02</text>
+<text x="52" y="278" class="sn" text-anchor="end">8</text>
+<line x1="180" y1="34" x2="180" y2="354" class="sg"/>
+<line x1="58" y1="274" x2="544" y2="274" class="sg"/>
+<text x="301" y="369" class="sn" text-anchor="middle">0.04</text>
+<text x="52" y="198" class="sn" text-anchor="end">15</text>
+<line x1="301" y1="34" x2="301" y2="354" class="sg"/>
+<line x1="58" y1="194" x2="544" y2="194" class="sg"/>
+<text x="422" y="369" class="sn" text-anchor="middle">0.06</text>
+<text x="52" y="118" class="sn" text-anchor="end">22</text>
+<line x1="422" y1="34" x2="422" y2="354" class="sg"/>
+<line x1="58" y1="114" x2="544" y2="114" class="sg"/>
+<text x="544" y="369" class="sn" text-anchor="middle">0.08</text>
+<text x="52" y="38" class="sn" text-anchor="end">30</text>
+<line x1="544" y1="34" x2="544" y2="354" class="sg"/>
+<line x1="58" y1="34" x2="544" y2="34" class="sg"/>
+<text x="301" y="392" class="sl" text-anchor="middle">pace: how much the picture changes in a quarter second</text>
+<text transform="translate(14 194) rotate(-90)" class="sl" text-anchor="middle">grain: cycles of detail across the width</text>
+<image href="media/v1_liquid_thumb.jpg" x="326.4" y="171.6" width="72" height="40.5" preserveAspectRatio="xMidYMid slice"/>
+<rect x="326.4" y="171.6" width="72" height="40.5" class="sf"/>
+<text x="362.4" y="223.1" class="sk" text-anchor="middle">Liquid</text>
+<image href="media/v2_interference_thumb.jpg" x="462.4" y="57.5" width="72" height="40.5" preserveAspectRatio="xMidYMid slice"/>
+<rect x="462.4" y="57.5" width="72" height="40.5" class="sf"/>
+<text x="498.4" y="109.0" class="sk" text-anchor="middle">Interference</text>
+<image href="media/v3_particles_thumb.jpg" x="268.6" y="121.5" width="72" height="40.5" preserveAspectRatio="xMidYMid slice"/>
+<rect x="268.6" y="121.5" width="72" height="40.5" class="sf"/>
+<text x="304.6" y="173.0" class="sk" text-anchor="middle">Particles</text>
+<image href="media/v4_lightfog_thumb.jpg" x="90.6" y="291.1" width="72" height="40.5" preserveAspectRatio="xMidYMid slice"/>
+<rect x="90.6" y="291.1" width="72" height="40.5" class="sf"/>
+<text x="126.6" y="342.6" class="sk" text-anchor="middle">Light and fog</text>
+<image href="media/v5_growth_thumb.jpg" x="310.0" y="118.3" width="72" height="40.5" preserveAspectRatio="xMidYMid slice"/>
+<rect x="310.0" y="118.3" width="72" height="40.5" class="sf"/>
+<text x="346.0" y="169.8" class="sk" text-anchor="middle">Growth</text>
+<image href="media/v6_lattice_thumb.jpg" x="259.5" y="212.2" width="72" height="40.5" preserveAspectRatio="xMidYMid slice"/>
+<rect x="259.5" y="212.2" width="72" height="40.5" class="sf"/>
+<text x="295.5" y="263.6" class="sk" text-anchor="middle">Lattice</text>
+<image href="media/v7_body_thumb.jpg" x="138.6" y="270.8" width="72" height="40.5" preserveAspectRatio="xMidYMid slice"/>
+<rect x="138.6" y="270.8" width="72" height="40.5" class="sf"/>
+<text x="174.6" y="322.3" class="sk" text-anchor="middle">Body</text>
+<image href="media/v8_trails_thumb.jpg" x="199.4" y="266.6" width="72" height="40.5" preserveAspectRatio="xMidYMid slice"/>
+<rect x="199.4" y="266.6" width="72" height="40.5" class="sf"/>
+<text x="235.4" y="318.1" class="sk" text-anchor="middle">Trails</text>
+</svg><svg viewBox="0 0 560 400" role="img" aria-label="Dark and plain at bottom left, lit and coloured at top right">
+<text x="58" y="18" class="st">Dark and plain at bottom left, lit and coloured at top right</text>
+<rect x="58" y="34" width="486" height="320" class="sp"/>
+<text x="58" y="369" class="sn" text-anchor="middle">0.00</text>
+<text x="52" y="358" class="sn" text-anchor="end">0.00</text>
+<line x1="58" y1="34" x2="58" y2="354" class="sg"/>
+<line x1="58" y1="354" x2="544" y2="354" class="sg"/>
+<text x="180" y="369" class="sn" text-anchor="middle">0.09</text>
+<text x="52" y="278" class="sn" text-anchor="end">0.09</text>
+<line x1="180" y1="34" x2="180" y2="354" class="sg"/>
+<line x1="58" y1="274" x2="544" y2="274" class="sg"/>
+<text x="301" y="369" class="sn" text-anchor="middle">0.18</text>
+<text x="52" y="198" class="sn" text-anchor="end">0.18</text>
+<line x1="301" y1="34" x2="301" y2="354" class="sg"/>
+<line x1="58" y1="194" x2="544" y2="194" class="sg"/>
+<text x="423" y="369" class="sn" text-anchor="middle">0.27</text>
+<text x="52" y="118" class="sn" text-anchor="end">0.27</text>
+<line x1="423" y1="34" x2="423" y2="354" class="sg"/>
+<line x1="58" y1="114" x2="544" y2="114" class="sg"/>
+<text x="544" y="369" class="sn" text-anchor="middle">0.36</text>
+<text x="52" y="38" class="sn" text-anchor="end">0.36</text>
+<line x1="544" y1="34" x2="544" y2="354" class="sg"/>
+<line x1="58" y1="34" x2="544" y2="34" class="sg"/>
+<text x="301" y="392" class="sl" text-anchor="middle">brightness: mean over the clip (0 black, 1 white)</text>
+<text transform="translate(14 194) rotate(-90)" class="sl" text-anchor="middle">colour: how saturated and varied</text>
+<image href="media/v1_liquid_thumb.jpg" x="188.1" y="71.5" width="72" height="40.5" preserveAspectRatio="xMidYMid slice"/>
+<rect x="188.1" y="71.5" width="72" height="40.5" class="sf"/>
+<text x="224.1" y="123.0" class="sk" text-anchor="middle">Liquid</text>
+<image href="media/v2_interference_thumb.jpg" x="196.2" y="119.5" width="72" height="40.5" preserveAspectRatio="xMidYMid slice"/>
+<rect x="196.2" y="119.5" width="72" height="40.5" class="sf"/>
+<text x="232.2" y="171.0" class="sk" text-anchor="middle">Interference</text>
+<image href="media/v3_particles_thumb.jpg" x="177.3" y="278.6" width="72" height="40.5" preserveAspectRatio="xMidYMid slice"/>
+<rect x="177.3" y="278.6" width="72" height="40.5" class="sf"/>
+<text x="213.3" y="330.1" class="sk" text-anchor="middle">Particles</text>
+<image href="media/v4_lightfog_thumb.jpg" x="443.2" y="134.6" width="72" height="40.5" preserveAspectRatio="xMidYMid slice"/>
+<rect x="443.2" y="134.6" width="72" height="40.5" class="sf"/>
+<text x="479.2" y="186.1" class="sk" text-anchor="middle">Light and fog</text>
+<image href="media/v5_growth_thumb.jpg" x="258.2" y="195.1" width="72" height="40.5" preserveAspectRatio="xMidYMid slice"/>
+<rect x="258.2" y="195.1" width="72" height="40.5" class="sf"/>
+<text x="294.2" y="246.6" class="sk" text-anchor="middle">Growth</text>
+<image href="media/v6_lattice_thumb.jpg" x="211.0" y="169.3" width="72" height="40.5" preserveAspectRatio="xMidYMid slice"/>
+<rect x="211.0" y="169.3" width="72" height="40.5" class="sf"/>
+<text x="247.0" y="220.8" class="sk" text-anchor="middle">Lattice</text>
+<image href="media/v7_body_thumb.jpg" x="228.5" y="150.6" width="72" height="40.5" preserveAspectRatio="xMidYMid slice"/>
+<rect x="228.5" y="150.6" width="72" height="40.5" class="sf"/>
+<text x="264.5" y="202.1" class="sk" text-anchor="middle">Body</text>
+<image href="media/v8_trails_thumb.jpg" x="173.2" y="75.1" width="72" height="40.5" preserveAspectRatio="xMidYMid slice"/>
+<rect x="173.2" y="75.1" width="72" height="40.5" class="sf"/>
+<text x="209.2" y="126.6" class="sk" text-anchor="middle">Trails</text>
+</svg></div>
+<div class="tablewrap"><table><thead><tr><th>Direction</th><th>Material</th><th>Figure, field or place</th><th>Depth</th><th>Order</th><th>Made from</th></tr></thead><tbody>
+<tr><th>Liquid</th><td>paint</td><td>field</td><td>flat</td><td>turbulent, folds and pools</td><td>keeps a small flow state</td></tr>
+<tr><th>Interference</th><td>waves</td><td>field</td><td>flat</td><td>exact, built from circles and a grating</td><td>one formula per pixel</td></tr>
+<tr><th>Particles</th><td>dust</td><td>field you fly through</td><td>deep</td><td>random points gathered into sheets and threads</td><td>keeps 300,000 point positions</td></tr>
+<tr><th>Light and fog</th><td>light</td><td>place</td><td>deep</td><td>one simple shape</td><td>one formula per pixel</td></tr>
+<tr><th>Growth</th><td>tissue</td><td>field</td><td>flat</td><td>self organised spots and stripes</td><td>keeps a chemical simulation</td></tr>
+<tr><th>Lattice</th><td>concrete</td><td>place</td><td>deep, one point perspective</td><td>strict repetition</td><td>one formula per pixel</td></tr>
+<tr><th>Body</th><td>stone</td><td>figure</td><td>an object in a void</td><td>one form</td><td>one formula per pixel</td></tr>
+<tr><th>Trails</th><td>echo</td><td>field with a centre</td><td>a tunnel of its own past</td><td>spiral, self similar</td><td>keeps its last frame</td></tr>
+</tbody></table></div>
+<p class="sub">One axis was not varied at all: how picture and sound are coupled. All eight follow slow shared curves and ignore the kick, the bar and single notes. That is one corner of a much longer axis.</p>
+
+<h2>Eight picture directions</h2>
+<p class="sub">Stills at 6, 24, 43 and 56 seconds. At 43 seconds the weight is out and texture and tension are high. At 56 the weight is back.</p>
+<div class="cards"><article class="card" id="v1_liquid"><header><h3>Liquid</h3><span class="tag draft">draft, agent cut off</span></header>
+<img class="strip" src="media/v1_liquid_strip.jpg" alt="Four stills of Liquid at 6, 24, 43 and 56 seconds" loading="lazy" width="1298" height="180">
+<p>Poured paint on black glass. Pigment is carried by slow currents and folds into marbled ribbons with wet, darkened edges. The nearest relative of the proof 02 picture, pushed toward bolder colour.</p>
+<dl class="kv"><div><dt>Texture curve</dt><dd>Solvent lenses open in the paint.</dd></div><div><dt>Tension curve</dt><dd>The masses thin out to fine strata.</dd></div><div><dt>Colour</dt><dd>Ultramarine and vermilion on blue black, viridian in the shadows, naples yellow veins.</dd></div><div><dt>How it is made</dt><dd>A flow map kept on a small grid between frames. About 0.2 s a frame on a processor.</dd></div></dl>
+<p class="num">brightness 0.12 (0.07 to 0.17) &middot; colour 0.29 &middot; grain 15 cycles &middot; change in a quarter second 0.050 &middot; whole picture wobble 0.40%</p>
+</article>
+<article class="card" id="v2_interference"><header><h3>Interference</h3><span class="tag draft">draft, agent cut off</span></header>
+<img class="strip" src="media/v2_interference_strip.jpg" alt="Four stills of Interference at 6, 24, 43 and 56 seconds" loading="lazy" width="1298" height="180">
+<p>A wave tank seen from above. Rings from slowly circling centres are added like real waves, and what you see is their beating: fans and cells of moire that travel faster than the rings themselves.</p>
+<dl class="kv"><div><dt>Texture curve</dt><dd>The field is seen through an uneven sheet of glass.</dd></div><div><dt>Tension curve</dt><dd>The centres converge until the field is one bullseye.</dd></div><div><dt>Colour</dt><dd>Cold steel on blue black with one vermilion accent.</dd></div><div><dt>How it is made</dt><dd>Closed form, ready for a shader. Fine parallel lines over much of the frame, which broadcast guidance treats with care. About 0.1 s a frame.</dd></div></dl>
+<p class="num">brightness 0.13 (0.07 to 0.16) &middot; colour 0.24 &middot; grain 26 cycles &middot; change in a quarter second 0.072 &middot; whole picture wobble 0.57%</p>
+</article>
+<article class="card" id="v3_particles"><header><h3>Particles</h3><span class="tag draft">draft, agent cut off</span></header>
+<img class="strip" src="media/v3_particles_strip.jpg" alt="Four stills of Particles at 6, 24, 43 and 56 seconds" loading="lazy" width="1298" height="180">
+<p>A flight through deep dust. 300,000 points ride a smooth flow and are folded by slow compression waves, so the even dust gathers into sheets and threads the way a murmuration does.</p>
+<dl class="kv"><div><dt>Texture curve</dt><dd>Large glassy lens discs drift across the view.</dd></div><div><dt>Tension curve</dt><dd>The folds sharpen into razor threads and the flight slows.</dd></div><div><dt>Colour</dt><dd>Ember copper and deep violet with turquoise zones.</dd></div><div><dt>How it is made</dt><dd>Every point is moved and drawn each frame: about 0.2 s a frame on a processor, and a natural fit for a graphics chip. Its points twinkle, which shows in the flash count. The earliest draft of the eight. I raised its exposure.</dd></div></dl>
+<p class="num">brightness 0.12 (0.06 to 0.21) &middot; colour 0.06 &middot; grain 20 cycles &middot; change in a quarter second 0.041 &middot; whole picture wobble 0.48%</p>
+</article>
+<article class="card" id="v4_lightfog"><header><h3>Light and fog</h3><span class="tag draft">draft, agent cut off</span></header>
+<img class="strip" src="media/v4_lightfog_strip.jpg" alt="Four stills of Light and fog at 6, 24, 43 and 56 seconds" loading="lazy" width="1298" height="180">
+<p>A huge dark room full of haze. On the far wall one glowing aperture, under it a floor of coloured light with a fog bank rolling in it, and a few soft blades of solid light turning out of the opening.</p>
+<dl class="kv"><div><dt>Texture curve</dt><dd>Threads of exhaled smoke cross the light.</dd></div><div><dt>Tension curve</dt><dd>The aperture is squeezed to a slit.</dd></div><div><dt>Colour</dt><dd>Turquoise and acid green light in cobalt haze.</dd></div><div><dt>How it is made</dt><dd>Six haze layers computed per pixel, no state. The slowest moving and the brightest of the eight. About 0.2 s a frame.</dd></div></dl>
+<p class="num">brightness 0.31 (0.10 to 0.42) &middot; colour 0.22 &middot; grain 4 cycles &middot; change in a quarter second 0.011 &middot; whole picture wobble 0.29%</p>
+</article>
+<article class="card" id="v5_growth"><header><h3>Growth</h3><span class="tag ok">finished by its agent</span></header>
+<img class="strip" src="media/v5_growth_strip.jpg" alt="Four stills of Growth at 6, 24, 43 and 56 seconds" loading="lazy" width="1298" height="180">
+<p>A living tissue that grows, divides and heals. Two simulated chemicals feed and starve each other, which gives coral, fingerprint and spot patterns that never repeat.</p>
+<dl class="kv"><div><dt>Texture curve</dt><dd>Frost ferns grow across the tissue.</dd></div><div><dt>Tension curve</dt><dd>The tissue is starved back to one central island.</dd></div><div><dt>Colour</dt><dd>Acid lime and hot pink on navy and petrol, ice white frost.</dd></div><div><dt>How it is made</dt><dd>A reaction and diffusion simulation stepped every frame, the standard two buffer pass on a graphics chip. 0.07 s a frame here.</dd></div></dl>
+<p class="num">brightness 0.17 (0.09 to 0.21) &middot; colour 0.16 &middot; grain 20 cycles &middot; change in a quarter second 0.047 &middot; whole picture wobble 0.26%</p>
+</article>
+<article class="card" id="v6_lattice"><header><h3>Lattice</h3><span class="tag draft">draft, agent cut off</span></header>
+<img class="strip" src="media/v6_lattice_strip.jpg" alt="Four stills of Lattice at 6, 24, 43 and 56 seconds" loading="lazy" width="1298" height="180">
+<p>An endless hall of concrete portal ribs, walked through at a steady pace. Two unseen lights throw slanted bars of emerald and red orange over ribs and floor.</p>
+<dl class="kv"><div><dt>Texture curve</dt><dd>The floor becomes a black mirror pool.</dd></div><div><dt>Tension curve</dt><dd>The opening narrows to a slot and fog thickens.</dd></div><div><dt>Colour</dt><dd>Fluorescent emerald and signal red orange on near black concrete.</dd></div><div><dt>How it is made</dt><dd>Closed form geometry, ready for a shader. The ribs pass at a steady rate of about two every three seconds, a visible pulse of its own that is not tied to the music. About 0.2 s a frame.</dd></div></dl>
+<p class="num">brightness 0.14 (0.11 to 0.16) &middot; colour 0.18 &middot; grain 11 cycles &middot; change in a quarter second 0.039 &middot; whole picture wobble 1.37%</p>
+</article>
+<article class="card" id="v7_body"><header><h3>Body</h3><span class="tag draft">draft, agent cut off</span></header>
+<img class="strip" src="media/v7_body_strip.jpg" alt="Four stills of Body at 6, 24, 43 and 56 seconds" loading="lazy" width="1298" height="180">
+<p>One pierced, rounded, stone like form in a black void. It turns all the time and slowly changes shape under three coloured lights. The only figure on a ground among the eight.</p>
+<dl class="kv"><div><dt>Texture curve</dt><dd>A polished mirror skin creeps over the matte stone.</dd></div><div><dt>Tension curve</dt><dd>The form is squeezed and twisted.</dd></div><div><dt>Colour</dt><dd>Gold key light and ultramarine fill on warm black, pale rose rim.</dd></div><div><dt>How it is made</dt><dd>A distance field marched per pixel, no state, ready for a shader. About 0.2 s a frame.</dd></div></dl>
+<p class="num">brightness 0.15 (0.10 to 0.24) &middot; colour 0.21 &middot; grain 6 cycles &middot; change in a quarter second 0.019 &middot; whole picture wobble 0.32%</p>
+</article>
+<article class="card" id="v8_trails"><header><h3>Trails</h3><span class="tag ok">finished by its agent</span></header>
+<img class="strip" src="media/v8_trails_strip.jpg" alt="Four stills of Trails at 6, 24, 43 and 56 seconds" loading="lazy" width="1298" height="180">
+<p>A video feedback loop. Each frame is the last frame zoomed, turned and faded, with a little new light fed in, so ribbons spiral inward and the picture is made of its own history.</p>
+<dl class="kv"><div><dt>Texture curve</dt><dd>Slit scan threads are drawn across the loop.</dd></div><div><dt>Tension curve</dt><dd>The zoom contracts everything into the eye.</dd></div><div><dt>Colour</dt><dd>Amber and magenta ribbons on violet black, ice white seeds.</dd></div><div><dt>How it is made</dt><dd>One feedback buffer, the cheapest kind of state on a graphics chip. 0.08 s a frame.</dd></div></dl>
+<p class="num">brightness 0.11 (0.05 to 0.16) &middot; colour 0.29 &middot; grain 6 cycles &middot; change in a quarter second 0.029 &middot; whole picture wobble 0.25%</p>
+</article></div>
+
+<h2>Four dialects of the sound</h2>
+<p class="sub">All stay inside hypnotic techno and close to proof 02's balance. They differ in tempo, in how the low end is built and in what turns against the bar.</p>
+<div class="cards"><article class="card"><header><h3>Rumble hall</h3><span class="tag draft">draft, agent cut off</span></header>
+<img class="spec" src="media/a1_rumble_spec.jpg" alt="Spectrogram of Rumble hall, 64 seconds, low notes at the bottom" loading="lazy" width="1276" height="300">
+<p>Proof 02&#x27;s own dialect taken further into the room. The space is the instrument.</p>
+<dl class="kv"><div><dt>Low end</dt><dd>A short tuned kick, and under it a rumble made from the kick through a long dark reverb, ducked so it swells between hits.</dd></div><div><dt>Turns against the bar</dt><dd>Distant knocks on a 3 bar and a 5 bar cycle.</dd></div><div><dt>Top</dt><dd>Sparse soft hats off the beat.</dd></div><div><dt>Texture</dt><dd>The air of a big empty hall, breathing over 7 to 11 seconds.</dd></div></dl>
+<p class="num">132 BPM in F &middot; -14.9 LUFS &middot; true peak -2.7 dB &middot; against proof 02 by band, low to high: -0.2, +1.1, -0.3, -3.6, -3.5 dB</p>
+</article>
+<article class="card"><header><h3>Tone loop</h3><span class="tag draft">draft, agent cut off</span></header>
+<img class="spec" src="media/a2_toneloop_spec.jpg" alt="Spectrogram of Tone loop, 64 seconds, low notes at the bottom" loading="lazy" width="1276" height="300">
+<p>One hollow note that keeps coming round at an odd length, over a rolling low end. The most melodic of the four, and still one note.</p>
+<dl class="kv"><div><dt>Low end</dt><dd>A sub that rolls in sixteenths under the kick.</dd></div><div><dt>Turns against the bar</dt><dd>The note sits on a 5 step loop against the 16 step bar. It began on 7 and moved so it would not coincide with a neighbour.</dd></div><div><dt>Top</dt><dd>One thin, very quiet sixteenth hat.</dd></div><div><dt>Texture</dt><dd>Dust and rain.</dd></div></dl>
+<p class="num">128 BPM in G &middot; -14.9 LUFS &middot; true peak -1.8 dB &middot; against proof 02 by band, low to high: +0.0, -0.4, +2.5, -4.6, -3.3 dB</p>
+</article>
+<article class="card"><header><h3>Beating tones</h3><span class="tag draft">draft, agent cut off</span></header>
+<img class="spec" src="media/a3_beating_spec.jpg" alt="Spectrogram of Beating tones, 64 seconds, low notes at the bottom" loading="lazy" width="1276" height="300">
+<p>Pairs of pure tones a few cycles apart, so the low end slowly throbs at its own rate against the kick. The darkest of the four, with the least top.</p>
+<dl class="kv"><div><dt>Low end</dt><dd>A beating drone under the kick.</dd></div><div><dt>Turns against the bar</dt><dd>The beat rate of the tone pairs, which is not a division of the bar.</dd></div><div><dt>Top</dt><dd>A shaker, kept low.</dd></div><div><dt>Texture</dt><dd>High glass sines that blink in and out.</dd></div></dl>
+<p class="num">130 BPM in E &middot; -15.0 LUFS &middot; true peak -2.6 dB &middot; against proof 02 by band, low to high: +0.3, -2.6, -4.3, -4.9, -3.4 dB</p>
+</article>
+<article class="card"><header><h3>Polymeter roll</h3><span class="tag draft">early draft, levels set by me</span></header>
+<img class="spec" src="media/a4_roll_spec.jpg" alt="Spectrogram of Polymeter roll, 64 seconds, low notes at the bottom" loading="lazy" width="1276" height="300">
+<p>Several short cycles of different lengths turning against each other. The fastest of the four, with almost nothing between 1.4 and 5 kHz by design.</p>
+<dl class="kv"><div><dt>Low end</dt><dd>A sub in three against the kick in four.</dd></div><div><dt>Turns against the bar</dt><dd>Cycles of 3, 5 and 7 steps against the 16 step bar, and a knock in a dub delay.</dd></div><div><dt>Top</dt><dd>Hats and ticks on the 7 step loop.</dd></div><div><dt>Texture</dt><dd>A bowed sheet of metal.</dd></div></dl>
+<p class="num">134 BPM in F &middot; -15.6 LUFS &middot; true peak -1.8 dB &middot; against proof 02 by band, low to high: +0.0, -0.5, +1.4, -9.0, -2.3 dB</p>
+</article></div>
+
+<h2>Eight textures for the third deck</h2>
+<p class="sub">The layer you called sauce, as a catalogue of materials. Each is 16 seconds, made from scratch, kept above 200 Hz so the low end stays with the kick and bass. Over the bed each sits 11 to 14 dB under it.</p>
+<div class="tablewrap"><table><thead><tr><th>Material</th><th>What it is</th><th>Where I would try it first</th><th>Listen</th></tr></thead><tbody><tr><th>Air</th><td>Filtered noise that opens and closes like breath, three breaths of four seconds.</td><td>Rumble hall. Light and fog, Lattice.</td><td class="btns"><button class="tx" data-src="media/tx_air_solo.mp3">alone</button><button class="tx" data-src="media/tx_air_bed.mp3">over a plain bed</button></td></tr>
+<tr><th>Dust</th><td>Clicks and crackle in free time, with one small cluster that returns like a record turning.</td><td>Tone loop. Particles, Growth.</td><td class="btns"><button class="tx" data-src="media/tx_dust_solo.mp3">alone</button><button class="tx" data-src="media/tx_dust_bed.mp3">over a plain bed</button></td></tr>
+<tr><th>Metal</th><td>A sheet of metal a long way off, struck softly and bowed with noise.</td><td>Polymeter roll, Rumble hall. Lattice, Body.</td><td class="btns"><button class="tx" data-src="media/tx_metal_solo.mp3">alone</button><button class="tx" data-src="media/tx_metal_bed.mp3">over a plain bed</button></td></tr>
+<tr><th>Glass</th><td>Pairs of pure high tones that beat against each other and blink in and out. No noise at all.</td><td>Beating tones, though it is tuned for F. Interference.</td><td class="btns"><button class="tx" data-src="media/tx_glass_solo.mp3">alone</button><button class="tx" data-src="media/tx_glass_bed.mp3">over a plain bed</button></td></tr>
+<tr><th>Ghost</th><td>Three distant murmuring voices with syllables and phrases and no words, mostly reverb.</td><td>The nearest thing here to the spoken word you asked the mix for. Trails, Body.</td><td class="btns"><button class="tx" data-src="media/tx_ghost_solo.mp3">alone</button><button class="tx" data-src="media/tx_ghost_bed.mp3">over a plain bed</button></td></tr>
+<tr><th>Field</th><td>A place: rain, gusting wind, one distant car passing, room tone.</td><td>Tone loop. Liquid.</td><td class="btns"><button class="tx" data-src="media/tx_field_solo.mp3">alone</button><button class="tx" data-src="media/tx_field_bed.mp3">over a plain bed</button></td></tr>
+<tr><th>Swell</th><td>Notes on F and C played backwards into a long reverb, so they grow and then stop.</td><td>Rumble hall and Polymeter roll, which are in F. Trails.</td><td class="btns"><button class="tx" data-src="media/tx_swell_solo.mp3">alone</button><button class="tx" data-src="media/tx_swell_bed.mp3">over a plain bed</button></td></tr>
+<tr><th>Machine</th><td>An electrical hum, a faint buzz, relay clacks and slow servo glides.</td><td>Polymeter roll. Lattice.</td><td class="btns"><button class="tx" data-src="media/tx_machine_solo.mp3">alone</button><button class="tx" data-src="media/tx_machine_bed.mp3">over a plain bed</button></td></tr></tbody></table></div>
+
+<h2>What goes with what</h2>
+<p class="sub">These pairings are reasoning from how each thing is built. Nobody has watched or heard a pair. Each button loads that pair in the player.</p>
+<div class="tablewrap"><table class="pair"><thead><tr><th></th><th>Rumble hall</th><th>Tone loop</th><th>Beating tones</th><th>Polymeter roll</th></tr></thead><tbody>
+<tr><th>Liquid</th><td class="p2"><button class="try" data-pic="v1_liquid" data-snd="a1_rumble">first pick</button></td><td class="p1"><button class="try" data-pic="v1_liquid" data-snd="a2_toneloop">second</button></td><td class="p0"><button class="try" data-pic="v1_liquid" data-snd="a3_beating">try</button></td><td class="p0"><button class="try" data-pic="v1_liquid" data-snd="a4_roll">try</button></td></tr>
+<tr><th>Interference</th><td class="p0"><button class="try" data-pic="v2_interference" data-snd="a1_rumble">try</button></td><td class="p0"><button class="try" data-pic="v2_interference" data-snd="a2_toneloop">try</button></td><td class="p2"><button class="try" data-pic="v2_interference" data-snd="a3_beating">first pick</button></td><td class="p1"><button class="try" data-pic="v2_interference" data-snd="a4_roll">second</button></td></tr>
+<tr><th>Particles</th><td class="p1"><button class="try" data-pic="v3_particles" data-snd="a1_rumble">second</button></td><td class="p2"><button class="try" data-pic="v3_particles" data-snd="a2_toneloop">first pick</button></td><td class="p0"><button class="try" data-pic="v3_particles" data-snd="a3_beating">try</button></td><td class="p0"><button class="try" data-pic="v3_particles" data-snd="a4_roll">try</button></td></tr>
+<tr><th>Light and fog</th><td class="p2"><button class="try" data-pic="v4_lightfog" data-snd="a1_rumble">first pick</button></td><td class="p0"><button class="try" data-pic="v4_lightfog" data-snd="a2_toneloop">try</button></td><td class="p1"><button class="try" data-pic="v4_lightfog" data-snd="a3_beating">second</button></td><td class="p0"><button class="try" data-pic="v4_lightfog" data-snd="a4_roll">try</button></td></tr>
+<tr><th>Growth</th><td class="p1"><button class="try" data-pic="v5_growth" data-snd="a1_rumble">second</button></td><td class="p2"><button class="try" data-pic="v5_growth" data-snd="a2_toneloop">first pick</button></td><td class="p0"><button class="try" data-pic="v5_growth" data-snd="a3_beating">try</button></td><td class="p0"><button class="try" data-pic="v5_growth" data-snd="a4_roll">try</button></td></tr>
+<tr><th>Lattice</th><td class="p1"><button class="try" data-pic="v6_lattice" data-snd="a1_rumble">second</button></td><td class="p0"><button class="try" data-pic="v6_lattice" data-snd="a2_toneloop">try</button></td><td class="p0"><button class="try" data-pic="v6_lattice" data-snd="a3_beating">try</button></td><td class="p2"><button class="try" data-pic="v6_lattice" data-snd="a4_roll">first pick</button></td></tr>
+<tr><th>Body</th><td class="p1"><button class="try" data-pic="v7_body" data-snd="a1_rumble">second</button></td><td class="p0"><button class="try" data-pic="v7_body" data-snd="a2_toneloop">try</button></td><td class="p2"><button class="try" data-pic="v7_body" data-snd="a3_beating">first pick</button></td><td class="p0"><button class="try" data-pic="v7_body" data-snd="a4_roll">try</button></td></tr>
+<tr><th>Trails</th><td class="p0"><button class="try" data-pic="v8_trails" data-snd="a1_rumble">try</button></td><td class="p1"><button class="try" data-pic="v8_trails" data-snd="a2_toneloop">second</button></td><td class="p0"><button class="try" data-pic="v8_trails" data-snd="a3_beating">try</button></td><td class="p2"><button class="try" data-pic="v8_trails" data-snd="a4_roll">first pick</button></td></tr>
+</tbody></table></div>
+<ul><li><b>Rumble hall with Light and fog or Lattice.</b> The sound is a room and those two pictures are rooms. Reverb is to sound what haze is to light.</li><li><b>Tone loop with Growth or Particles.</b> One note that returns slightly changed, over pictures made of many small things that slowly reorganise.</li><li><b>Beating tones with Interference or Body.</b> Moire is beating you can see: two close patterns making a slow third one. The Body is the visual match for a single sustained tone.</li><li><b>Polymeter roll with Trails or Lattice.</b> Feedback is a delay line for pictures, and this dialect lives in its delay. The ribs of the Lattice are the one visible cycle on the page.</li><li><b>Liquid goes with most things.</b> It is the least specific picture, which makes it a good bridge and a weak identity for a track of its own.</li></ul>
+
+<h2>What blends with what</h2>
+<p class="sub">Measured on frames from the clips at 24, 43 and 56 seconds. The score asks how much of each picture's edges survive when the two are laid together as two lights on one wall. 1 would mean both fully legible, 0 means one is lost. The score favours fine grained pictures and cannot see crowding, so read it beside the stills. Hover a cell for the other ways of blending.</p>
+<div class="tablewrap"><table class="bm"><thead><tr><th></th><th>Liquid</th><th>Interference</th><th>Particles</th><th>Light and fog</th><th>Growth</th><th>Lattice</th><th>Body</th><th>Trails</th></tr></thead><tbody>
+<tr><th>Liquid</th><td class="self"></td><td style="background:rgba(224,164,88,0.59)" title="crossfade 0.70, two lights 0.67, matte 0.66">0.67</td><td style="background:rgba(224,164,88,0.51)" title="crossfade 0.63, two lights 0.61, matte 0.27">0.61</td><td style="background:rgba(224,164,88,0.04)" title="crossfade 0.20, two lights 0.23, matte 0.43">0.23</td><td style="background:rgba(224,164,88,0.10)" title="crossfade 0.32, two lights 0.28, matte 0.26">0.28</td><td style="background:rgba(224,164,88,0.39)" title="crossfade 0.52, two lights 0.51, matte 0.43">0.51</td><td style="background:rgba(224,164,88,0.43)" title="crossfade 0.54, two lights 0.54, matte 0.55">0.54</td><td style="background:rgba(224,164,88,0.21)" title="crossfade 0.42, two lights 0.37, matte 0.18">0.37</td></tr>
+<tr><th>Interference</th><td style="background:rgba(224,164,88,0.59)" title="crossfade 0.70, two lights 0.67, matte 0.66">0.67</td><td class="self"></td><td style="background:rgba(224,164,88,0.54)" title="crossfade 0.64, two lights 0.63, matte 0.29">0.63</td><td style="background:rgba(224,164,88,0.05)" title="crossfade 0.21, two lights 0.24, matte 0.41">0.24</td><td style="background:rgba(224,164,88,0.09)" title="crossfade 0.35, two lights 0.27, matte 0.30">0.27</td><td style="background:rgba(224,164,88,0.39)" title="crossfade 0.52, two lights 0.51, matte 0.45">0.51</td><td style="background:rgba(224,164,88,0.43)" title="crossfade 0.54, two lights 0.54, matte 0.55">0.54</td><td style="background:rgba(224,164,88,0.25)" title="crossfade 0.43, two lights 0.40, matte 0.23">0.40</td></tr>
+<tr><th>Particles</th><td style="background:rgba(224,164,88,0.51)" title="crossfade 0.63, two lights 0.61, matte 0.27">0.61</td><td style="background:rgba(224,164,88,0.54)" title="crossfade 0.64, two lights 0.63, matte 0.29">0.63</td><td class="self"></td><td style="background:rgba(224,164,88,0.12)" title="crossfade 0.28, two lights 0.30, matte 0.38">0.30</td><td style="background:rgba(224,164,88,0.11)" title="crossfade 0.34, two lights 0.29, matte 0.28">0.29</td><td style="background:rgba(224,164,88,0.52)" title="crossfade 0.64, two lights 0.62, matte 0.48">0.62</td><td style="background:rgba(224,164,88,0.51)" title="crossfade 0.63, two lights 0.61, matte 0.52">0.61</td><td style="background:rgba(224,164,88,0.30)" title="crossfade 0.49, two lights 0.44, matte 0.18">0.44</td></tr>
+<tr><th>Light and fog</th><td style="background:rgba(224,164,88,0.04)" title="crossfade 0.20, two lights 0.23, matte 0.43">0.23</td><td style="background:rgba(224,164,88,0.05)" title="crossfade 0.21, two lights 0.24, matte 0.41">0.24</td><td style="background:rgba(224,164,88,0.12)" title="crossfade 0.28, two lights 0.30, matte 0.38">0.30</td><td class="self"></td><td style="background:rgba(224,164,88,0.00)" title="crossfade 0.08, two lights 0.07, matte 0.07">0.07</td><td style="background:rgba(224,164,88,0.27)" title="crossfade 0.34, two lights 0.42, matte 0.29">0.42</td><td style="background:rgba(224,164,88,0.36)" title="crossfade 0.43, two lights 0.49, matte 0.34">0.49</td><td style="background:rgba(224,164,88,0.44)" title="crossfade 0.43, two lights 0.55, matte 0.48">0.55</td></tr>
+<tr><th>Growth</th><td style="background:rgba(224,164,88,0.10)" title="crossfade 0.32, two lights 0.28, matte 0.26">0.28</td><td style="background:rgba(224,164,88,0.09)" title="crossfade 0.35, two lights 0.27, matte 0.30">0.27</td><td style="background:rgba(224,164,88,0.11)" title="crossfade 0.34, two lights 0.29, matte 0.28">0.29</td><td style="background:rgba(224,164,88,0.00)" title="crossfade 0.08, two lights 0.07, matte 0.07">0.07</td><td class="self"></td><td style="background:rgba(224,164,88,0.00)" title="crossfade 0.22, two lights 0.18, matte 0.10">0.18</td><td style="background:rgba(224,164,88,0.00)" title="crossfade 0.21, two lights 0.15, matte 0.13">0.15</td><td style="background:rgba(224,164,88,0.00)" title="crossfade 0.21, two lights 0.12, matte -0.02">0.12</td></tr>
+<tr><th>Lattice</th><td style="background:rgba(224,164,88,0.39)" title="crossfade 0.52, two lights 0.51, matte 0.43">0.51</td><td style="background:rgba(224,164,88,0.39)" title="crossfade 0.52, two lights 0.51, matte 0.45">0.51</td><td style="background:rgba(224,164,88,0.52)" title="crossfade 0.64, two lights 0.62, matte 0.48">0.62</td><td style="background:rgba(224,164,88,0.27)" title="crossfade 0.34, two lights 0.42, matte 0.29">0.42</td><td style="background:rgba(224,164,88,0.00)" title="crossfade 0.22, two lights 0.18, matte 0.10">0.18</td><td class="self"></td><td style="background:rgba(224,164,88,0.56)" title="crossfade 0.66, two lights 0.65, matte 0.54">0.65</td><td style="background:rgba(224,164,88,0.56)" title="crossfade 0.66, two lights 0.65, matte 0.47">0.65</td></tr>
+<tr><th>Body</th><td style="background:rgba(224,164,88,0.43)" title="crossfade 0.54, two lights 0.54, matte 0.55">0.54</td><td style="background:rgba(224,164,88,0.43)" title="crossfade 0.54, two lights 0.54, matte 0.55">0.54</td><td style="background:rgba(224,164,88,0.51)" title="crossfade 0.63, two lights 0.61, matte 0.52">0.61</td><td style="background:rgba(224,164,88,0.36)" title="crossfade 0.43, two lights 0.49, matte 0.34">0.49</td><td style="background:rgba(224,164,88,0.00)" title="crossfade 0.21, two lights 0.15, matte 0.13">0.15</td><td style="background:rgba(224,164,88,0.56)" title="crossfade 0.66, two lights 0.65, matte 0.54">0.65</td><td class="self"></td><td style="background:rgba(224,164,88,0.49)" title="crossfade 0.62, two lights 0.59, matte 0.45">0.59</td></tr>
+<tr><th>Trails</th><td style="background:rgba(224,164,88,0.21)" title="crossfade 0.42, two lights 0.37, matte 0.18">0.37</td><td style="background:rgba(224,164,88,0.25)" title="crossfade 0.43, two lights 0.40, matte 0.23">0.40</td><td style="background:rgba(224,164,88,0.30)" title="crossfade 0.49, two lights 0.44, matte 0.18">0.44</td><td style="background:rgba(224,164,88,0.44)" title="crossfade 0.43, two lights 0.55, matte 0.48">0.55</td><td style="background:rgba(224,164,88,0.00)" title="crossfade 0.21, two lights 0.12, matte -0.02">0.12</td><td style="background:rgba(224,164,88,0.56)" title="crossfade 0.66, two lights 0.65, matte 0.47">0.65</td><td style="background:rgba(224,164,88,0.49)" title="crossfade 0.62, two lights 0.59, matte 0.45">0.59</td><td class="self"></td></tr>
+</tbody></table></div>
+<div class="figs"><figure><img src="media/blend_v7_body__v8_trails__screen__56.jpg" alt="Body blended with Trails" loading="lazy" width="640" height="360"><figcaption><b>Body with Trails</b>, as two lights on one wall. The stone sits in the eye of the spiral and both stay legible. <span class="num">score 0.59</span></figcaption></figure>
+<figure><img src="media/blend_v5_growth__v7_body__inside__56.jpg" alt="Growth blended with Body" loading="lazy" width="640" height="360"><figcaption><b>Growth with Body</b>, the first shown only inside the light of the second. Tissue as the skin of the stone. The Body gives the shape, Growth gives the surface. <span class="num">score 0.27</span></figcaption></figure>
+<figure><img src="media/blend_v1_liquid__v7_body__inside__56.jpg" alt="Liquid blended with Body" loading="lazy" width="640" height="360"><figcaption><b>Liquid with Body</b>, the first shown only inside the light of the second. Paint as the skin of the stone. <span class="num">score 0.37</span></figcaption></figure>
+<figure><img src="media/blend_v4_lightfog__v6_lattice__screen__24.jpg" alt="Light and fog blended with Lattice" loading="lazy" width="640" height="360"><figcaption><b>Light and fog with Lattice</b>, as two lights on one wall. The aperture at the end of the hall. Two places fuse into one room. <span class="num">score 0.42</span></figcaption></figure>
+<figure><img src="media/blend_v6_lattice__v7_body__screen__56.jpg" alt="Lattice blended with Body" loading="lazy" width="640" height="360"><figcaption><b>Lattice with Body</b>, as two lights on one wall. The Body standing in the hall. <span class="num">score 0.65</span></figcaption></figure>
+<figure><img src="media/blend_v4_lightfog__v8_trails__screen__43.jpg" alt="Light and fog blended with Trails" loading="lazy" width="640" height="360"><figcaption><b>Light and fog with Trails</b>, as two lights on one wall. At the breath: the slit of light inside the spiral. <span class="num">score 0.55</span></figcaption></figure>
+<figure><img src="media/blend_v3_particles__v7_body__screen__56.jpg" alt="Particles blended with Body" loading="lazy" width="640" height="360"><figcaption><b>Particles with Body</b>, as two lights on one wall. Dust drifting past the stone. <span class="num">score 0.61</span></figcaption></figure>
+<figure><img src="media/blend_v1_liquid__v2_interference__crossfade__56.jpg" alt="Liquid blended with Interference" loading="lazy" width="640" height="360"><figcaption><b>Liquid with Interference</b>, half and half. The highest score of all pairs and, to my eye, crowded: two full fields at once. The score counts surviving edges and cannot see crowding. <span class="num">score 0.70</span></figcaption></figure>
+<figure><img src="media/blend_v2_interference__v5_growth__screen__56.jpg" alt="Interference blended with Growth" loading="lazy" width="640" height="360"><figcaption><b>Interference with Growth</b>, as two lights on one wall. Two fine grained fields. The agents of both predicted this clash, and it is the busiest still on the page. <span class="num">score 0.27</span></figcaption></figure></div>
+
+<h2>A route through the map</h2>
+<p class="sub">One way to string five different ideas so that each picture blends into the next. Offered to the mix as a starting order, not a tested set. The dialects differ in key and tempo, so a real mix has to bring them together or glide between them.</p>
+<ol class="route">
+<li><img src="media/v4_lightfog_thumb.jpg" alt="" width="160" height="90" loading="lazy"><div><b>Light and fog</b> with <b>Rumble hall</b>, Air on the third deck. Open in a room: slow light, the heaviest and simplest picture, the dialect nearest proof 02. <button class="try" data-pic="v4_lightfog" data-snd="a1_rumble">play this pair</button></div></li>
+<li class="bridge">into the next: two lights score 0.42, half and half 0.34</li>
+<li><img src="media/v6_lattice_thumb.jpg" alt="" width="160" height="90" loading="lazy"><div><b>Lattice</b> with <b>Polymeter roll</b>, Metal on the third deck. The room becomes a hall and starts to move. Same key as the first stop. <button class="try" data-pic="v6_lattice" data-snd="a4_roll">play this pair</button></div></li>
+<li class="bridge">into the next: two lights score 0.65, half and half 0.66</li>
+<li><img src="media/v8_trails_thumb.jpg" alt="" width="160" height="90" loading="lazy"><div><b>Trails</b> with <b>Tone loop</b>, Dust on the third deck. The hall dissolves into its own echo. The one note of the loop gives the spiral a centre. <button class="try" data-pic="v8_trails" data-snd="a2_toneloop">play this pair</button></div></li>
+<li class="bridge">into the next: two lights score 0.59, half and half 0.62</li>
+<li><img src="media/v7_body_thumb.jpg" alt="" width="160" height="90" loading="lazy"><div><b>Body</b> with <b>Beating tones</b>, Glass on the third deck. One object appears in the eye of the spiral. Growth or Liquid can creep over it as a skin. <button class="try" data-pic="v7_body" data-snd="a3_beating">play this pair</button></div></li>
+<li class="bridge">into the next: two lights score 0.54, half and half 0.54</li>
+<li><img src="media/v1_liquid_thumb.jpg" alt="" width="160" height="90" loading="lazy"><div><b>Liquid</b> with <b>Rumble hall</b>, Field on the third deck. The object melts into paint and the set returns to where proof 02 began. <button class="try" data-pic="v1_liquid" data-snd="a1_rumble">play this pair</button></div></li>
+</ol>
+
+<h2>Empty and promising regions</h2>
+<div class="cols">
+<div><h3>Where others seem not to be</h3><p class="sub">From reading about live audiovisual work. These are inferences from what turned up, and absence in a search is weak evidence.</p><ul><li><b>Tight coupling with no flashing.</b> Most synced work flashes on the kick. A flash on every kick at these tempos is about 2.2 a second, and on every eighth note 4.3, past the common limit of 3. Everything on this page already sits in this gap.</li><li><b>Slow light against a pulse.</b> The language of light installations, set to techno. Light and fog is a first step.</li><li><b>Dark dominant screens</b>, and <b>simulations such as growth and fluids</b> on dark hypnotic techno.</li><li><b>Animated architecture.</b> Lattice is a first step.</li><li><b>Visible polymeter.</b> Cycles of different lengths shown as cycles.</li><li><b>Picture drives sound.</b> Everything found runs the other way.</li><li><b>Composed drift</b> between being in sync and out of it.</li><li>Crowded, for contrast: monochrome line and data work locked to the beat, darkness with fog and one operator, noise fields from the common node tools, and deliberate overload.</li></ul></div>
+<div><h3>Where this map has nothing yet</h3><p class="sub">Regions no agent sketched in this round.</p><ul><li><b>Coupling.</b> The largest hole. Nothing here reads the kick, the bar, a single part or a single note, and nothing sends anything from picture back to sound.</li><li><b>Writing and glyphs.</b> Marks that look like script and say nothing.</li><li><b>Grids of cells.</b> Pixel level automata, tiles, weaving.</li><li><b>Land.</b> Terrain, horizon, weather.</li><li><b>Pictures from learned models.</b> The region your own studio work sits in. Left out here because everything was to be made from scratch.</li><li><b>Sound outside the style.</b> By your choice. The four dialects differ far less than the eight pictures do.</li></ul></div>
+</div>
+
+<h2>What was checked and what was not</h2>
+<div class="checked">
+<section><h3>Measured</h3><ul><li>Every sound: loudness, true peak, band balance against two minutes of proof 02, tempo, whether the low end is mono, the biggest loudness step.</li><li>Every picture clip: brightness, colour, grain, pace at five time scales, flicker, and how each follows the four curves.</li><li>All 28 picture pairs: edge survival under four ways of blending.</li></ul></section>
+<section><h3>Looked at as stills only</h3><ul><li>One strip of frames for each picture direction, and one sheet of twelve blend stills. I judged from those.</li><li>The spectrogram pictures of the four dialects, for shape only.</li></ul></section>
+<section><h3>Nobody saw or heard</h3><ul><li>Any clip in motion. Any sound. Any pairing. Any texture. Any blend in motion.</li><li>So every statement here about what suits what, and whether a picture flows, is still a guess until you play it.</li></ul></section>
+</div>
+<ul>
+<li>Fourteen agents started: eight for pictures, four for sound, one for textures, one for reading. Each kept a file on a shared board and read the others. Several changed course because of what a neighbour posted: one moved its palette and its texture away from another's, one moved its loop from seven steps to five so it would not coincide with a neighbour's.</li>
+<li>The account's usage limit stopped eleven of them partway. Growth, Trails and the reading finished. The other six pictures and all four dialects are first drafts as their agents left them, with no second look.</li>
+<li>I made two repairs myself. Polymeter roll got level changes to bring it near the targets, and it is still 0.8 dB over the loudness step target. Particles came out nearly black at full size, so its exposure was raised. The agents' own versions are kept beside them.</li>
+<li>The flash count follows the common web guideline loosely and errs on the high side: it counts, point by point, swings of a tenth of full brightness, and reports the share of the frame with three or more flashes inside any one second. No clip has a jump of whole picture brightness above 1.1% of full scale between two frames.</li>
+<li>Quotes and figures from the reading came through a tool that summarises pages. Check them at the source before repeating them in public.</li>
+</ul>
+<footer>All pictures and sounds on this page were generated from code written for this map. No samples, no recordings, no outside services.</footer>
+</main>
+<script>
+const D = {"pics": {"v1_liquid": {"name": "Liquid"}, "v2_interference": {"name": "Interference"}, "v3_particles": {"name": "Particles"}, "v4_lightfog": {"name": "Light and fog"}, "v5_growth": {"name": "Growth"}, "v6_lattice": {"name": "Lattice"}, "v7_body": {"name": "Body"}, "v8_trails": {"name": "Trails"}}, "sounds": {"a1_rumble": {"name": "Rumble hall", "bpm": 132}, "a2_toneloop": {"name": "Tone loop", "bpm": 128}, "a3_beating": {"name": "Beating tones", "bpm": 130}, "a4_roll": {"name": "Polymeter roll", "bpm": 134}}, "tex": {"air": "Air", "dust": "Dust", "metal": "Metal", "glass": "Glass", "ghost": "Ghost", "field": "Field", "swell": "Swell", "machine": "Machine"}};
+const POINTS = {low:[[0,.50],[10,.80],[34,.85],[40,.25],[46,.20],[50,.90],[64,.90]], top:[[0,0],[8,0],[20,.60],[32,.80],[40,.35],[46,.30],[52,.75],[64,.70]], tex:[[0,0],[16,0],[26,.70],[34,.25],[42,.90],[48,.50],[56,.30],[64,.30]], ten:[[0,.30],[30,.50],[46,1.0],[50,.20],[64,.25]]};
+const DUR = 64, $ = id => document.getElementById(id);
+const vid = $('vid'), snd = $('snd'), deck = $('deck'), tx = $('tx');
+let pic = 'v4_lightfog', sound = 'a1_rumble', playing = false, vidSrc = '', sndSrc = '';
+function curve(pts, t){ for (let i = 0; i < pts.length - 1; i++){ const [a, va] = pts[i], [b, vb] = pts[i + 1]; if (t <= b){ let u = (t - a) / (b - a); u = u * u * (3 - 2 * u); return va + (vb - va) * u; } } return pts[pts.length - 1][1]; }
+function now(){ return sound ? (snd.currentTime || 0) % DUR : (vid.currentTime || 0) % DUR; }
+function css(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+function draw(){
+  const c = $('arc'), r = c.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  if (c.width !== Math.round(r.width * dpr)){ c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr); }
+  const g = c.getContext('2d'), W = c.width, H = c.height, pad = 8 * dpr;
+  g.clearRect(0, 0, W, H);
+  g.strokeStyle = css('--line'); g.lineWidth = 1; for (let s = 0; s <= DUR; s += 8){ const x = s / DUR * W; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+  for (const [k, col] of [['low', '--c-low'], ['top', '--c-top'], ['tex', '--c-tex'], ['ten', '--c-ten']]){
+    g.strokeStyle = css(col); g.lineWidth = 2 * dpr; g.beginPath();
+    for (let x = 0; x <= W; x += 2){ const y = H - pad - curve(POINTS[k], x / W * DUR) * (H - 2 * pad); x ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
+  }
+  const t = now(), x = t / DUR * W; g.strokeStyle = css('--text'); g.lineWidth = 1.5 * dpr; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke();
+  $('tt').textContent = t.toFixed(1) + ' / 64.0 s';
+}
+function marks(){
+  document.querySelectorAll('.pk').forEach(b => b.setAttribute('aria-pressed', b.dataset.pic === pic));
+  document.querySelectorAll('.sk2').forEach(b => b.setAttribute('aria-pressed', b.dataset.snd === sound));
+  $('np').textContent = D.pics[pic].name; $('ns').textContent = sound ? D.sounds[sound].name : 'silence';
+  $('pp').textContent = playing ? 'Pause' : 'Play'; $('play').hidden = playing;
+}
+function loadVid(t){
+  const src = 'media/' + pic + '.mp4';
+  if (vidSrc !== src){ vidSrc = src; vid.poster = 'media/' + pic + '_poster.jpg'; vid.src = src;
+    vid.addEventListener('loadedmetadata', () => { try { vid.currentTime = t; } catch (e) {} if (playing) vid.play().catch(() => {}); }, {once: true}); vid.load(); }
+  else if (playing) vid.play().catch(() => {});
+}
+function loadSnd(t){
+  if (!sound){ snd.pause(); sndSrc = ''; return; }
+  const src = 'media/' + sound + '.mp3';
+  if (sndSrc !== src){ sndSrc = src; snd.src = src;
+    snd.addEventListener('loadedmetadata', () => { try { snd.currentTime = t; } catch (e) {} if (playing) snd.play().catch(() => {}); }, {once: true}); snd.load(); }
+  else if (playing) snd.play().catch(() => {});
+}
+function loadDeck(){ const k = $('decksel').value; deck.volume = +$('deckvol').value; if (!k){ deck.pause(); deck.removeAttribute('src'); return; } const src = 'media/tx_' + k + '_solo.mp3'; if (!deck.src.endsWith(src)) deck.src = src; if (playing) deck.play().catch(() => {}); }
+function play(){ const t = now(); playing = true; tx.pause(); stopTx(); loadVid(t); loadSnd(t); loadDeck(); marks(); }
+function pause(){ playing = false; vid.pause(); snd.pause(); deck.pause(); marks(); }
+function choose(p, s){ const t = now(); if (p) pic = p; if (s !== undefined) sound = s; if (playing){ loadVid(t); loadSnd(t); } else { vid.poster = 'media/' + pic + '_poster.jpg'; if (vidSrc){ vidSrc = ''; vid.removeAttribute('src'); vid.load(); } } marks(); }
+function stopTx(){ document.querySelectorAll('.tx').forEach(b => { b.setAttribute('aria-pressed', 'false'); }); }
+$('play').onclick = play; $('pp').onclick = () => playing ? pause() : play();
+document.querySelectorAll('.pk').forEach(b => b.onclick = () => choose(b.dataset.pic));
+document.querySelectorAll('.sk2').forEach(b => b.onclick = () => choose(null, b.dataset.snd));
+document.querySelectorAll('.try').forEach(b => b.onclick = () => { choose(b.dataset.pic, b.dataset.snd); play(); $('player').scrollIntoView({block: 'start'}); });
+$('decksel').onchange = loadDeck; $('deckvol').oninput = () => { deck.volume = +$('deckvol').value; };
+document.querySelectorAll('.tx').forEach(b => b.onclick = () => {
+  const on = b.getAttribute('aria-pressed') === 'true'; stopTx(); tx.pause(); if (on) return; pause(); tx.src = b.dataset.src; tx.play().catch(() => {}); b.setAttribute('aria-pressed', 'true'); });
+tx.onended = stopTx;
+$('arc').onclick = e => { const r = e.target.getBoundingClientRect(), t = Math.max(0, Math.min(DUR - 0.05, (e.clientX - r.left) / r.width * DUR)); if (sound && sndSrc) snd.currentTime = t; if (vidSrc) vid.currentTime = t; draw(); };
+function tick(){ if (playing && sound && sndSrc && vid.readyState >= 2 && !snd.paused){ const t = snd.currentTime % DUR, d = Math.abs(vid.currentTime - t); if (d > 0.15 && d < DUR - 0.3) { try { vid.currentTime = t; } catch (e) {} } } draw(); requestAnimationFrame(tick); }
+marks(); tick();
+</script>
+</body>
+</html>

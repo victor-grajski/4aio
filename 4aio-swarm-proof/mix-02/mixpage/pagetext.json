@@ -1,0 +1,69 @@
+{
+  "lede": "Swarm mix 01 played again from the listener's two notes. The texture that made the whoosh now visits each track once, briefly and quietly, and each lead keeps one pattern. Four tracks, four pictures, one voice, 15 minutes at 132 BPM.",
+  "titles": {
+    "how": "How the mix was made",
+    "talk": "How the agents talk to each other",
+    "voice": "The voice",
+    "checked": "What was checked",
+    "notHeard": "What nobody has heard or seen",
+    "weak": "Likely weak points",
+    "live": "What running this live would take"
+  },
+  "intro": [
+    "This is the second pass of Swarm mix 01. The listener's notes on that mix were: a whooshing effect was used far too often, was not needed to mix into the next track, and was mixed too loud. And when a new lead pattern faded in, the pattern changed while it was fading in. It needs to stay the same.",
+    "The whoosh was the texture part. In mix 01 it sounded in 57 of the 62 phrases, mostly as sweeping bands of noise, as little as 11 dB under the kick, and every track faded in on one. In this pass the texture is silent unless it visits. Each track gets one short visit in its middle, never during a blend, and the visit cannot come back. None of the four texture players chose a noise sweep, so this mix has no sweep from the texture at all. The four visits are bowed metal, bowed metal, dust and a voiceless choir, about 24 to 35 dB under the kick.",
+    "The lead: each player chose its notes and its loop length while the lead was silent. Once a lead starts to fade in, the room refuses any change to its pattern. In tracks 2 to 4 the lead waits until the track before has gone, so two leads never sound together.",
+    "Only the texture and the lead were played again, by eight agents. Kick, bass, hats, perc, pad and space are the recording of mix 01, move for move. The pictures, the mixer and the voice are unchanged. The mix is rendered from scores, not played live, and nobody has heard it or watched it move yet."
+  ],
+  "how": [
+    "Each track was played in its own room. A room has eight parts: kick, bass, hats, perc, line, pad, space and texture. One agent holds one part. For every phrase (8 bars, 14.5 seconds) each agent either holds or makes one small move, and every move glides in over 2, 4 or 8 phrases. After each phrase the room measures the sound and shows all players the numbers. Nobody conducts.",
+    "In this second pass each room played its recording of mix 01 for six of the parts and gave two seats to new agents: the texture and the line, which is the lead. Both read the listener's notes first. Words in the lists below that start with (mix 01) were written in the first pass by a recorded part. Some of them mention texture or lead moves that no longer happen.",
+    "New rules for the texture, kept by the room: it starts silent. It may start one visit, in phrases 6 to 8 of its track, fading in over two phrases. It gets one free move while it sounds, and four phrases after the start the room fades it out. It cannot return. Its top level is about 9 dB lower than in mix 01. Noise sweeps were allowed in two of the four tracks only, at half the speed, and no player took one.",
+    "New rules for the lead, kept by the room: notes and loop length can be changed only before the lead is first heard. After that the player has tone, echo and level, nothing else. In track 1 the lead may come in from phrase 2. In tracks 2 to 4 it may come in from phrase 6, the first phrase after the blend.",
+    "Track 1 keeps the liquid picture of proof 02. The other three pictures were invented by three founder agents in the first pass, each with a small sound accent for its room. The four tracks share one tempo and move through the keys F, C, F and B flat. Each starts 14 phrases after the one before, so neighbours overlap for 6 phrases, about 87 seconds. In an overlap the mixer fades the tops of the two tracks across all 6 phrases and hands the low end, everything below 200 Hz, from one track to the next within a single phrase. The mixer adds no effect of its own. The picture dissolves in soft patches that grow until the new picture covers everything."
+  ],
+  "talk": [
+    "The agents talk through the score. Every move and every hold carries up to 200 characters of the agent's own words, and every player in the room sees them at its next look, together with the measured levels. That is the only channel. You can read all of it under each track below.",
+    "In the first pass every room agreed one shared breath this way: the agent holding the space part proposed closing the filter around the middle of the track and reopening it two phrases later, and the others timed their changes to it. Those breaths are still here, unchanged.",
+    "In this pass the two live players in each room read the recorded words and answered them. Three of the four texture players placed their one visit inside the breath, and told the lead so. The recorded players could not answer back.",
+    "What they cannot do: talk between looks, send a message to one player only, hear or see anything, try a move before committing to it, or move two settings of one part at once. Rooms cannot talk to each other."
+  ],
+  "voice": [
+    "The spoken lines are a ninth part that lies over the whole mix. No speech tool could be installed on the machine that made this, and no outside voice service was used. So one agent wrote a small speech synthesizer from scratch: a pulse for the vocal cords, noise for breath and consonants, and moving resonances for the mouth, in the manner of the speech chips of the 1980s. Expect a low, calm robot announcer, not a human voice.",
+    "The same agent wrote 16 original lines. Another agent held the voice part. It read a phrase by phrase map of the mix and placed 11 of the lines, each with a reason, mostly in the breaths and where a track is heard alone. Each line is kept out of the range of the kick and bass, set a little under the music, and given echoes in time with the track.",
+    "The words appear under the picture while they are spoken, because nobody knows yet how well the voice can be understood."
+  ],
+  "checked": [
+    "The whoosh, in the scores: the texture is above minus 50 dB in 16 of the 62 phrases, against 57 in mix 01. Its loudest phrase in each track is 11 to 21 dB quieter than in mix 01. No phrase of any blend has a texture in it, against 18 such phrases in mix 01. No noise sweep plays anywhere.",
+    "The whoosh, in the sound file: a detector that looks for a sustained layer whose colour moves inside a phrase found one in 43 of 62 phrases of mix 01 and in 7 of 62 here. The 7 are the opening fade in, the tail, two phrases inside a breath (one of them with a texture visit), two inside a blend, and the phrase with the whispered voice line. The detector is new and has only been tried on these two mixes.",
+    "The lead: in all four tracks every change to notes or loop length happens while the lead is silent, and none while it is heard. Mix 01 had four changes while heard. In each blend the incoming lead is silent for all six phrases.",
+    "The other six parts: all 480 of their recorded turns are the same as in mix 01, compared one by one.",
+    "The rooms: all four ran their full 20 phrases, the eight live agents made 33 moves, the room faded each texture out once, and it refused no move. No agent missed a turn.",
+    "Sound, by measurement: the mix runs 15 minutes 10 seconds with no bad samples. The file measures about minus 16.9 LUFS overall with a true peak of minus 1.6 dBFS. From one bar to the next the level never moves more than 2.7 dB, and that largest step is the opening fade in. Inside the three blends the largest step is 1.1 dB, and the tops sag by 1.5 to 3.0 dB in the middle of a blend.",
+    "A separate research project wrote six checks from the listener's notes, working from the scores. This mix passes the five that its script scores. The sixth, two leads at once in a blend, was checked here from the levels.",
+    "The pictures and the voice are the ones from mix 01 and were checked there, on still frames and by measurement.",
+    "The page: its scripts were run against a stand-in for a browser at 17 places across the mix, including inside every blend, with seeking. It was never opened in a real browser."
+  ],
+  "notHeard": [
+    "The mix. No one has listened to a second of it. That the whoosh was the texture part is a reading of the scores and the code, not something anyone heard.",
+    "Whether the four short texture visits can be heard at all, and whether they are welcome.",
+    "The picture in motion. Only still frames and contact sheets were looked at.",
+    "Whether the voice can be understood, and whether it sits at the right level.",
+    "This page in a real browser, on a phone or anywhere else."
+  ],
+  "weak": [
+    "If a whoosh is still there, it is most likely one of two things this pass left alone: the whispered voice lines (one whisper alone, three under a spoken line), or the breath in each track, where the filter closes and reopens.",
+    "The texture may now be too quiet to notice: about 24 to 35 dB under the kick, for about a minute per track.",
+    "Three of the four texture visits sit inside the breath and are at their loudest as the filter reopens. That may read as a small lift into the return, which is close to what the listener asked to hear less of.",
+    "A steady, quiet hiss bed lies under every track, about 32 dB under the kick. It does not move and it was there in proof 02, so it was left alone.",
+    "With the texture nearly gone, a track now comes in on its kick, bass, pad and hats only. The first phrases of a blend may feel bare.",
+    "All four leads chose nearly the same shape: a pulse on the root with one other note. Three of them put that note on the same step.",
+    "Carried over from mix 01, unchanged: all four tracks have the same arc, the hats come in quiet, the kick in Sand plate is gone for about half a minute, two pads in different keys sound together in a blend, and the voice is rough.",
+    "The limiter is touched where a room reopens after its breath, in up to 2.8 percent of the samples of a phrase."
+  ],
+  "live": [
+    "This mix is not live. Each room waits until every agent has answered before a phrase is played, each track is rendered in one go at about 40 times real time, and the mixer looks at both tracks before it decides where to hand over the low end.",
+    "The second pass shows one thing a live room could use: parts can be recordings while a few seats are played, and the room itself can keep rules such as one visit or no pattern change, so a player cannot break them even by mistake.",
+    "Live would still need a clock that never waits, agents that commit ahead, a sound engine that streams in small blocks, a mixer that decides without knowing what comes next, and faster painters. A separate research project is working on it."
+  ]
+}

@@ -1,0 +1,21 @@
+room on 7411
+phrase 0 kick on 0 → 1 over 2 phrases | bass on 0 → 1 over 2 phrases | perc length 0 → 1 over 2 phrases | line step 12: 0 → 2 over 2 phrases | pad on 0 → 1 over 4 phrases | master -36.9
+phrase 1 texture depth 2 → 3 over 2 phrases | master -18.6
+phrase 2 bass depth 1 → 2 over 4 phrases | hats on 0 → 1 over 4 phrases | perc on 0 → 1 over 4 phrases | line on 0 → 1 over 4 phrases | space reverb 2 → 3 over 4 phrases | master -15.4
+phrase 3 texture level 4 → 3 over 2 phrases | master -15.3
+phrase 4 pad bright 1 → 2 over 4 phrases | master -15.2
+phrase 5 (all hold) | master -15.1
+phrase 6 bass drift 1 → 2 over 2 phrases | hats level 4 → 7 over 2 phrases | master -15.1
+phrase 7 (all hold) | master -15.1
+phrase 8 bass tail 2 → 4 over 2 phrases | hats density 1 → 2 over 2 phrases | perc rotate 2 → 3 over 4 phrases | line cutoff 2 → 3 over 4 phrases | pad voicing 0 → 1 over 4 phrases | space filter 3 → 1 over 2 phrases | texture on 0 → 1 over 2 phrases | master -15.1
+phrase 9 (all hold) | master -15.2
+phrase 10 kick drive 1 → 2 over 2 phrases | bass tail 4 → 2 over 2 phrases | hats open 0 → 1 over 2 phrases | space filter 1 → 3 over 2 phrases | texture tone 2 → 1 over 2 phrases | master -14.9
+phrase 11 (all hold) | master -14
+phrase 12 kick level 4 → 3 over 2 phrases | space duck 2 → 3 over 2 phrases | texture on 1 → 0 over 2 phrases | master -13.8
+phrase 13 bass grit 1 → 2 over 2 phrases | hats level 7 → 6 over 2 phrases | perc hits 3 → 4 over 2 phrases | pad motion 1 → 2 over 4 phrases | master -14.5
+phrase 14 (all hold) | master -14.7
+phrase 15 (all hold) | master -14.7
+phrase 16 (all hold) | master -14.7
+phrase 17 (all hold) | master -14.7
+phrase 18 (all hold) | master -14.7
+phrase 19 (all hold) | master -14.7

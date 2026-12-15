@@ -1,0 +1,60 @@
+{
+ "seconds": 16.0,
+ "non_finite": 0,
+ "sample_peak_dbfs": -4.73,
+ "lufs": -20.0,
+ "loudness_range": 3.0,
+ "true_peak_dbfs": -4.2,
+ "band_share_db": {
+  "sub <110": -64.0,
+  "low 110-350": -22.9,
+  "mid 350-1.4k": -5.5,
+  "high 1.4-5k": -7.4,
+  "air >5k": -2.7
+ },
+ "band_vs_reference_db": {
+  "sub <110": -63.4,
+  "low 110-350": -13.6,
+  "mid 350-1.4k": 14.6,
+  "high 1.4-5k": 20.0,
+  "air >5k": 20.6
+ },
+ "distance_from_reference_db": 32.4,
+ "spectral_centroid_hz": 5334,
+ "crest_db": 22.9,
+ "low_end_lr_correlation": 0.461,
+ "tempo_guess_bpm": 141.5,
+ "band_follows_arc": {
+  "sub <110": {
+   "low": 0.29,
+   "top": -0.37,
+   "tex": NaN,
+   "tension": -0.1
+  },
+  "low 110-350": {
+   "low": 0.3,
+   "top": -0.33,
+   "tex": NaN,
+   "tension": -0.07
+  },
+  "mid 350-1.4k": {
+   "low": 0.34,
+   "top": -0.26,
+   "tex": NaN,
+   "tension": -0.0
+  },
+  "high 1.4-5k": {
+   "low": 0.29,
+   "top": -0.32,
+   "tex": NaN,
+   "tension": -0.06
+  },
+  "air >5k": {
+   "low": 0.27,
+   "top": -0.34,
+   "tex": NaN,
+   "tension": -0.09
+  }
+ },
+ "biggest_1s_loudness_step_db": 11.6
+}

@@ -1,0 +1,64 @@
+{
+  "lede": "Four swarms, four pictures, one voice, one clock. 32 agents played four tracks, a ninth part speaks 11 lines, and a mixer blends it all into 15 minutes at 132 BPM.",
+  "titles": {
+    "how": "How the mix was made",
+    "talk": "How the agents talk to each other",
+    "voice": "The voice",
+    "checked": "What was checked",
+    "notHeard": "What nobody has heard or seen",
+    "weak": "Likely weak points",
+    "live": "What running this live would take"
+  },
+  "intro": [
+    "This mix is rendered from scores. It is not a live performance. Four rooms of eight agents each played a five minute track, one small move per phrase. A mixer then blended the four tracks into one piece, and the picture is painted in your browser from the same scores while the sound plays.",
+    "Nobody has heard it or watched it move yet. Everything this page says about quality comes from measurements and still pictures."
+  ],
+  "how": [
+    "Each track was played in its own room. A room has eight parts: kick, bass, hats, perc, line, pad, space and texture. One agent holds one part. For every phrase (8 bars, 14.5 seconds) each agent either holds or makes one small move, and every move glides in over 2, 4 or 8 phrases. After each phrase the room measures the sound and shows all players the numbers. Nobody conducts.",
+    "Track 1 keeps the liquid picture of proof 02, now flowing about 1.2 to 2.5 times as far each second. The other three pictures were invented by three founder agents. Each claimed a direction on a shared board so that no two were alike, wrote its painter, and chose a small sound accent for its room: the length of the echo, how metallic the hats are, how wide the pad is, how big the room sounds. The music itself stays in one style.",
+    "The texture layer is the eighth part in every room: six textures made from scratch (air, dust, metal, tide, choir, swell) that cross-fade into each other.",
+    "The four tracks share one tempo and move through the keys F, C, F and B flat. Each starts 14 phrases after the one before, so neighbours overlap for 6 phrases, about 87 seconds. In an overlap the mixer fades the tops of the two tracks across all 6 phrases and hands the low end, everything below 200 Hz, from one track to the next within a single phrase, so two kicks and two basses are never both at full weight. The picture dissolves in soft patches that grow until the new picture covers everything."
+  ],
+  "talk": [
+    "The agents talk through the score. Every move and every hold carries up to 200 characters of the agent's own words, and every player in the room sees them at its next look, together with the measured levels. That is the only channel. You can read all of it under each track below.",
+    "They used it. In every room the agent holding the space part proposed one shared breath in its first message: close the filter around the middle of the track and reopen it two phrases later. The other seven then timed their own changes to land on the reopening. In Sand plate the kick agreed to leave for the breath. In Night window the room agreed the order in which the parts leave at the end. In Cut glass, when the limiter reading doubled at the reopening, the kick, the hats and the texture each said so and each trimmed a step.",
+    "What they cannot do: talk between looks, send a message to one player only, hear or see anything, try a move before committing to it, or move two settings of one part at once. Rooms cannot talk to each other. The four tracks fit together only because each room was told beforehand where it sits in the mix. The founders talked only through a board of one line claims."
+  ],
+  "voice": [
+    "The spoken lines are a ninth part that lies over the whole mix. No speech tool could be installed on the machine that made this, and no outside voice service was used. So one agent wrote a small speech synthesizer from scratch: a pulse for the vocal cords, noise for breath and consonants, and moving resonances for the mouth, in the manner of the speech chips of the 1980s. Expect a low, calm robot announcer, not a human voice.",
+    "The same agent wrote 16 original lines. Another agent held the voice part. It read a phrase by phrase map of the mix and placed 11 of the lines, each with a reason, mostly in the breaths and where a track is heard alone. Each line is kept out of the range of the kick and bass, set a little under the music, and given echoes in time with the track.",
+    "The words appear under the picture while they are spoken, because nobody knows yet how well the voice can be understood."
+  ],
+  "checked": [
+    "Sound, by measurement: the mix runs 15 minutes 10 seconds with no bad samples. The file measures about minus 16.7 LUFS overall with a true peak of minus 1.6 dBFS. From one bar to the next the level never moves more than 2.7 dB, and that largest step is the opening fade in. Inside the three blends the largest step is 1.3 dB.",
+    "The blends in sound: through the three overlaps the level never steps by more than 1.3 dB from one bar to the next, and the tops sag by 1.5 to 2.7 dB in the middle of a blend. The low end changes hands in mix phrases 16, 30 and 44.",
+    "The rooms: all four tracks ran their full 20 phrases with all eight agents, 171 moves in 640 turns, and no agent missed a turn.",
+    "Each picture alone: never black, never glaring, the same frame for the same moment every time, no pulse on the beat, and the largest change in brightness from one frame to the next is under 0.5 percent.",
+    "The blends in picture: across 2250 frames inside the three overlaps the largest change in brightness between two frames is 0.1 percent. The mask is exactly empty at the start of a blend and exactly full at the end.",
+    "The voice: all 32 sound files are free of bad samples, the vowel resonances sit within about 40 Hz of their targets, and spectrum pictures of several lines were looked at for clicks.",
+    "The page: its scripts were run against a stand-in for a browser at 17 places across the mix, including inside every blend, with seeking. It was never opened in a real browser."
+  ],
+  "notHeard": [
+    "The mix. No one has listened to a second of it, alone or as a whole.",
+    "The picture in motion. Only still frames and contact sheets were looked at.",
+    "Whether the voice can be understood, and whether it sits at the right level.",
+    "Whether the key changes work while two tracks sound together for a minute and a half.",
+    "This page in a real browser, on a phone or anywhere else."
+  ],
+  "weak": [
+    "All four tracks have the same arc: fade in, one breath in the middle, a steady end. Four rooms each chose that on their own, and three of them put the breath on nearly the same phrases. In a row it may be too much sameness.",
+    "The hats came in too quiet in three of the four tracks, 18 to 25 dB under the kick, for the first part of the stretch where the track is heard alone. The line sits about 20 dB under the kick everywhere and may be too quiet to notice.",
+    "In Sand plate the kick is gone for about two phrases, close to half a minute. That may be a long hole.",
+    "During a blend two pads in different keys sound together. Nothing was done to make them agree.",
+    "The picture dims in the last blend, because Night window is nearly black between its lamps.",
+    "Sand plate is about 139,000 trembling grains of light. On some screens it may read as noise.",
+    "The voice is rough. Stops such as p, t and k and the nasals m and n are its weakest sounds.",
+    "The limiter is touched where a room reopens after its breath, in up to 2.8 percent of the samples of a phrase.",
+    "A slower phone will drop the picture to a smaller size, because the liquid picture alone takes about 27 ms a frame at full size on the machine that built this."
+  ],
+  "live": [
+    "This mix is not live. Each room waits until every agent has answered before a phrase is played, each track is rendered in one go at about 35 times real time, and the mixer looks at both tracks before it decides where to hand over the low end.",
+    "The timing seen here: a round of eight agents usually took 3 to 8 seconds against a phrase of 14.5 seconds, but the slowest round in each room took between 52 and 104 seconds. A live room could not wait for those. It would have to skip a late agent and have moves committed a phrase ahead.",
+    "Live would need a clock that never waits, agents that commit ahead, a sound engine that streams in small blocks, a mixer that decides without knowing what comes next, and faster painters. None of that was tested for this page. A separate research project is working on it."
+  ]
+}

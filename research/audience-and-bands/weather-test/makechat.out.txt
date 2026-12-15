@@ -1,0 +1,8 @@
+phrases 0-3:   25 messages from 21 accounts | raw counts stay 9, heavier 2, space 4, brighter 2 | the ear says: stay (strength 1, 15 voices)
+phrases 4-7:   93 messages from 32 accounts | raw counts stay 21, heavier 44, space 9, brighter 3, lost 2 | the ear says: no clear lean (23 voices)
+phrases 8-11:  589 messages from 66 accounts | raw counts stay 31, heavier 487, space 17, brighter 23, lost 17 | the ear says: heavier (strength 1, 61 voices)
+phrases 12-15:  591 messages from 73 accounts | raw counts stay 38, heavier 471, space 26, brighter 25, lost 21 | the ear says: heavier (strength 1, 67 voices)
+phrases 16-19:  552 messages from 70 accounts | raw counts stay 37, heavier 427, space 21, brighter 33, lost 23 | the ear says: heavier (strength 1, 64 voices)
+phrases 20-23:  567 messages from 68 accounts | raw counts stay 40, heavier 447, space 21, brighter 27, lost 17 | the ear says: heavier (strength 1, 59 voices)
+phrases 24-27:  103 messages from 27 accounts | raw counts stay 20, heavier 60, space 3, brighter 9, lost 6 | the ear says: heavier (strength 1, 24 voices)
+phrases 28-31:   88 messages from 21 accounts | raw counts stay 19, heavier 45, space 5, brighter 11, lost 5 | the ear says: heavier (strength 1, 18 voices)

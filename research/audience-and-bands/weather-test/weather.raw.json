@@ -1,0 +1,502 @@
+[
+ {
+  "about_phrases": null,
+  "messages": 0,
+  "counts": {},
+  "other": 0
+ },
+ {
+  "about_phrases": null,
+  "messages": 0,
+  "counts": {},
+  "other": 0
+ },
+ {
+  "about_phrases": null,
+  "messages": 0,
+  "counts": {},
+  "other": 0
+ },
+ {
+  "about_phrases": null,
+  "messages": 0,
+  "counts": {},
+  "other": 0
+ },
+ {
+  "about_phrases": [
+   0,
+   3
+  ],
+  "messages": 25,
+  "counts": {
+   "stay": 9,
+   "move": 0,
+   "heavier": 2,
+   "space": 4,
+   "brighter": 2,
+   "darker": 0,
+   "lost": 0
+  },
+  "other": 8
+ },
+ {
+  "about_phrases": [
+   0,
+   3
+  ],
+  "messages": 25,
+  "counts": {
+   "stay": 9,
+   "move": 0,
+   "heavier": 2,
+   "space": 4,
+   "brighter": 2,
+   "darker": 0,
+   "lost": 0
+  },
+  "other": 8
+ },
+ {
+  "about_phrases": [
+   0,
+   3
+  ],
+  "messages": 25,
+  "counts": {
+   "stay": 9,
+   "move": 0,
+   "heavier": 2,
+   "space": 4,
+   "brighter": 2,
+   "darker": 0,
+   "lost": 0
+  },
+  "other": 8
+ },
+ {
+  "about_phrases": [
+   0,
+   3
+  ],
+  "messages": 25,
+  "counts": {
+   "stay": 9,
+   "move": 0,
+   "heavier": 2,
+   "space": 4,
+   "brighter": 2,
+   "darker": 0,
+   "lost": 0
+  },
+  "other": 8
+ },
+ {
+  "about_phrases": [
+   4,
+   7
+  ],
+  "messages": 93,
+  "counts": {
+   "stay": 21,
+   "move": 0,
+   "heavier": 44,
+   "space": 9,
+   "brighter": 3,
+   "darker": 0,
+   "lost": 2
+  },
+  "other": 14
+ },
+ {
+  "about_phrases": [
+   4,
+   7
+  ],
+  "messages": 93,
+  "counts": {
+   "stay": 21,
+   "move": 0,
+   "heavier": 44,
+   "space": 9,
+   "brighter": 3,
+   "darker": 0,
+   "lost": 2
+  },
+  "other": 14
+ },
+ {
+  "about_phrases": [
+   4,
+   7
+  ],
+  "messages": 93,
+  "counts": {
+   "stay": 21,
+   "move": 0,
+   "heavier": 44,
+   "space": 9,
+   "brighter": 3,
+   "darker": 0,
+   "lost": 2
+  },
+  "other": 14
+ },
+ {
+  "about_phrases": [
+   4,
+   7
+  ],
+  "messages": 93,
+  "counts": {
+   "stay": 21,
+   "move": 0,
+   "heavier": 44,
+   "space": 9,
+   "brighter": 3,
+   "darker": 0,
+   "lost": 2
+  },
+  "other": 14
+ },
+ {
+  "about_phrases": [
+   8,
+   11
+  ],
+  "messages": 589,
+  "counts": {
+   "stay": 31,
+   "move": 0,
+   "heavier": 487,
+   "space": 17,
+   "brighter": 23,
+   "darker": 0,
+   "lost": 17
+  },
+  "other": 14
+ },
+ {
+  "about_phrases": [
+   8,
+   11
+  ],
+  "messages": 589,
+  "counts": {
+   "stay": 31,
+   "move": 0,
+   "heavier": 487,
+   "space": 17,
+   "brighter": 23,
+   "darker": 0,
+   "lost": 17
+  },
+  "other": 14
+ },
+ {
+  "about_phrases": [
+   8,
+   11
+  ],
+  "messages": 589,
+  "counts": {
+   "stay": 31,
+   "move": 0,
+   "heavier": 487,
+   "space": 17,
+   "brighter": 23,
+   "darker": 0,
+   "lost": 17
+  },
+  "other": 14
+ },
+ {
+  "about_phrases": [
+   8,
+   11
+  ],
+  "messages": 589,
+  "counts": {
+   "stay": 31,
+   "move": 0,
+   "heavier": 487,
+   "space": 17,
+   "brighter": 23,
+   "darker": 0,
+   "lost": 17
+  },
+  "other": 14
+ },
+ {
+  "about_phrases": [
+   12,
+   15
+  ],
+  "messages": 591,
+  "counts": {
+   "stay": 38,
+   "move": 0,
+   "heavier": 471,
+   "space": 26,
+   "brighter": 25,
+   "darker": 0,
+   "lost": 21
+  },
+  "other": 10
+ },
+ {
+  "about_phrases": [
+   12,
+   15
+  ],
+  "messages": 591,
+  "counts": {
+   "stay": 38,
+   "move": 0,
+   "heavier": 471,
+   "space": 26,
+   "brighter": 25,
+   "darker": 0,
+   "lost": 21
+  },
+  "other": 10
+ },
+ {
+  "about_phrases": [
+   12,
+   15
+  ],
+  "messages": 591,
+  "counts": {
+   "stay": 38,
+   "move": 0,
+   "heavier": 471,
+   "space": 26,
+   "brighter": 25,
+   "darker": 0,
+   "lost": 21
+  },
+  "other": 10
+ },
+ {
+  "about_phrases": [
+   12,
+   15
+  ],
+  "messages": 591,
+  "counts": {
+   "stay": 38,
+   "move": 0,
+   "heavier": 471,
+   "space": 26,
+   "brighter": 25,
+   "darker": 0,
+   "lost": 21
+  },
+  "other": 10
+ },
+ {
+  "about_phrases": [
+   16,
+   19
+  ],
+  "messages": 552,
+  "counts": {
+   "stay": 37,
+   "move": 0,
+   "heavier": 427,
+   "space": 21,
+   "brighter": 33,
+   "darker": 0,
+   "lost": 23
+  },
+  "other": 11
+ },
+ {
+  "about_phrases": [
+   16,
+   19
+  ],
+  "messages": 552,
+  "counts": {
+   "stay": 37,
+   "move": 0,
+   "heavier": 427,
+   "space": 21,
+   "brighter": 33,
+   "darker": 0,
+   "lost": 23
+  },
+  "other": 11
+ },
+ {
+  "about_phrases": [
+   16,
+   19
+  ],
+  "messages": 552,
+  "counts": {
+   "stay": 37,
+   "move": 0,
+   "heavier": 427,
+   "space": 21,
+   "brighter": 33,
+   "darker": 0,
+   "lost": 23
+  },
+  "other": 11
+ },
+ {
+  "about_phrases": [
+   16,
+   19
+  ],
+  "messages": 552,
+  "counts": {
+   "stay": 37,
+   "move": 0,
+   "heavier": 427,
+   "space": 21,
+   "brighter": 33,
+   "darker": 0,
+   "lost": 23
+  },
+  "other": 11
+ },
+ {
+  "about_phrases": [
+   20,
+   23
+  ],
+  "messages": 567,
+  "counts": {
+   "stay": 40,
+   "move": 0,
+   "heavier": 447,
+   "space": 21,
+   "brighter": 27,
+   "darker": 0,
+   "lost": 17
+  },
+  "other": 15
+ },
+ {
+  "about_phrases": [
+   20,
+   23
+  ],
+  "messages": 567,
+  "counts": {
+   "stay": 40,
+   "move": 0,
+   "heavier": 447,
+   "space": 21,
+   "brighter": 27,
+   "darker": 0,
+   "lost": 17
+  },
+  "other": 15
+ },
+ {
+  "about_phrases": [
+   20,
+   23
+  ],
+  "messages": 567,
+  "counts": {
+   "stay": 40,
+   "move": 0,
+   "heavier": 447,
+   "space": 21,
+   "brighter": 27,
+   "darker": 0,
+   "lost": 17
+  },
+  "other": 15
+ },
+ {
+  "about_phrases": [
+   20,
+   23
+  ],
+  "messages": 567,
+  "counts": {
+   "stay": 40,
+   "move": 0,
+   "heavier": 447,
+   "space": 21,
+   "brighter": 27,
+   "darker": 0,
+   "lost": 17
+  },
+  "other": 15
+ },
+ {
+  "about_phrases": [
+   24,
+   27
+  ],
+  "messages": 103,
+  "counts": {
+   "stay": 20,
+   "move": 0,
+   "heavier": 60,
+   "space": 3,
+   "brighter": 9,
+   "darker": 0,
+   "lost": 6
+  },
+  "other": 5
+ },
+ {
+  "about_phrases": [
+   24,
+   27
+  ],
+  "messages": 103,
+  "counts": {
+   "stay": 20,
+   "move": 0,
+   "heavier": 60,
+   "space": 3,
+   "brighter": 9,
+   "darker": 0,
+   "lost": 6
+  },
+  "other": 5
+ },
+ {
+  "about_phrases": [
+   24,
+   27
+  ],
+  "messages": 103,
+  "counts": {
+   "stay": 20,
+   "move": 0,
+   "heavier": 60,
+   "space": 3,
+   "brighter": 9,
+   "darker": 0,
+   "lost": 6
+  },
+  "other": 5
+ },
+ {
+  "about_phrases": [
+   24,
+   27
+  ],
+  "messages": 103,
+  "counts": {
+   "stay": 20,
+   "move": 0,
+   "heavier": 60,
+   "space": 3,
+   "brighter": 9,
+   "darker": 0,
+   "lost": 6
+  },
+  "other": 5
+ }
+]

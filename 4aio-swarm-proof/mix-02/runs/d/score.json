@@ -1,0 +1,2429 @@
+{
+ "version": "swarm-score/0.4",
+ "clock": {
+  "bpm": 132,
+  "stepsPerBeat": 4,
+  "beatsPerBar": 4,
+  "barsPerPhrase": 8,
+  "phrases": 20
+ },
+ "key": "Bb (minor with a flat second available)",
+ "dialect": {
+  "bpm": 132,
+  "root": 5,
+  "delaySteps": 6,
+  "hatMetal": 1.1,
+  "padDetune": 1.6,
+  "rumble": 1.25
+ },
+ "direction": {
+  "name": "Night window",
+  "line": "A dark window with a far city behind it, all out of focus: separate round and many-sided discs of light at several depths slide past sideways, the near ones faster than the far ones, over wet ground that mirrors each lamp as a long streak of ripples, with a garland of small lamps tracing the melody and beads of water on the glass.",
+  "sound": "The last track and the furthest away: play everything as if heard through glass from across the water, with weight instead of bite in the kick, long echoes left to ring, a wide slow pad, thin sparse hats, and in the last phrases let the parts leave one at a time so that the room empties and the mix ends close to silence."
+ },
+ "mix": {
+  "slot": 4,
+  "of": 4,
+  "note": "This track is the last of four in a mix. Your phrases 0 to 5 are heard under the previous track: a mixer fades your top end in slowly and hands you the low end (below 200 Hz) during your phrase 3, so kick and bass should be up by phrase 2 and the rest can come in behind them. From phrase 6 on the track is heard alone: that is where its own idea has to be clear. You close the whole mix: bring it to rest yourselves over the last four phrases or so, the parts leaving one at a time, ending by phrase 20. SECOND PASS: the other six parts are a recording of the first pass. Texture in this track: kinds 4 choir, 5 swell, 2 metal; it starts at kind 4. Line may start to fade in from phrase 6.",
+  "rulesNote": "Texture in this track: kinds 4 choir, 5 swell, 2 metal; it starts at kind 4. Line may start to fade in from phrase 6.",
+  "note01": "This track is the last of four in a mix. Your phrases 0 to 5 are heard under the previous track: a mixer fades your top end in slowly and hands you the low end (below 200 Hz) during your phrase 3, so kick and bass should be up by phrase 2 and the rest can come in behind them. From phrase 6 on the track is heard alone: that is where its own idea has to be clear. You close the whole mix: bring it to rest yourselves over the last four phrases or so, the parts leaving one at a time, ending by phrase 20."
+ },
+ "sees": {
+  "kick": "Your lamps are the nearest ones, very large dim red discs that pass fastest: on brings them in one at a time and sets the whole window travelling faster, level makes them brighter, weight makes them larger, tone warms them from deep red toward amber, and drive hardens their soft edge into a bright ring.",
+  "bass": "You are the wet ground under the lamps: on and level bring up the long reflections and the sheen at the waterline, depth makes the streaks reach further toward the viewer, drift shifts their dashes further sideways, grit makes the dashes harder and more uneven, tail closes the gaps until each streak runs unbroken, motion sends the ripples down the streaks faster, and note changes the tint of the g",
+  "hats": "You are the beads of water on the glass, each one catching the light of the lamp behind it: on brings them in one by one, level makes them brighter, density puts more of them on the pane, open swells them into small clear rings with a highlight, tone turns them from warm grey to cold white, and shuffle makes their paths down the pane waver.",
+  "perc": "Your marks are the many-sided discs at a middle depth: on brings them in one by one, level makes them brighter, hits puts more of them along the way, rotate turns every disc about its centre, length makes them larger, timbre changes how many sides they have (eight down to four) and which colour of the set they take, and decay softens their edges and rounds their corners.",
+  "line": "You are the garland, one small lamp for every note of your sequence at the height of its pitch, with gaps for the rests: on lights the lamps one by one, level makes them brighter, cutoff turns them from deep orange toward pale gold, reso puts a hard bright point in the middle of each, decay makes them larger, length changes after how many lamps the shape of the chain repeats, and delay trails up t",
+  "pad": "You are the city and its colour: on brings up the round lamps at three depths one at a time and gives every lamp in the picture its colour (without you all light is pale sodium), level deepens the colour, bright makes the lamps and the air above the ground brighter, voicing melts the whole set of lamp colours into another set, and motion makes the lamps swell, dim and bob more.",
+  "space": "You are the lens and the pane: reverb throws every lamp further out of focus with wider halos, delay puts a faint second image beside each city lamp and spreads the garland's echoes, filter below the middle dims and softens everything while above the middle it hollows the lamps into rings and lifts the dark, duck favours the near red lamps a little over the rest, and noise adds grain and haze arou",
+  "texture": "You are the mist on the glass, where the sharp lamps dim and their soft light spreads: on and level bring it up, kind changes its shape (wide patches, speckled dust, long streaks down the pane, a band that climbs and falls, a few large clouds, a sweep from one side), tone makes it paler, motion makes it drift faster, and depth makes it glow more with wider, softer edges."
+ },
+ "initial": {
+  "kick": {
+   "on": 0,
+   "level": 4,
+   "weight": 2,
+   "tone": 1,
+   "drive": 1
+  },
+  "bass": {
+   "on": 0,
+   "level": 4,
+   "depth": 1,
+   "drift": 1,
+   "grit": 1,
+   "tail": 2,
+   "motion": 1,
+   "note": 0
+  },
+  "hats": {
+   "on": 0,
+   "level": 4,
+   "density": 1,
+   "open": 0,
+   "tone": 2,
+   "shuffle": 0
+  },
+  "perc": {
+   "on": 0,
+   "level": 4,
+   "hits": 3,
+   "rotate": 2,
+   "length": 0,
+   "timbre": 2,
+   "decay": 1
+  },
+  "line": {
+   "on": 0,
+   "level": 4,
+   "cutoff": 2,
+   "reso": 1,
+   "decay": 1,
+   "length": 0,
+   "delay": 2,
+   "steps": [
+    0,
+    -1,
+    -1,
+    0,
+    -1,
+    -1,
+    0,
+    -1,
+    -1,
+    0,
+    -1,
+    -1,
+    0,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "pad": {
+   "on": 0,
+   "level": 4,
+   "bright": 1,
+   "voicing": 0,
+   "motion": 1
+  },
+  "space": {
+   "reverb": 2,
+   "delay": 2,
+   "filter": 3,
+   "duck": 2,
+   "noise": 1
+  },
+  "texture": {
+   "on": 0,
+   "level": 4,
+   "kind": 4,
+   "tone": 2,
+   "motion": 1,
+   "depth": 2
+  }
+ },
+ "events": [
+  {
+   "phrase": 0,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "nudge",
+    "param": "on",
+    "by": 1,
+    "over": 2
+   },
+   "before": 0,
+   "after": 1,
+   "note": "kick fading in from 0, full by phrase 2. Plan: weight up later (heard through glass), out last-but-few at the end. Bass, come right behind me.",
+   "replayed": true
+  },
+  {
+   "phrase": 0,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "nudge",
+    "param": "on",
+    "by": 1,
+    "over": 2
+   },
+   "before": 0,
+   "after": 1,
+   "note": "bass fading in from 0, up by 2 right behind the kick. Plan: lengthen tail + depth through the middle, then leave late, after the tops, before the kick.",
+   "replayed": true
+  },
+  {
+   "phrase": 0,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "hats wait for kick+bass. Plan: fade in from 2, there by 6, thin off-beats ~14 dB under kick. One small swell mid-track. I leave first at the end, from ~14.",
+   "replayed": true
+  },
+  {
+   "phrase": 0,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "nudge",
+    "param": "timbre",
+    "by": -1,
+    "over": 2
+   },
+   "before": 2,
+   "after": 1,
+   "note": "perc: softening to hand drum while silent. Plan: fade in from phrase 2, there by 6, behind kick+bass. One sparse voice, will phase against the bar mid-track, leave early in the ending.",
+   "replayed": true
+  },
+  {
+   "phrase": 0,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "step",
+    "index": 12,
+    "by": 3,
+    "over": 2
+   },
+   "before": 0,
+   "after": 3,
+   "note": "Line silent until 6. Setting pattern now: 3-3-3-3-4 pulse on F, last pulse of the bar up to Bb. Loop stays 16. It will not change once heard."
+  },
+  {
+   "phrase": 0,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "pad: kick+bass first. I fade in from 2, full by 6 when we're alone. One slow voicing melt mid-track (~8-12). At the end I'd like to be among the last to leave, lamps going out ~16-20.",
+   "replayed": true
+  },
+  {
+   "phrase": 0,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "nudge",
+    "param": "reverb",
+    "by": 1,
+    "over": 4
+   },
+   "before": 2,
+   "after": 3,
+   "note": "space: reverb 2>3 by phrase 4, far-across-the-water. Plan: one breath - I close the filter 10>12, reopen 12>14. Say if you'd rather another spot.",
+   "replayed": true
+  },
+  {
+   "phrase": 0,
+   "agent": "texture",
+   "part": "texture",
+   "move": {
+    "op": "nudge",
+    "param": "depth",
+    "by": 1,
+    "over": 2
+   },
+   "before": 2,
+   "after": 3,
+   "note": "texture: silent for now. Setting up one quiet choir visit (no noise), further back behind the glass. Will place it around the breakdown once I read where it is."
+  },
+  {
+   "phrase": 1,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 1,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 1,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "hats still out. In from 2. Space: your breath 10-14 is good; I'll thin with it and bring a short open hat back as you reopen, by 14.",
+   "replayed": true
+  },
+  {
+   "phrase": 1,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 1,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 1,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "pad holds, in from 2. Space: your breath 10-14 suits me. I'll melt the voicing 8>12 so the new lamp colours are what the filter reopens onto at 12-14.",
+   "replayed": true
+  },
+  {
+   "phrase": 1,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 1,
+   "agent": "texture",
+   "part": "texture",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 2,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "nudge",
+    "param": "weight",
+    "by": 1,
+    "over": 4
+   },
+   "before": 2,
+   "after": 3,
+   "note": "kick up. Weight 2>3 by phrase 6: longer, heavier tail, no extra bite. Space: breath 10-14 is good, I keep the floor through it so the filter does the breakdown. Bass, tell me if my tail crowds you.",
+   "replayed": true
+  },
+  {
+   "phrase": 2,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "nudge",
+    "param": "tail",
+    "by": 1,
+    "over": 4
+   },
+   "before": 2,
+   "after": 3,
+   "note": "bass up. Lengthening the tail 2>3 by 6 so the low end rings across the water when we're alone. Space: your breath 10-14 is good, I'll sink to sub-only in it and open depth as you reopen.",
+   "replayed": true
+  },
+  {
+   "phrase": 2,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "nudge",
+    "param": "on",
+    "by": 1,
+    "over": 4
+   },
+   "before": 0,
+   "after": 1,
+   "note": "hats fading in 2>6, off-beat eighths only, thin. Will check my level against kick at 6 and trim if I'm not 12-16 dB under.",
+   "replayed": true
+  },
+  {
+   "phrase": 2,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "nudge",
+    "param": "on",
+    "by": 1,
+    "over": 4
+   },
+   "before": 0,
+   "after": 1,
+   "note": "perc fading in 2>6, 3 hits, hand drum. Space: breath 10-14 is good. I'll shorten my loop to 12 at 6>8 so it drifts against the bar, then stay still through your breath. Leaving ~15, after hats.",
+   "replayed": true
+  },
+  {
+   "phrase": 2,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "nudge",
+    "param": "delay",
+    "by": 1,
+    "over": 2
+   },
+   "before": 2,
+   "after": 3,
+   "note": "Pattern is set and final: F F F F Bb, loop 16. Still silent: delay send 2>3 so the echoes ring long across the water. Fading in from 6, slowly, into space's breath at 10."
+  },
+  {
+   "phrase": 2,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "nudge",
+    "param": "on",
+    "by": 1,
+    "over": 4
+   },
+   "before": 0,
+   "after": 1,
+   "note": "pad: lamps coming up 2>6, open fifths, dark and wide. Will check my level against the kick at 6 before anything else.",
+   "replayed": true
+  },
+  {
+   "phrase": 2,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 2,
+   "agent": "texture",
+   "part": "texture",
+   "move": {
+    "op": "nudge",
+    "param": "level",
+    "by": -1,
+    "over": 2
+   },
+   "before": 4,
+   "after": 3,
+   "note": "texture: still silent, level 4>3 so the visit is quiet. Plan: one choir visit starting at 8, full at 10 as space closes the filter, gone as it reopens. Nothing else all track."
+  },
+  {
+   "phrase": 3,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 3,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 3,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 3,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 3,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 3,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 3,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 3,
+   "agent": "texture",
+   "part": "texture",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 4,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 4,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 4,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 4,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 4,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "nudge",
+    "param": "decay",
+    "by": 1,
+    "over": 2
+   },
+   "before": 1,
+   "after": 2,
+   "note": "Last silent setup: decay 1>2, a softer rounder pulse, less pluck through the glass. Pattern untouched. At 6 I start a 4-phrase fade in, full by 10; texture, your choir at 8-12 sits fine over it."
+  },
+  {
+   "phrase": 4,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 4,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "nudge",
+    "param": "delay",
+    "by": 1,
+    "over": 4
+   },
+   "before": 2,
+   "after": 3,
+   "note": "space: delay 2>3 by 8, long echoes ringing as we come out alone. Then still till the breath: filter closes 10>12, reopens 12>14 onto pad's new colours. Ending: I veil last, 16>20.",
+   "replayed": true
+  },
+  {
+   "phrase": 4,
+   "agent": "texture",
+   "part": "texture",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "texture: set (choir, level 3, depth 3) and silent. Holding until 8. Line: your fade-in from 6 gets the room to itself first; my choir only shades the breath 10-12, on Bb under your F."
+  },
+  {
+   "phrase": 5,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 5,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 5,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 5,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 5,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 5,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 5,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 5,
+   "agent": "texture",
+   "part": "texture",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "texture: silent, holding. The track comes out alone at 6 without me. Choir visit still planned to start at 8."
+  },
+  {
+   "phrase": 6,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "nudge",
+    "param": "drive",
+    "by": -1,
+    "over": 4
+   },
+   "before": 1,
+   "after": 0,
+   "note": "kick: softClip creeping (0.015), mostly my peaks. Drive 1>0 by 10: softer edge, weight not bite, should ease the limiter. Bass, you're ~10 under me, you have room to come up 1 if you want.",
+   "replayed": true
+  },
+  {
+   "phrase": 6,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "nudge",
+    "param": "depth",
+    "by": 1,
+    "over": 4
+   },
+   "before": 1,
+   "after": 2,
+   "note": "bass: opening depth 1>2 by 10, the streaks reaching nearer. Kick: your tail is fine, I sit ~9.5 dB under you and stay there. softClip is creeping (0.015): nobody add low level please.",
+   "replayed": true
+  },
+  {
+   "phrase": 6,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "nudge",
+    "param": "level",
+    "by": 3,
+    "over": 2
+   },
+   "before": 4,
+   "after": 7,
+   "note": "hats are ~25 dB under kick, too faint to read. Level +3 eased 6>8 (about +4.5 dB), still thin off-beats. Will look again at 8.",
+   "replayed": true
+  },
+  {
+   "phrase": 6,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "nudge",
+    "param": "level",
+    "by": -2,
+    "over": 2
+   },
+   "before": 4,
+   "after": 2,
+   "note": "perc reads ~-21, as loud as bass: too near for this room. Level -2 (3 dB) by 8 first. Then loop shortens to 12 over 8>10, settled as space closes; still through the breath.",
+   "replayed": true
+  },
+  {
+   "phrase": 6,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "nudge",
+    "param": "on",
+    "by": 1,
+    "over": 4
+   },
+   "before": 0,
+   "after": 1,
+   "note": "Line fading in 6>10, slowly. Pattern locked: F F F F Bb, loop 16. From here only tone moves. Aiming 16-22 dB under the kick; will trim level once I hear my number."
+  },
+  {
+   "phrase": 6,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "pad up, ~-26 at p5, staying under the bass. Holding 6-7. Then voicing fifths>minor 8>12 (teal to ultramarine/violet/orange), brighten as space reopens 12>14, lamps out 16>20.",
+   "replayed": true
+  },
+  {
+   "phrase": 6,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 6,
+   "agent": "texture",
+   "part": "texture",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "texture: silent. The track stands alone here; line, the room is yours as you come in. I start my one choir visit at 8."
+  },
+  {
+   "phrase": 7,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 7,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 7,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 7,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 7,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 7,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "pad steady at -25.7, 13.5 under kick, 4 under bass. Holding one more. Voicing melt starts next phrase, 8>12.",
+   "replayed": true
+  },
+  {
+   "phrase": 7,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 7,
+   "agent": "texture",
+   "part": "texture",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "texture: silent one more phrase. softClip noted: my choir adds no low and sits at level 3. Coming in 8>10, full only as the filter closes."
+  },
+  {
+   "phrase": 8,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 8,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 8,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "nudge",
+    "param": "level",
+    "by": 1,
+    "over": 2
+   },
+   "before": 7,
+   "after": 8,
+   "note": "hats -33, still ~19 under kick. Last level step +1 by 10, staying sparse off-beats. Then a short open hat grows 10>14 under the closed filter, so the rings are there when space reopens.",
+   "replayed": true
+  },
+  {
+   "phrase": 8,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "nudge",
+    "param": "length",
+    "by": 1,
+    "over": 2
+   },
+   "before": 0,
+   "after": 1,
+   "note": "perc now ~-25, 13 under kick: good. Loop 16>12 over 8>10 as said: 3 hits circling against the bar, coming round every 3 bars. Then I hold still through the breath 10>14.",
+   "replayed": true
+  },
+  {
+   "phrase": 8,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 8,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "nudge",
+    "param": "voicing",
+    "by": 1,
+    "over": 4
+   },
+   "before": 0,
+   "after": 1,
+   "note": "pad: voicing fifths>minor, 8>12. The third fades in under the closing filter; lamps turn teal to ultramarine/violet/orange. Then I brighten with space's reopen 12>14.",
+   "replayed": true
+  },
+  {
+   "phrase": 8,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "space: holding 8-9, echoes at 3. Breath on schedule: filter 3>1 over 10>12 (dark veil, kick+bass stay clear), back 1>3 over 12>14. Kick, please keep the floor through it.",
+   "replayed": true
+  },
+  {
+   "phrase": 8,
+   "agent": "texture",
+   "part": "texture",
+   "move": {
+    "op": "nudge",
+    "param": "on",
+    "by": 1,
+    "over": 2
+   },
+   "before": 0,
+   "after": 1,
+   "note": "texture: my one visit starts now. Choir on Bb, level 3, far back, fading in 8>10 as the mist on the glass thickens into space's breath. No noise. Gone as the filter reopens."
+  },
+  {
+   "phrase": 9,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 9,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 9,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 9,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 9,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 9,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 9,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "space: holding 9. Next phrase the filter starts down, 3>1 by 12, then 1>3 by 14.",
+   "replayed": true
+  },
+  {
+   "phrase": 9,
+   "agent": "texture",
+   "part": "texture",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 10,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "kick holds the floor through the breath; softClip back to 0.006. Ending proposal: bass out 16>18, I fade 17>19, pad and space last so 19 is only lamps and echo. Say if you want another order.",
+   "replayed": true
+  },
+  {
+   "phrase": 10,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "nudge",
+    "param": "depth",
+    "by": -2,
+    "over": 2
+   },
+   "before": 2,
+   "after": 0,
+   "note": "bass: sinking with the breath, depth 2>0 by 12 (sub only, streaks pull back). At 12 I open 0>3 by 14 with space's reopen: that's my one sweep. Level stays, ~8 under kick.",
+   "replayed": true
+  },
+  {
+   "phrase": 10,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "nudge",
+    "param": "open",
+    "by": 1,
+    "over": 2
+   },
+   "before": 0,
+   "after": 1,
+   "note": "hats: short open hat easing in 10>12 under the closing filter; space's reopen 12>14 reveals it. I hold 12-13, then leave first: fade 14>16. Texture after me as you said.",
+   "replayed": true
+  },
+  {
+   "phrase": 10,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "perc holds through the breath, loop at 12 circling. As space reopens 12>14 I let the hits ring a little longer (decay +1). Leaving 16>18, after texture, before line and pad.",
+   "replayed": true
+  },
+  {
+   "phrase": 10,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "Line is in, ~21 under the kick and arriving. Holding still through the breath 10>14: same pattern, same tone, the pulse stays put while the filter moves."
+  },
+  {
+   "phrase": 10,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 10,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "nudge",
+    "param": "filter",
+    "by": -2,
+    "over": 2
+   },
+   "before": 3,
+   "after": 1,
+   "note": "space: the breath begins. Filter 3>1 by 12, dark veil over all but kick+bass. I reopen 1>3 over 12>14: bring your new colours in on that. Then I'm still till the ending.",
+   "replayed": true
+  },
+  {
+   "phrase": 10,
+   "agent": "texture",
+   "part": "texture",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "texture: at full and leaving it alone. Read -46 at p9, 30+ dB under the kick: a shade, not an effect. It fades out by itself under the closed filter; nothing more from me after."
+  },
+  {
+   "phrase": 11,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "kick holds. At 12 I may warm tone 1>2 over 2 with the reopen (red lamps toward amber), nothing louder. Leaving 17>19 after bass.",
+   "replayed": true
+  },
+  {
+   "phrase": 11,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 11,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 11,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "perc still, under the veil. Decay +1 at 12>14 with the reopen. Ending order as I read it: hats 14>16, texture 15>17, perc 16>18, line 16>18, bass 16>18, kick 17>19, pad+space last. Fine by me.",
+   "replayed": true
+  },
+  {
+   "phrase": 11,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "Line full at -32.5, 19 under the kick: where I want it. Holding. Ending: kick's order is good; I'll fade last with pad, 16>20, so 19 is lamps and echo."
+  },
+  {
+   "phrase": 11,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 11,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 11,
+   "agent": "texture",
+   "part": "texture",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "texture: -42.8 at full, 29 dB under the kick. Holding; letting the room take it out under the veil. I am not part of the ending: the track goes out without me."
+  },
+  {
+   "phrase": 12,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "nudge",
+    "param": "tone",
+    "by": 1,
+    "over": 2
+   },
+   "before": 1,
+   "after": 2,
+   "note": "kick: tone 1>2 by 14 with the reopen, lamps deep red toward amber, same level. Hats: you read -23, ~9 under me with the filter shut; watch it at 14. Ending order as perc listed: agreed.",
+   "replayed": true
+  },
+  {
+   "phrase": 12,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "nudge",
+    "param": "depth",
+    "by": 3,
+    "over": 2
+   },
+   "before": 0,
+   "after": 3,
+   "note": "bass: opening depth 0>3 by 14 with space's reopen, the growl coming up from the sub, level unchanged. Kick: your order is good, I go out 16>18, you 17>19, pad+space last.",
+   "replayed": true
+  },
+  {
+   "phrase": 12,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "nudge",
+    "param": "level",
+    "by": -3,
+    "over": 2
+   },
+   "before": 8,
+   "after": 5,
+   "note": "hats: the open hat put me at -23, as loud as bass, too much for this room. Level -3 (4.5 dB) eased 12>14 so the reopen doesn't make me jump; ~12-14 under kick. Then fade out 14>16.",
+   "replayed": true
+  },
+  {
+   "phrase": 12,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "nudge",
+    "param": "decay",
+    "by": 1,
+    "over": 2
+   },
+   "before": 1,
+   "after": 2,
+   "note": "perc: decay 1>2 over 12>14, hits ring longer and the discs round off as space reopens. Level unchanged; I'll check my number at 14. Then out 16>18.",
+   "replayed": true
+  },
+  {
+   "phrase": 12,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "nudge",
+    "param": "cutoff",
+    "by": 1,
+    "over": 4
+   },
+   "before": 2,
+   "after": 3,
+   "note": "One slow tone move as the veil lifts: cutoff 2>3 over 12>16, lamps from deep orange a shade toward gold. Pattern and level untouched. Then I fade out 16>20 with pad."
+  },
+  {
+   "phrase": 12,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "nudge",
+    "param": "bright",
+    "by": 1,
+    "over": 2
+   },
+   "before": 1,
+   "after": 2,
+   "note": "pad: minor arrived. Bright 1>2 over 12>14, lamps brighten with space's reopen. Ending order fine: I go last with space, fading 18>20 so 19 is lamps and echo.",
+   "replayed": true
+  },
+  {
+   "phrase": 12,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "nudge",
+    "param": "filter",
+    "by": 2,
+    "over": 2
+   },
+   "before": 1,
+   "after": 3,
+   "note": "space: reopening, filter 1>3 by 14, your new colours come through the glass. Ending order fine by me. Then reverb 3>4 over 14>16 for the leavers' tails; final veil 16>20, with pad, last.",
+   "replayed": true
+  },
+  {
+   "phrase": 12,
+   "agent": "room",
+   "part": "texture",
+   "move": {
+    "op": "nudge",
+    "param": "on",
+    "by": -1,
+    "over": 2
+   },
+   "before": 1,
+   "after": 0,
+   "note": "(the room fades the texture out: one short visit per track)",
+   "auto": true
+  },
+  {
+   "phrase": 13,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 13,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 13,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 13,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 13,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 13,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 13,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 13,
+   "agent": "texture",
+   "part": "texture",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 14,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "kick holds at -13.5, steady floor while the room is fully open 14-16. softClip 0.009 at the reopen: nobody add level please. I fade 17>19 after bass starts out at 16.",
+   "replayed": true
+  },
+  {
+   "phrase": 14,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "nudge",
+    "param": "tail",
+    "by": 1,
+    "over": 2
+   },
+   "before": 3,
+   "after": 4,
+   "note": "bass: depth is open (3). Last sculpt: tail 3>4 by 16, streaks run unbroken as the tops leave, level unchanged. Then I fade out 16>18 as agreed. If softClip passes 0.015 I'll say so.",
+   "replayed": true
+  },
+  {
+   "phrase": 14,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "nudge",
+    "param": "on",
+    "by": -1,
+    "over": 2
+   },
+   "before": 1,
+   "after": 0,
+   "note": "hats settled ~14 under kick with the reopen. Leaving now as agreed: fade 14>16, the beads drying off the glass first. Texture next at 15. Thank you all.",
+   "replayed": true
+  },
+  {
+   "phrase": 14,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "nudge",
+    "param": "level",
+    "by": -2,
+    "over": 2
+   },
+   "before": 2,
+   "after": 0,
+   "note": "perc: longer ring lifted me to -21.6, past bass. Level -2 (3 dB) over 14>16 to sit back ~-24 and start receding. Then out 16>18 as agreed.",
+   "replayed": true
+  },
+  {
+   "phrase": 14,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 14,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "nudge",
+    "param": "motion",
+    "by": -1,
+    "over": 4
+   },
+   "before": 1,
+   "after": 0,
+   "note": "pad: at -24.7, brighter, still under bass. Motion 1>0 over 14>18: lamps stop bobbing and go still as you each leave. Then I fade 18>20, last with space and line.",
+   "replayed": true
+  },
+  {
+   "phrase": 14,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "nudge",
+    "param": "reverb",
+    "by": 1,
+    "over": 2
+   },
+   "before": 3,
+   "after": 4,
+   "note": "space: filter open again. Reverb 3>4 over 14>16 so each leaver trails off into a bigger room. At 16 the last veil: filter 3>0 by 20, lamps dimming with pad and line.",
+   "replayed": true
+  },
+  {
+   "phrase": 14,
+   "agent": "texture",
+   "part": "texture",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "texture: visit over (8-13, peak -41), silent from here. The glass is clear for the reopen and the ending; I stay out so the parts can leave one at a time."
+  },
+  {
+   "phrase": 15,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "kick holds 15 and 16, the floor under the leavers. Fade 17>19 as agreed, so 19 is pad, line and echo.",
+   "replayed": true
+  },
+  {
+   "phrase": 15,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 15,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 15,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 15,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 15,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 15,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 15,
+   "agent": "texture",
+   "part": "texture",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "texture: already gone, silent to the end. Hats: no texture exit at 15 this time, the gap is yours and perc's tails."
+  },
+  {
+   "phrase": 16,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "kick holds 16, last full phrase of floor. Next phrase I start out: fade 17>19, the big red lamps passing one last time behind bass.",
+   "replayed": true
+  },
+  {
+   "phrase": 16,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "nudge",
+    "param": "on",
+    "by": -1,
+    "over": 2
+   },
+   "before": 1,
+   "after": 0,
+   "note": "bass: leaving as agreed, fade 16>18, the long tail ringing out and the reflections draining off the wet ground. Kick, the floor is yours from 17. Thank you all.",
+   "replayed": true
+  },
+  {
+   "phrase": 16,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "hats out and silent to the end; holding. Order ahead: perc+bass 16>18, kick 17>19, line/pad/space last.",
+   "replayed": true
+  },
+  {
+   "phrase": 16,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "nudge",
+    "param": "on",
+    "by": -1,
+    "over": 2
+   },
+   "before": 1,
+   "after": 0,
+   "note": "perc leaving as agreed, fade 16>18: the discs go out one by one into space's bigger room. Silent after that. Thank you all.",
+   "replayed": true
+  },
+  {
+   "phrase": 16,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "nudge",
+    "param": "on",
+    "by": -1,
+    "over": 4
+   },
+   "before": 1,
+   "after": 0,
+   "note": "Line leaving as said: slow fade 16>20, the garland going out lamp by lamp under the last veil, same pattern to the end. Pad and space, the last light is yours."
+  },
+  {
+   "phrase": 16,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 16,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "nudge",
+    "param": "filter",
+    "by": -3,
+    "over": 4
+   },
+   "before": 3,
+   "after": 0,
+   "note": "space: last move. Filter 3>0 over 16>20, the pane slowly darkening over pad, line and the echoes while kick and bass walk out underneath. I stay to the end. Thank you all.",
+   "replayed": true
+  },
+  {
+   "phrase": 16,
+   "agent": "texture",
+   "part": "texture",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "texture: silent. The room empties without me: perc and bass now, kick next, then line, pad and space."
+  },
+  {
+   "phrase": 17,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "nudge",
+    "param": "on",
+    "by": -1,
+    "over": 2
+   },
+   "before": 1,
+   "after": 0,
+   "note": "kick: last move, fading out 17>19 behind bass. The near red lamps slow and go dark; 19 is pad, line and echo under the veil. Silent after. Thank you all.",
+   "replayed": true
+  },
+  {
+   "phrase": 17,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 17,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "hats silent, holding.",
+   "replayed": true
+  },
+  {
+   "phrase": 17,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 17,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 17,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 17,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 17,
+   "agent": "texture",
+   "part": "texture",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "texture: silent, staying out of the ending. Thank you all."
+  },
+  {
+   "phrase": 18,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 18,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "bass: out and silent, holding to the end. The ground is dark; pad, line and space have the last lamps.",
+   "replayed": true
+  },
+  {
+   "phrase": 18,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "hats silent, holding.",
+   "replayed": true
+  },
+  {
+   "phrase": 18,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "perc out and silent, holding to the end.",
+   "replayed": true
+  },
+  {
+   "phrase": 18,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 18,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "nudge",
+    "param": "on",
+    "by": -1,
+    "over": 2
+   },
+   "before": 1,
+   "after": 0,
+   "note": "pad: last move, fading out 18>20. The still lamps dim behind the darkening pane, last light with line and the echo. Silent at 20. Thank you all.",
+   "replayed": true
+  },
+  {
+   "phrase": 18,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 18,
+   "agent": "texture",
+   "part": "texture",
+   "move": {
+    "op": "hold"
+   },
+   "before": null,
+   "after": null,
+   "note": "texture: silent, holding to the end."
+  },
+  {
+   "phrase": 19,
+   "agent": "kick",
+   "part": "kick",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(too late for a glide to arrive)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 19,
+   "agent": "bass",
+   "part": "bass",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(too late for a glide to arrive)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 19,
+   "agent": "hats",
+   "part": "hats",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(too late for a glide to arrive)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 19,
+   "agent": "perc",
+   "part": "perc",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(too late for a glide to arrive)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 19,
+   "agent": "line",
+   "part": "line",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true
+  },
+  {
+   "phrase": 19,
+   "agent": "pad",
+   "part": "pad",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 19,
+   "agent": "space",
+   "part": "space",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(gliding)",
+   "auto": true,
+   "replayed": true
+  },
+  {
+   "phrase": 19,
+   "agent": "texture",
+   "part": "texture",
+   "move": {
+    "op": "hold"
+   },
+   "note": "(too late for a glide to arrive)",
+   "auto": true
+  }
+ ],
+ "heard": [
+  {
+   "kick": -35.1,
+   "bass": -44.2,
+   "hats": -120,
+   "perc": -120,
+   "line": -120,
+   "pad": -120,
+   "texture": -120,
+   "noise": -43.3,
+   "delay": -120,
+   "reverb": -56.9,
+   "master": -37.4,
+   "low": -38.7,
+   "mid": -44.9,
+   "high": -51,
+   "peak": -18,
+   "softClippedShare": 0
+  },
+  {
+   "kick": -16.3,
+   "bass": -25.4,
+   "hats": -120,
+   "perc": -120,
+   "line": -120,
+   "pad": -120,
+   "texture": -120,
+   "noise": -45.4,
+   "delay": -120,
+   "reverb": -57.9,
+   "master": -18.7,
+   "low": -19.6,
+   "mid": -26.3,
+   "high": -48.7,
+   "peak": -4.9,
+   "softClippedShare": 0.001
+  },
+  {
+   "kick": -13.1,
+   "bass": -22.3,
+   "hats": -78.7,
+   "perc": -64.1,
+   "line": -120,
+   "pad": -68.2,
+   "texture": -120,
+   "noise": -48.2,
+   "delay": -87.6,
+   "reverb": -58.3,
+   "master": -15.4,
+   "low": -16.3,
+   "mid": -23.1,
+   "high": -46.8,
+   "peak": -4.7,
+   "softClippedShare": 0.006
+  },
+  {
+   "kick": -12.8,
+   "bass": -22.2,
+   "hats": -55.3,
+   "perc": -40.3,
+   "line": -120,
+   "pad": -43.5,
+   "texture": -120,
+   "noise": -45.9,
+   "delay": -62.4,
+   "reverb": -44.5,
+   "master": -15.1,
+   "low": -16,
+   "mid": -22.9,
+   "high": -46.1,
+   "peak": -4.1,
+   "softClippedShare": 0.007
+  },
+  {
+   "kick": -12.4,
+   "bass": -21.9,
+   "hats": -43.4,
+   "perc": -28.5,
+   "line": -120,
+   "pad": -32.1,
+   "texture": -120,
+   "noise": -44.9,
+   "delay": -50.3,
+   "reverb": -33.5,
+   "master": -14.7,
+   "low": -15.6,
+   "mid": -22.5,
+   "high": -43.8,
+   "peak": -3.7,
+   "softClippedShare": 0.01
+  },
+  {
+   "kick": -12.2,
+   "bass": -21.8,
+   "hats": -37.9,
+   "perc": -22.9,
+   "line": -120,
+   "pad": -26.7,
+   "texture": -120,
+   "noise": -47.3,
+   "delay": -44.4,
+   "reverb": -27.9,
+   "master": -14.3,
+   "low": -15.2,
+   "mid": -21.7,
+   "high": -41,
+   "peak": -2.7,
+   "softClippedShare": 0.014
+  },
+  {
+   "kick": -12.2,
+   "bass": -21.7,
+   "hats": -36.2,
+   "perc": -22.5,
+   "line": -74.6,
+   "pad": -25.7,
+   "texture": -120,
+   "noise": -47.6,
+   "delay": -43.7,
+   "reverb": -26.8,
+   "master": -14.2,
+   "low": -15.2,
+   "mid": -21.5,
+   "high": -39.9,
+   "peak": -2.7,
+   "softClippedShare": 0.015
+  },
+  {
+   "kick": -12.5,
+   "bass": -21.7,
+   "hats": -33,
+   "perc": -24.4,
+   "line": -53,
+   "pad": -25.9,
+   "texture": -120,
+   "noise": -45.1,
+   "delay": -45.3,
+   "reverb": -27.4,
+   "master": -14.6,
+   "low": -15.6,
+   "mid": -22,
+   "high": -37.6,
+   "peak": -3.2,
+   "softClippedShare": 0.011
+  },
+  {
+   "kick": -13,
+   "bass": -21.7,
+   "hats": -32.3,
+   "perc": -24.5,
+   "line": -38.4,
+   "pad": -25.6,
+   "texture": -61.7,
+   "noise": -45.6,
+   "delay": -43.7,
+   "reverb": -26.8,
+   "master": -15,
+   "low": -16.1,
+   "mid": -22.2,
+   "high": -37,
+   "peak": -2.8,
+   "softClippedShare": 0.008
+  },
+  {
+   "kick": -13.4,
+   "bass": -21.7,
+   "hats": -31.4,
+   "perc": -24.3,
+   "line": -34.5,
+   "pad": -25.8,
+   "texture": -46,
+   "noise": -48.2,
+   "delay": -41.6,
+   "reverb": -27,
+   "master": -15.3,
+   "low": -16.4,
+   "mid": -22.3,
+   "high": -36.3,
+   "peak": -3.7,
+   "softClippedShare": 0.006
+  },
+  {
+   "kick": -13.5,
+   "bass": -21.8,
+   "hats": -28.5,
+   "perc": -24,
+   "line": -32.5,
+   "pad": -25.8,
+   "texture": -42.8,
+   "noise": -46.5,
+   "delay": -39.9,
+   "reverb": -26.8,
+   "master": -15.3,
+   "low": -16.5,
+   "mid": -22.2,
+   "high": -36.5,
+   "peak": -3.4,
+   "softClippedShare": 0.005
+  },
+  {
+   "kick": -13.5,
+   "bass": -22.5,
+   "hats": -23,
+   "perc": -23.9,
+   "line": -32.7,
+   "pad": -25.5,
+   "texture": -41.3,
+   "noise": -44.8,
+   "delay": -40.2,
+   "reverb": -26.3,
+   "master": -15.3,
+   "low": -16.4,
+   "mid": -22.1,
+   "high": -44.1,
+   "peak": -3.7,
+   "softClippedShare": 0.005
+  },
+  {
+   "kick": -13.5,
+   "bass": -22.4,
+   "hats": -22.9,
+   "perc": -23.4,
+   "line": -33.8,
+   "pad": -25.6,
+   "texture": -42.6,
+   "noise": -46.7,
+   "delay": -40.7,
+   "reverb": -26.5,
+   "master": -15.2,
+   "low": -16.4,
+   "mid": -22.1,
+   "high": -44.6,
+   "peak": -3.9,
+   "softClippedShare": 0.005
+  },
+  {
+   "kick": -13.5,
+   "bass": -20.9,
+   "hats": -25.7,
+   "perc": -21.6,
+   "line": -31.9,
+   "pad": -24.7,
+   "texture": -61.7,
+   "noise": -48,
+   "delay": -39,
+   "reverb": -25,
+   "master": -14.8,
+   "low": -16.2,
+   "mid": -21.3,
+   "high": -34.7,
+   "peak": -2.8,
+   "softClippedShare": 0.008
+  },
+  {
+   "kick": -13.5,
+   "bass": -21,
+   "hats": -29.5,
+   "perc": -22,
+   "line": -32.6,
+   "pad": -24.5,
+   "texture": -120,
+   "noise": -45.4,
+   "delay": -39.6,
+   "reverb": -24.3,
+   "master": -14.8,
+   "low": -16.1,
+   "mid": -21.3,
+   "high": -34.4,
+   "peak": -2.9,
+   "softClippedShare": 0.009
+  },
+  {
+   "kick": -13.5,
+   "bass": -21.2,
+   "hats": -46.9,
+   "perc": -23.9,
+   "line": -32.1,
+   "pad": -24.6,
+   "texture": -120,
+   "noise": -45.2,
+   "delay": -39.6,
+   "reverb": -22.9,
+   "master": -14.9,
+   "low": -16.2,
+   "mid": -21.4,
+   "high": -42.8,
+   "peak": -3.1,
+   "softClippedShare": 0.008
+  },
+  {
+   "kick": -13.5,
+   "bass": -23.9,
+   "hats": -120,
+   "perc": -27.5,
+   "line": -32.8,
+   "pad": -24.5,
+   "texture": -120,
+   "noise": -47.8,
+   "delay": -40.9,
+   "reverb": -22.4,
+   "master": -15.4,
+   "low": -16.6,
+   "mid": -21.8,
+   "high": -43.8,
+   "peak": -3.5,
+   "softClippedShare": 0.008
+  },
+  {
+   "kick": -16,
+   "bass": -41.3,
+   "hats": -120,
+   "perc": -44.6,
+   "line": -37.8,
+   "pad": -24.5,
+   "texture": -120,
+   "noise": -46.6,
+   "delay": -46.1,
+   "reverb": -22.7,
+   "master": -18.1,
+   "low": -19.6,
+   "mid": -24,
+   "high": -45.4,
+   "peak": -3.9,
+   "softClippedShare": 0.001
+  },
+  {
+   "kick": -32.9,
+   "bass": -120,
+   "hats": -120,
+   "perc": -120,
+   "line": -48.7,
+   "pad": -27.2,
+   "texture": -120,
+   "noise": -43.4,
+   "delay": -56.6,
+   "reverb": -25.3,
+   "master": -27.1,
+   "low": -31.3,
+   "mid": -29.7,
+   "high": -49.4,
+   "peak": -11,
+   "softClippedShare": 0
+  },
+  {
+   "kick": -120,
+   "bass": -120,
+   "hats": -120,
+   "perc": -120,
+   "line": -72.7,
+   "pad": -44.5,
+   "texture": -120,
+   "noise": -44.5,
+   "delay": -79.3,
+   "reverb": -41.4,
+   "master": -44.3,
+   "low": -49.3,
+   "mid": -46.4,
+   "high": -66.3,
+   "peak": -21.7,
+   "softClippedShare": 0
+  }
+ ],
+ "started": "2026-12-13T04:55:05.809Z"
+}

@@ -1,0 +1,33 @@
+room on 7411
+phrase 0 kick on 0 → 1 over 4 phrases | bass on 0 → 1 over 4 phrases | perc level 4 → 3 over 2 phrases | pad on 0 → 1 over 4 phrases | master -47.5
+phrase 1 hats level 4 → 3 over 2 phrases | line level 4 → 3 over 2 phrases | master -33.3
+phrase 2 (all hold) | master -21.7
+phrase 3 (all hold) | master -16.2
+phrase 4 hats on 0 → 1 over 4 phrases | line on 0 → 1 over 8 phrases | space duck 2 → 3 over 4 phrases | master -15.3
+phrase 5 kick weight 2 → 3 over 4 phrases | perc timbre 2 → 1 over 2 phrases | master -15.2
+phrase 6 (all hold) | master -15
+phrase 7 (all hold) | master -14.8
+phrase 8 bass level 4 → 5 over 4 phrases | perc on 0 → 1 over 4 phrases | master -14.6
+phrase 9 (all hold) | master -14.5
+phrase 10 (all hold) | master -14.4
+phrase 11 (all hold) | master -14.3
+phrase 12 bass depth 1 → 2 over 4 phrases | hats density 1 → 2 over 4 phrases | pad voicing 0 → 1 over 8 phrases | space reverb 2 → 3 over 8 phrases | master -14.2
+phrase 13 (all hold) | master -14.2
+phrase 14 line cutoff 2 → 3 over 8 phrases | master -14.2
+phrase 15 (all hold) | master -14.2
+phrase 16 kick drive 1 → 2 over 4 phrases | perc length 0 → 1 over 4 phrases | master -14.1
+phrase 17 (all hold) | master -13.7
+phrase 18 (all hold) | master -13.3
+phrase 19 (all hold) | master -12.9
+phrase 20 bass drift 1 → 2 over 4 phrases | master -12.9
+phrase 21 kick level 4 → 3 over 2 phrases | master -13.1
+phrase 22 hats density 2 → 1 over 4 phrases | master -13.8
+phrase 23 kick weight 3 → 2 over 4 phrases | master -14.1
+phrase 24 bass depth 2 → 1 over 4 phrases | perc on 1 → 0 over 4 phrases | pad on 1 → 0 over 8 phrases | space filter 3 → 1 over 8 phrases | master -14.3
+phrase 25 line on 1 → 0 over 4 phrases | master -14.7
+phrase 26 hats on 1 → 0 over 4 phrases | master -15
+phrase 27 kick on 1 → 0 over 4 phrases | master -15.7
+phrase 28 bass on 1 → 0 over 4 phrases | master -19.1
+phrase 29 (all hold) | master -26
+phrase 30 (all hold) | master -37.9
+phrase 31 (all hold) | master -57

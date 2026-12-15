@@ -1,0 +1,21 @@
+room on 7412
+phrase 0 kick on 0 → 1 over 2 phrases | bass on 0 → 1 over 2 phrases | line length 0 → 2 over 2 phrases | space reverb 2 → 1 over 4 phrases | texture level 4 → 3 over 2 phrases | master -37
+phrase 1 perc on 0 → 1 over 4 phrases | pad on 0 → 1 over 4 phrases | master -18.5
+phrase 2 bass tail 2 → 1 over 2 phrases | hats on 0 → 1 over 4 phrases | line length 2 → 3 over 2 phrases | texture kind 1 → 2 over 2 phrases | master -15.4
+phrase 3 kick weight 2 → 1 over 4 phrases | master -15.3
+phrase 4 bass motion 1 → 4 over 2 phrases | line step 6: 0 → 2 over 2 phrases | space delay 2 → 3 over 4 phrases | texture depth 2 → 1 over 2 phrases | master -15.4
+phrase 5 perc length 0 → 3 over 2 phrases | pad level 4 → 2 over 2 phrases | master -15.8
+phrase 6 bass level 4 → 6 over 2 phrases | hats level 4 → 7 over 2 phrases | line on 0 → 1 over 2 phrases | master -16.2
+phrase 7 pad voicing 0 → 1 over 4 phrases | master -16
+phrase 8 bass depth 1 → 3 over 4 phrases | hats density 1 → 2 over 2 phrases | texture on 0 → 1 over 2 phrases | master -15.9
+phrase 9 kick on 1 → 0 over 2 phrases | perc hits 3 → 5 over 4 phrases | space filter 3 → 1 over 2 phrases | master -17.6
+phrase 10 (all hold) | master -21.4
+phrase 11 kick on 0 → 1 over 2 phrases | hats open 0 → 1 over 2 phrases | pad bright 1 → 3 over 2 phrases | space filter 1 → 3 over 2 phrases | master -21.3
+phrase 12 bass grit 1 → 2 over 2 phrases | texture on 1 → 0 over 2 phrases | master -17.6
+phrase 13 kick weight 1 → 2 over 2 phrases | hats level 7 → 5 over 2 phrases | line cutoff 2 → 3 over 4 phrases | space duck 2 → 3 over 2 phrases | master -15.4
+phrase 14 bass drift 1 → 2 over 2 phrases | perc rotate 2 → 3 over 2 phrases | master -14.9
+phrase 15 (all hold) | master -14.8
+phrase 16 bass depth 3 → 1 over 4 phrases | perc hits 5 → 3 over 4 phrases | pad voicing 1 → 0 over 4 phrases | space delay 3 → 2 over 4 phrases | master -14.7
+phrase 17 hats open 1 → 0 over 2 phrases | master -14.7
+phrase 18 (all hold) | master -14.7
+phrase 19 (all hold) | master -14.6

@@ -55,7 +55,8 @@ def find_tempo(sub_env, dt, bpm=None):
     on = np.maximum(np.diff(np.log(sub_env + 1e-9)), 0)
     on -= on.mean()
     if bpm is None:
-        ac = np.correlate(on[:60000], on[:60000], 'full')[min(len(on), 60000) - 1:]
+        o = on[:60000]; nf = 1 << int(np.ceil(np.log2(2 * len(o))))
+        ac = np.fft.irfft(np.abs(np.fft.rfft(o, nf)) ** 2, nf)[:len(o)]
         cand = np.arange(100, 160.001, 0.05)
         lag = 60.0 / cand / dt
         sc = [sum(np.interp(k * lf, np.arange(len(ac)), ac) for k in (1, 2, 4, 8, 16)) for lf in lag]
@@ -82,6 +83,8 @@ def db(x):
 
 def analyse(path, bpm=None, name=None):
     L, R = read(path)
+    n_fast = 1 << int(np.ceil(np.log2(len(L))))      # pad so the whole-file transforms stay fast for any length
+    n_real = len(L)
     m = (L + R) / 2
     dur = len(m) / SR
     out = {'name': name or path, 'seconds': round(dur, 1)}
@@ -130,6 +133,8 @@ def analyse(path, bpm=None, name=None):
     out['bars'] = int(nbars)
     out['body_bars'] = int(body.sum())
 
+    gi_early = [np.where((EDGES[:-1] >= lo) & (EDGES[:-1] < hi))[0] for _, lo, hi in GROUPS]
+
     # ---- 1. sameness and change at each lag
     def dist(a, b):
         return np.abs(F[a] - F[b]).mean(axis=(1, 2))
@@ -146,6 +151,44 @@ def analyse(path, bpm=None, name=None):
     if '1' in lagc and lagc['1'] > 0:
         far = lagc.get('32', lagc.get('16'))
         out['drift_ratio_32_over_1'] = round(far / lagc['1'], 2) if far else None
+
+
+    # ---- 1b. the same questions with loop phase taken out: only the level of each of 24 bands per bar
+    # (a 12-step loop against a 16-step bar makes every bar's fingerprint differ; the bar's band levels do not)
+    lev = F.mean(1)
+    loud = Wbar > Wbar.max() - 20                    # quieter bars (the ends of long fades) are left out
+    e1 = np.abs(lev[1:] - lev[:-1]).mean(1)
+    pairs = loud[1:] & loud[:-1]
+    emed = float(np.median(e1[pairs]))
+    thr = max(3 * emed, 1.5)
+    edges = []
+    for b in np.where(pairs & (e1 > thr))[0]:
+        per = [float(np.abs(lev[b + 1][g] - lev[b][g]).mean()) for g in gi_early]
+        edges.append({'bar': int(b + 1), 'time_s': round(float(t0 + (b + 1) * bar), 1), 'change_db': round(float(e1[b]), 2),
+                      'on_8_bar_line': bool((b + 1) % 8 == 0), 'mostly_in': GROUPS[int(np.argmax(per))][0]})
+    out['hard_edges'] = {'median_bar_change_db': round(emed, 2), 'threshold_db': round(thr, 2), 'count': len(edges),
+                         'per_100_bars': round(100 * len(edges) / max(int(pairs.sum()), 1), 1),
+                         'largest_db': round(float(e1[pairs].max()), 2), 'list': edges}
+    drift = {}
+    for Lg in (1, 2, 4, 8, 16, 32, 64):
+        if Lg < nbars:
+            dd = np.abs(lev[Lg:] - lev[:-Lg]).mean(1); bb = body[Lg:] & body[:-Lg]
+            if bb.sum() >= 4:
+                drift[str(Lg)] = round(float(np.median(dd[bb])), 2)
+    out['level_drift_by_lag_db'] = drift
+    # how fast the band levels move: share of their movement in cycles shorter than 11 s, 11 to 50 s, and longer
+    run = np.where(body)[0]
+    if len(run) > 32:
+        a, bnd = run[0], run[-1] + 1
+        x = lev[a:bnd] - lev[a:bnd].mean(0)
+        tr = np.linspace(-1, 1, len(x))[:, None]
+        x = x - tr * (x * tr).sum(0) / (tr * tr).sum()
+        Pw = (np.abs(np.fft.rfft(x * np.hanning(len(x))[:, None], axis=0)) ** 2).sum(1)
+        fq = np.fft.rfftfreq(len(x), bar)
+        tot_p = Pw[1:].sum() + 1e-20
+        out['movement_share'] = {'faster_than_11s': round(float(Pw[fq > 1 / 11].sum() / tot_p), 2),
+                                 'between_11_and_50s': round(float(Pw[(fq <= 1 / 11) & (fq >= 1 / 50)].sum() / tot_p), 2),
+                                 'slower_than_50s': round(float(Pw[(fq < 1 / 50) & (fq > 0)].sum() / tot_p), 2)}
 
     # ---- 2. sudden changes
     d1 = dist(np.arange(nbars - 1), np.arange(1, nbars))
@@ -166,10 +209,10 @@ def analyse(path, bpm=None, name=None):
     out['biggest_jumps'] = sorted(jumps, key=lambda j: j['time_s'])
 
     # ---- 3. low end
-    X = np.fft.rfft(m)
-    fx = np.fft.rfftfreq(len(m), 1 / SR)
+    X = np.fft.rfft(m, n_fast)
+    fx = np.fft.rfftfreq(n_fast, 1 / SR)
     Xl = X.copy(); Xl[(fx < 25) | (fx > 120)] = 0
-    lowsig = np.fft.irfft(Xl, len(m))
+    lowsig = np.fft.irfft(Xl, n_fast)[:n_real]
     env = np.abs(lowsig)
     k = int(0.006 * SR)
     env = np.convolve(env, np.ones(k) / k, 'same')
@@ -189,16 +232,19 @@ def analyse(path, bpm=None, name=None):
     # off-beat fill: sub level in the second half of the beat against the first quarter
     low['offbeat_vs_hit_db'] = round(float(20 * np.log10(shape[nbin // 2:nbin * 7 // 8].mean() / shape[:nbin // 4].mean() + 1e-9)), 1)
     seg = np.where(good)[0]
-    if len(seg) > SR * 8:
-        a = seg[len(seg) // 2]
-        ch = m[a:a + SR * 16]
-        sp = np.abs(np.fft.rfft(ch * np.hanning(len(ch)))) ** 2
-        fr = np.fft.rfftfreq(len(ch), 1 / SR)
+    if len(seg) > SR * 16:
+        # average spectrum of eight 8-second pieces spread over the body
+        acc = 0
+        for a in seg[np.linspace(0, len(seg) - SR * 8 - 1, 8).astype(int)]:
+            ch = m[a:a + SR * 8]
+            if len(ch) == SR * 8:
+                acc = acc + np.abs(np.fft.rfft(ch * np.hanning(len(ch)))) ** 2
+        fr = np.fft.rfftfreq(SR * 8, 1 / SR)
         sel = (fr > 28) & (fr < 120)
-        low['strongest_sub_hz'] = round(float(fr[sel][np.argmax(sp[sel])]), 1)
-    Xl2 = np.fft.rfft(L); Xr2 = np.fft.rfft(R)
+        low['strongest_sub_hz'] = round(float(fr[sel][np.argmax(acc[sel])]), 1)
+    Xl2 = np.fft.rfft(L, n_fast); Xr2 = np.fft.rfft(R, n_fast)
     Xl2[fx > 150] = 0; Xr2[fx > 150] = 0
-    l2, r2 = np.fft.irfft(Xl2, len(m)), np.fft.irfft(Xr2, len(m))
+    l2, r2 = np.fft.irfft(Xl2, n_fast)[:n_real], np.fft.irfft(Xr2, n_fast)[:n_real]
     low['mono_correlation_below_150'] = round(float((l2 * r2).sum() / (np.sqrt((l2 * l2).sum() * (r2 * r2).sum()) + 1e-20)), 3)
     tot = Gs.reshape(nbars, 16, 5).mean(1)[body].sum(0)
     share = db(tot / tot.sum())
@@ -236,7 +282,7 @@ def analyse(path, bpm=None, name=None):
     pkc = np.clip(pk, 1, len(sel) - 2)
     a_, b_, c_ = [np.log(spec[np.arange(len(pk)), pkc + o] + 1e-20) for o in (-1, 0, 1)]
     den = a_ - 2 * b_ + c_
-    off = np.where(den != 0, 0.5 * (a_ - c_) / den, 0.0)
+    off = 0.5 * (a_ - c_) / np.where(den != 0, den, 1.0)
     fpk = fr2[sel][pkc] + off * (fr2[1] - fr2[0])
     midi = 69 + 12 * np.log2(np.maximum(fpk, 1) / 440.0)
     total_step = Es.sum(1) + 1e-12
@@ -307,7 +353,8 @@ def analyse(path, bpm=None, name=None):
     bs = np.repeat(body, 16)[1:]
     on = on[bs] - on[bs].mean()
     if len(on) > 256:
-        ac = np.correlate(on, on, 'full')[len(on) - 1:]
+        nf = 1 << int(np.ceil(np.log2(2 * len(on))))
+        ac = np.fft.irfft(np.abs(np.fft.rfft(on, nf)) ** 2, nf)[:len(on)]
         ac = ac / ac[0]
         out['step_repeat_strength'] = {str(l): round(float(ac[l]), 2) for l in (2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16)}
 

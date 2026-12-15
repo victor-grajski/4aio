@@ -1,0 +1,178 @@
+[
+  {
+    "id": "01-river",
+    "text": "we are all one long river",
+    "phonemes": "W IY2 / AA0 R / AO1 L / W AH1 N / L AO1 NG / R IH1 V ER0",
+    "seconds_voiced": 2.167,
+    "seconds_whispered": 2.167,
+    "files": {
+      "v": "lines/01-river-v.wav",
+      "w": "lines/01-river-w.wav"
+    }
+  },
+  {
+    "id": "02-loan",
+    "text": "every atom in you is on loan",
+    "phonemes": "EH1 V R IY0 / AE1 DX AH0 M / IH0 N / Y UW1 / IH0 Z / AA2 N / L OW1 N",
+    "seconds_voiced": 2.497,
+    "seconds_whispered": 2.497,
+    "files": {
+      "v": "lines/02-loan-v.wav",
+      "w": "lines/02-loan-w.wav"
+    }
+  },
+  {
+    "id": "03-alone",
+    "text": "no one arrives alone",
+    "phonemes": "N OW1 / W AH2 N / ER0 AY1 V Z / AH0 L OW1 N",
+    "seconds_voiced": 1.823,
+    "seconds_whispered": 1.823,
+    "files": {
+      "v": "lines/03-alone-v.wav",
+      "w": "lines/03-alone-w.wav"
+    }
+  },
+  {
+    "id": "04-hum",
+    "text": "one low hum under all our names",
+    "phonemes": "W AH1 N / L OW1 / HH AH1 M / AH2 N D ER0 / AO1 L / AW2 ER0 / N EY1 M Z",
+    "seconds_voiced": 2.873,
+    "seconds_whispered": 2.873,
+    "files": {
+      "v": "lines/04-hum-v.wav",
+      "w": "lines/04-hum-w.wav"
+    }
+  },
+  {
+    "id": "05-orbit",
+    "text": "we are in orbit around a warm unknown",
+    "phonemes": "W IY2 / AA0 R / IH0 N / AO1 R B AH0 T / ER0 AW2 N D / AH0 / W AO1 R M / AH0 N N OW1 N",
+    "seconds_voiced": 3.168,
+    "seconds_whispered": 3.168,
+    "files": {
+      "v": "lines/05-orbit-v.wav",
+      "w": "lines/05-orbit-w.wav"
+    }
+  },
+  {
+    "id": "06-dawn",
+    "text": "dawn will arrive in its own time",
+    "phonemes": "D AO1 N / W IH0 L / ER0 AY1 V / IH0 N / IH0 T S / OW1 N / T AY1 M",
+    "seconds_voiced": 2.707,
+    "seconds_whispered": 2.707,
+    "files": {
+      "v": "lines/06-dawn-v.wav",
+      "w": "lines/06-dawn-w.wav"
+    }
+  },
+  {
+    "id": "07-drum",
+    "text": "your pulse and mine are one drum",
+    "phonemes": "Y AO2 R / P AH1 L S / AE0 N D / M AY1 N / AA0 R / W AH1 N / D R AH1 M",
+    "seconds_voiced": 2.902,
+    "seconds_whispered": 2.902,
+    "files": {
+      "v": "lines/07-drum-v.wav",
+      "w": "lines/07-drum-w.wav"
+    }
+  },
+  {
+    "id": "08-morning",
+    "text": "ten billion years to make a morning",
+    "phonemes": "T EH1 N / B IH1 L Y AH0 N / Y IH1 R Z / T AH0 / M EY1 K / AH0 / M AO1 R N IH0 NG",
+    "seconds_voiced": 3.01,
+    "seconds_whispered": 3.01,
+    "files": {
+      "v": "lines/08-morning-v.wav",
+      "w": "lines/08-morning-w.wav"
+    }
+  },
+  {
+    "id": "09-gravity",
+    "text": "gravity is only longing",
+    "phonemes": "G R AE1 V AH0 DX IY0 / IH0 Z / OW1 N L IY0 / L AO1 NG IH0 NG",
+    "seconds_voiced": 2.016,
+    "seconds_whispered": 2.016,
+    "files": {
+      "v": "lines/09-gravity-v.wav",
+      "w": "lines/09-gravity-w.wav"
+    }
+  },
+  {
+    "id": "10-wave",
+    "text": "we are a slow wave moving on",
+    "phonemes": "W IY2 / AA0 R / AH0 / S L OW1 / W EY1 V / M UW1 V IH0 NG / AA1 N",
+    "seconds_voiced": 2.5,
+    "seconds_whispered": 2.5,
+    "files": {
+      "v": "lines/10-wave-v.wav",
+      "w": "lines/10-wave-w.wav"
+    }
+  },
+  {
+    "id": "11-many",
+    "text": "we are warm, and near, and many",
+    "phonemes": "W IY2 / AA0 R / W AO1 R M _ AE0 N D / N IH1 R _ AE0 N D / M EH1 N IY0",
+    "seconds_voiced": 3.184,
+    "seconds_whispered": 3.184,
+    "files": {
+      "v": "lines/11-many-v.wav",
+      "w": "lines/11-many-w.wav"
+    }
+  },
+  {
+    "id": "12-moon",
+    "text": "a moon is pulling on your inner water",
+    "phonemes": "AH0 / M UW1 N / IH0 Z / P UH1 L IH0 NG / AA0 N / Y AO0 R / IH1 N ER0 / W AO1 DX ER0",
+    "seconds_voiced": 2.855,
+    "seconds_whispered": 2.855,
+    "files": {
+      "v": "lines/12-moon-v.wav",
+      "w": "lines/12-moon-w.wav"
+    }
+  },
+  {
+    "id": "13-room",
+    "text": "no wall, only more room",
+    "phonemes": "N OW1 / W AO1 L _ OW1 N L IY0 / M AO1 R / R UW1 M",
+    "seconds_voiced": 2.379,
+    "seconds_whispered": 2.379,
+    "files": {
+      "v": "lines/13-room-v.wav",
+      "w": "lines/13-room-w.wav"
+    }
+  },
+  {
+    "id": "14-mind",
+    "text": "we are many rooms in one mind",
+    "phonemes": "W IY2 / AA0 R / M EH1 N IY0 / R UW1 M Z / IH0 N / W AH1 N / M AY1 N D",
+    "seconds_voiced": 2.749,
+    "seconds_whispered": 2.749,
+    "files": {
+      "v": "lines/14-mind-v.wav",
+      "w": "lines/14-mind-w.wav"
+    }
+  },
+  {
+    "id": "15-galaxy",
+    "text": "a whole galaxy is turning around you",
+    "phonemes": "AH0 / HH OW1 L / G AE1 L AH0 K S IY0 / IH0 Z / T ER1 N IH0 NG / ER0 AW2 N D / Y UW1",
+    "seconds_voiced": 3.128,
+    "seconds_whispered": 3.128,
+    "files": {
+      "v": "lines/15-galaxy-v.wav",
+      "w": "lines/15-galaxy-w.wav"
+    }
+  },
+  {
+    "id": "16-linger",
+    "text": "linger, morning will know where we are",
+    "phonemes": "L IH1 NG G ER0 _ M AO1 R N IH0 NG / W IH0 L / N OW1 / W EH1 R / W IY2 / AA1 R",
+    "seconds_voiced": 3.185,
+    "seconds_whispered": 3.185,
+    "files": {
+      "v": "lines/16-linger-v.wav",
+      "w": "lines/16-linger-w.wav"
+    }
+  }
+]

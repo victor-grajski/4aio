@@ -1,0 +1,486 @@
+{
+ "tracks": [
+  {
+   "name": "Liquid layers",
+   "phrases": 20,
+   "changes": [
+    {
+     "part": "line",
+     "what": "steps[12]",
+     "kind": "pattern",
+     "from": 0,
+     "to": 2,
+     "start": 0,
+     "end": 2,
+     "case": "silent",
+     "why": [],
+     "level_db": -120,
+     "shuffled_phrases": 0
+    },
+    {
+     "part": "perc",
+     "what": "length",
+     "kind": "pattern",
+     "from": 0,
+     "to": 1,
+     "start": 0,
+     "end": 2,
+     "case": "silent",
+     "why": [],
+     "level_db": -120,
+     "shuffled_phrases": 0
+    },
+    {
+     "part": "hats",
+     "what": "density",
+     "kind": "pattern",
+     "from": 1,
+     "to": 2,
+     "start": 8,
+     "end": 10,
+     "case": "fading in",
+     "why": [
+      "0 phrase(s) after its level rise ends"
+     ],
+     "level_db": -31.2,
+     "shuffled_phrases": 2
+    },
+    {
+     "part": "perc",
+     "what": "rotate",
+     "kind": "pattern",
+     "from": 2,
+     "to": 3,
+     "start": 8,
+     "end": 12,
+     "case": "steady",
+     "why": [],
+     "level_db": -26.6,
+     "shuffled_phrases": 4
+    },
+    {
+     "part": "hats",
+     "what": "open",
+     "kind": "pattern",
+     "from": 0,
+     "to": 1,
+     "start": 10,
+     "end": 12,
+     "case": "fading in",
+     "why": [
+      "0 phrase(s) after its last change, itself made while fading in"
+     ],
+     "level_db": -23.9,
+     "shuffled_phrases": 2
+    },
+    {
+     "part": "perc",
+     "what": "hits",
+     "kind": "pattern",
+     "from": 3,
+     "to": 4,
+     "start": 13,
+     "end": 15,
+     "case": "steady",
+     "why": [
+      "in the mixer's fade-out of the track"
+     ],
+     "level_db": -26.1,
+     "shuffled_phrases": 2
+    }
+   ]
+  },
+  {
+   "name": "Sand plate",
+   "phrases": 20,
+   "changes": [
+    {
+     "part": "line",
+     "what": "length",
+     "kind": "pattern",
+     "from": 0,
+     "to": 2,
+     "start": 0,
+     "end": 2,
+     "case": "silent",
+     "why": [],
+     "level_db": -120,
+     "shuffled_phrases": 0
+    },
+    {
+     "part": "line",
+     "what": "length",
+     "kind": "pattern",
+     "from": 2,
+     "to": 3,
+     "start": 2,
+     "end": 4,
+     "case": "silent",
+     "why": [],
+     "level_db": -120,
+     "shuffled_phrases": 0
+    },
+    {
+     "part": "bass",
+     "what": "motion",
+     "kind": "pattern",
+     "from": 1,
+     "to": 4,
+     "start": 4,
+     "end": 6,
+     "case": "fading in",
+     "why": [
+      "in the mixer's fade-in of the track"
+     ],
+     "level_db": -23.4,
+     "shuffled_phrases": 2
+    },
+    {
+     "part": "line",
+     "what": "steps[6]",
+     "kind": "pattern",
+     "from": 0,
+     "to": 2,
+     "start": 4,
+     "end": 6,
+     "case": "silent",
+     "why": [],
+     "level_db": -120,
+     "shuffled_phrases": 0
+    },
+    {
+     "part": "perc",
+     "what": "length",
+     "kind": "pattern",
+     "from": 0,
+     "to": 3,
+     "start": 5,
+     "end": 7,
+     "case": "fading in",
+     "why": [
+      "0 phrase(s) after its fade-in ends",
+      "in the mixer's fade-in of the track"
+     ],
+     "level_db": -25.3,
+     "shuffled_phrases": 2
+    },
+    {
+     "part": "hats",
+     "what": "density",
+     "kind": "pattern",
+     "from": 1,
+     "to": 2,
+     "start": 8,
+     "end": 10,
+     "case": "fading in",
+     "why": [
+      "0 phrase(s) after its level rise ends"
+     ],
+     "level_db": -31.7,
+     "shuffled_phrases": 2
+    },
+    {
+     "part": "perc",
+     "what": "hits",
+     "kind": "pattern",
+     "from": 3,
+     "to": 5,
+     "start": 9,
+     "end": 13,
+     "case": "steady",
+     "why": [],
+     "level_db": -22.7,
+     "shuffled_phrases": 4
+    },
+    {
+     "part": "hats",
+     "what": "open",
+     "kind": "pattern",
+     "from": 0,
+     "to": 1,
+     "start": 11,
+     "end": 13,
+     "case": "fading in",
+     "why": [
+      "1 phrase(s) after its last change, itself made while fading in"
+     ],
+     "level_db": -24.8,
+     "shuffled_phrases": 2
+    },
+    {
+     "part": "perc",
+     "what": "rotate",
+     "kind": "pattern",
+     "from": 2,
+     "to": 3,
+     "start": 14,
+     "end": 16,
+     "case": "steady",
+     "why": [
+      "in the mixer's fade-out of the track"
+     ],
+     "level_db": -22.4,
+     "shuffled_phrases": 2
+    },
+    {
+     "part": "perc",
+     "what": "hits",
+     "kind": "pattern",
+     "from": 5,
+     "to": 3,
+     "start": 16,
+     "end": 20,
+     "case": "steady",
+     "why": [
+      "in the mixer's fade-out of the track"
+     ],
+     "level_db": -22.8,
+     "shuffled_phrases": 4
+    },
+    {
+     "part": "hats",
+     "what": "open",
+     "kind": "pattern",
+     "from": 1,
+     "to": 0,
+     "start": 17,
+     "end": 19,
+     "case": "steady",
+     "why": [
+      "in the mixer's fade-out of the track"
+     ],
+     "level_db": -27.9,
+     "shuffled_phrases": 2
+    }
+   ]
+  },
+  {
+   "name": "Cut glass",
+   "phrases": 20,
+   "changes": [
+    {
+     "part": "line",
+     "what": "steps[12]",
+     "kind": "pattern",
+     "from": 0,
+     "to": 2,
+     "start": 0,
+     "end": 2,
+     "case": "silent",
+     "why": [],
+     "level_db": -120,
+     "shuffled_phrases": 0
+    },
+    {
+     "part": "perc",
+     "what": "timbre",
+     "kind": "sound switched per hit",
+     "from": 2,
+     "to": 3,
+     "start": 0,
+     "end": 2,
+     "case": "silent",
+     "why": [],
+     "level_db": -120,
+     "shuffled_phrases": 0
+    },
+    {
+     "part": "hats",
+     "what": "density",
+     "kind": "pattern",
+     "from": 1,
+     "to": 2,
+     "start": 8,
+     "end": 10,
+     "case": "fading in",
+     "why": [
+      "0 phrase(s) after its level rise ends"
+     ],
+     "level_db": -31.7,
+     "shuffled_phrases": 2
+    },
+    {
+     "part": "perc",
+     "what": "length",
+     "kind": "pattern",
+     "from": 0,
+     "to": 1,
+     "start": 8,
+     "end": 10,
+     "case": "steady",
+     "why": [],
+     "level_db": -27.8,
+     "shuffled_phrases": 2
+    },
+    {
+     "part": "hats",
+     "what": "open",
+     "kind": "pattern",
+     "from": 0,
+     "to": 1,
+     "start": 11,
+     "end": 13,
+     "case": "fading in",
+     "why": [
+      "1 phrase(s) after its last change, itself made while fading in"
+     ],
+     "level_db": -24.8,
+     "shuffled_phrases": 2
+    },
+    {
+     "part": "bass",
+     "what": "motion",
+     "kind": "pattern",
+     "from": 1,
+     "to": 2,
+     "start": 14,
+     "end": 16,
+     "case": "steady",
+     "why": [
+      "in the mixer's fade-out of the track"
+     ],
+     "level_db": -22.3,
+     "shuffled_phrases": 2
+    },
+    {
+     "part": "perc",
+     "what": "hits",
+     "kind": "pattern",
+     "from": 3,
+     "to": 4,
+     "start": 14,
+     "end": 18,
+     "case": "steady",
+     "why": [
+      "in the mixer's fade-out of the track"
+     ],
+     "level_db": -26.6,
+     "shuffled_phrases": 4
+    },
+    {
+     "part": "hats",
+     "what": "open",
+     "kind": "pattern",
+     "from": 1,
+     "to": 0,
+     "start": 16,
+     "end": 20,
+     "case": "steady",
+     "why": [
+      "in the mixer's fade-out of the track"
+     ],
+     "level_db": -25.1,
+     "shuffled_phrases": 4
+    }
+   ]
+  },
+  {
+   "name": "Night window",
+   "phrases": 20,
+   "changes": [
+    {
+     "part": "line",
+     "what": "steps[12]",
+     "kind": "pattern",
+     "from": 0,
+     "to": 3,
+     "start": 0,
+     "end": 2,
+     "case": "silent",
+     "why": [],
+     "level_db": -120,
+     "shuffled_phrases": 0
+    },
+    {
+     "part": "perc",
+     "what": "timbre",
+     "kind": "sound switched per hit",
+     "from": 2,
+     "to": 1,
+     "start": 0,
+     "end": 2,
+     "case": "silent",
+     "why": [],
+     "level_db": -120,
+     "shuffled_phrases": 0
+    },
+    {
+     "part": "perc",
+     "what": "length",
+     "kind": "pattern",
+     "from": 0,
+     "to": 1,
+     "start": 8,
+     "end": 10,
+     "case": "steady",
+     "why": [],
+     "level_db": -24.3,
+     "shuffled_phrases": 2
+    },
+    {
+     "part": "hats",
+     "what": "open",
+     "kind": "pattern",
+     "from": 0,
+     "to": 1,
+     "start": 10,
+     "end": 12,
+     "case": "fading in",
+     "why": [
+      "0 phrase(s) after its level rise ends"
+     ],
+     "level_db": -23,
+     "shuffled_phrases": 2
+    },
+    {
+     "part": "perc",
+     "what": "decay",
+     "kind": "sound switched per hit",
+     "from": 1,
+     "to": 2,
+     "start": 12,
+     "end": 14,
+     "case": "steady",
+     "why": [],
+     "level_db": -21.6,
+     "shuffled_phrases": 2
+    }
+   ]
+  }
+ ],
+ "totals": {
+  "line": {
+   "silent": 6,
+   "fading in": 0,
+   "rising": 0,
+   "steady": 0,
+   "shuffled_phrases": 0
+  },
+  "perc": {
+   "silent": 1,
+   "fading in": 1,
+   "rising": 0,
+   "steady": 8,
+   "shuffled_phrases": 26
+  },
+  "hats": {
+   "silent": 0,
+   "fading in": 7,
+   "rising": 0,
+   "steady": 2,
+   "shuffled_phrases": 20
+  },
+  "bass": {
+   "silent": 0,
+   "fading in": 1,
+   "rising": 0,
+   "steady": 1,
+   "shuffled_phrases": 4
+  }
+ },
+ "fading_in": 9,
+ "rising": 0,
+ "steady": 11,
+ "silent": 7,
+ "shuffled_phrases": 50
+}

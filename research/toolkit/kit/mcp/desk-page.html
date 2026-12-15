@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desk</title>
+<style>
+  :root { color-scheme: light dark; --fg: var(--color-text-primary, #e8e6e1); --dim: var(--color-text-secondary, #9a978f); --bg: var(--color-background-primary, #121214); --panel: var(--color-background-secondary, #1c1c20); --line: var(--color-border-primary, #33333a); --mine: #d9a441; }
+  * { box-sizing: border-box; } body { margin: 0; font: 14px/1.45 var(--font-sans, system-ui, sans-serif); color: var(--fg); background: var(--bg); }
+  #wrap { max-width: 760px; margin: 0 auto; padding: 10px; }
+  canvas { width: 100%; aspect-ratio: 16 / 9; display: block; background: #000; border-radius: 8px; }
+  #bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+  #where { color: var(--dim); margin-left: auto; font-variant-numeric: tabular-nums; }
+  button { font: inherit; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+  button:hover { border-color: var(--dim); } button:disabled { opacity: .4; cursor: default; }
+  button.on { border-color: var(--mine); color: var(--mine); }
+  .part { border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin: 8px 0; background: var(--panel); }
+  .part.mine { border-color: var(--mine); }
+  .head { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; } .head b { font-size: 15px; } .head span { color: var(--dim); flex: 1; min-width: 180px; }
+  .row { display: flex; align-items: center; gap: 6px; margin-top: 6px; flex-wrap: wrap; } .row label { width: 64px; color: var(--dim); }
+  .cell { width: 26px; height: 26px; padding: 0; text-align: center; border-radius: 4px; }
+  .cell.now { background: var(--fg); color: var(--bg); } .cell.aim { border-color: var(--mine); color: var(--mine); } .cell.far { opacity: .35; }
+  .doc { color: var(--dim); font-size: 12px; flex-basis: 100%; margin-left: 70px; }
+  .steps { display: grid; grid-template-columns: repeat(var(--n), 26px); gap: 3px; margin: 6px 0 0 70px; }
+  .steps button { width: 26px; height: 16px; padding: 0; border-radius: 3px; font-size: 0; } .steps button.now { background: var(--fg); } .steps button.aim { border-color: var(--mine); background: var(--mine); }
+  #note { color: var(--dim); min-height: 20px; margin-top: 6px; } #note.bad { color: #e0786c; }
+  select { font: inherit; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 5px; }
+</style></head>
+<body><div id="wrap">
+  <canvas id="pic" width="480" height="270"></canvas>
+  <div id="bar">
+    <button id="sound">Start sound</button>
+    <button id="stay" title="Everyone stays where they are for two phrases">Stay here</button>
+    <button id="on" title="Close this phrase and go to the next">Move on</button>
+    <button id="full" hidden>Full screen</button>
+    <span id="where">connecting</span>
+  </div>
+  <div id="parts"></div>
+  <div id="note"></div>
+</div>
+<script>
+/*SCRIPTS*/
+</script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); }, inst = DESK_INSTRUMENT, spec = inst.spec, over = spec.overChoices[0];
+  var desk = SWDesk.create({
+    instrument: inst, clock: function () { return performance.now() / 1000; },
+    post: function (m) { window.parent.postMessage(m, '*'); },
+    every: function (fn, ms) { return setInterval(fn, ms); }, cancel: function (t) { clearInterval(t); },
+    rate: typeof DESK_RATE === 'number' ? DESK_RATE : 1,      // only a test changes this: how fast its pretend sound clock runs
+    onChange: draw
+  });
+  if (typeof DESK_RATE === 'number') window.__desk = desk;       // lets a test read the desk's own numbers
+  window.addEventListener('message', function (ev) { if (ev.source === window.parent) desk.receive(ev.data); });
+  function say(t, bad) { $('note').textContent = t || ''; $('note').className = bad ? 'bad' : ''; }
+  function run(p) { p.then(function () { say(''); }, function (e) { say(e.message, true); }); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  // sound: buffers queued on the page's own audio clock
+  $('sound').onclick = function () {
+    if (desk.d.sound || !desk.d.score) return;
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) { say('This page cannot make sound here.', true); return; }
+    var ac = new AC(); ac.resume();
+    desk.startSound({ sampleRate: ac.sampleRate, now: function () { return ac.currentTime; }, play: function (L, R, when) {
+      var b = ac.createBuffer(2, L.length, ac.sampleRate); b.getChannelData(0).set(L); b.getChannelData(1).set(R);
+      var s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; s.connect(g); g.connect(ac.destination); s.start(when);
+      return { stop: function (at, fade) { at = Math.max(at, ac.currentTime); g.gain.setValueAtTime(1, at); g.gain.linearRampToValueAtTime(0, at + fade); s.stop(at + fade + 0.02); } };
+    } });
+    $('sound').textContent = 'Sound is on'; $('sound').className = 'on';
+  };
+  $('stay').onclick = function () { run(desk.linger(2)); };
+  $('on').onclick = function () { run(desk.skip()); };
+  $('full').onclick = function () { run(desk.fullscreen()); };
+
+  // the parts, and the hands on them
+  var built = false, rows = {};
+  function build() {
+    built = true; var box = $('parts');
+    Object.keys(spec.parts).forEach(function (part) {
+      var def = spec.parts[part], card = el('div', 'part'), head = el('div', 'head'), who = el('button'), body = el('div');
+      head.appendChild(el('b', null, part)); head.appendChild(el('span', null, def.hears)); head.appendChild(who); card.appendChild(head); card.appendChild(body); box.appendChild(card);
+      var r = rows[part] = { card: card, who: who, body: body, cells: {}, steps: [] };
+      who.onclick = function () {
+        if (desk.d.snap.hands[part]) { var why = r.why ? r.why.value : ''; run(desk.release(part, why || undefined)); } else run(desk.take(part));
+      };
+      r.why = el('select'); [['', 'no reason'], ['like', 'I liked it and wanted to play'], ['change', 'I wanted it different']].forEach(function (o) { var op = el('option', null, o[1]); op.value = o[0]; r.why.appendChild(op); });
+      r.why.title = 'Said when you give the part back. Optional.'; head.appendChild(r.why);
+      Object.keys(def.params).forEach(function (name) {
+        var p = def.params[name], row = el('div', 'row'); row.appendChild(el('label', null, name)); r.cells[name] = [];
+        for (var v = p.min; v <= p.max; v++) (function (v) {
+          var c = el('button', 'cell', String(v)); c.onclick = function () { var cur = desk.d.snap.state[part][name]; if (v !== cur) run(desk.move(part, { op: 'nudge', param: name, by: v - cur, over: over })); };
+          r.cells[name].push(c); row.appendChild(c);
+        })(v);
+        row.appendChild(el('div', 'doc', p.doc)); body.appendChild(row);
+      });
+      if (def.steps) {
+        var row = el('div', 'row'); row.appendChild(el('label', null, 'steps')); row.appendChild(el('div', 'doc', def.steps.doc)); body.appendChild(row);
+        var grid = el('div', 'steps'); grid.style.setProperty('--n', def.steps.count); body.appendChild(grid);
+        for (var v = def.steps.max; v >= def.steps.min; v--) for (var i = 0; i < def.steps.count; i++) (function (i, v) {
+          var c = el('button'); c.title = 'step ' + i + ' to ' + v; c.onclick = function () { var cur = desk.d.snap.state[part].steps[i]; if (v !== cur) run(desk.move(part, { op: 'step', index: i, by: v - cur, over: over })); };
+          r.steps.push({ i: i, v: v, c: c }); grid.appendChild(c);
+        })(i, v);
+      }
+    });
+    var ov = el('select'); spec.overChoices.forEach(function (o) { var op = el('option', null, 'changes arrive over ' + o + (o === 1 ? ' phrase' : ' phrases')); op.value = o; ov.appendChild(op); });
+    ov.onchange = function () { over = +ov.value; }; $('bar').insertBefore(ov, $('where'));
+    desk.sized(document.documentElement.scrollWidth, document.documentElement.scrollHeight);
+  }
+  function draw(d) {
+    if (!d.snap) { $('where').textContent = d.error || 'connecting'; return; }
+    if (!built) build();
+    var s = d.snap, ctx = d.host.hostContext || {};
+    $('full').hidden = !(ctx.availableDisplayModes && ctx.availableDisplayModes.indexOf('fullscreen') >= 0);
+    $('where').textContent = s.done ? 'the piece is over' : 'deciding phrase ' + (s.deciding_phrase + 1) + ' of ' + s.phrases_total + (s.lingering_until ? ', everyone staying' : '');
+    if (d.error) say(d.error, true);
+    Object.keys(rows).forEach(function (part) {
+      var r = rows[part], mine = !!s.hands[part], st = s.state[part], def = spec.parts[part], asked = d.asked[part] && d.asked[part].phrase === s.deciding_phrase ? d.asked[part].move : null;
+      var free = s.free.indexOf(part) >= 0 && !asked;
+      r.card.className = 'part' + (mine ? ' mine' : ''); r.who.textContent = mine ? 'Give back' : 'Take over'; r.who.className = mine ? 'on' : ''; r.who.disabled = s.done; r.why.hidden = !mine;
+      Object.keys(r.cells).forEach(function (name) { r.cells[name].forEach(function (c, k) {
+        var v = def.params[name].min + k, far = Math.abs(v - st[name]) > spec.maxBy;
+        c.className = 'cell' + (v === st[name] ? ' now' : asked && asked.param === name && st[name] + asked.by === v ? ' aim' : far ? ' far' : ''); c.disabled = !mine || !free || far || v === st[name];
+      }); });
+      r.steps.forEach(function (x) { var cur = st.steps[x.i]; x.c.className = x.v === cur ? 'now' : asked && asked.op === 'step' && asked.index === x.i && cur + asked.by === x.v ? 'aim' : ''; x.c.disabled = !mine || !free || Math.abs(x.v - cur) > spec.maxBy; });
+    });
+  }
+  // the picture: the instrument's own painter, asked for the second the listener is in
+  var cv = $('pic'), g = cv.getContext('2d'), img = g.createImageData(cv.width, cv.height), painter = null, lastN = -1;
+  function frame() {
+    requestAnimationFrame(frame);
+    var d = desk.d; if (!d.score || !inst.Painter) return;
+    if (!painter || d.score.events.length !== lastN) { var data = inst.Painter.dataFrom(d.score, null); if (painter) painter.d = data; else painter = new inst.Painter(cv.width, cv.height, data); lastN = d.score.events.length; }
+    painter.draw(img.data, desk.pieceTime().time, 1); g.putImageData(img, 0, 0);
+  }
+  desk.start().then(function () { requestAnimationFrame(frame); }, function (e) { $('where').textContent = 'no host answered: ' + e.message; });
+})();
+</script>
+</body></html>

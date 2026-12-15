@@ -1,0 +1,53 @@
+{
+ "name": "Cut glass",
+ "line": "A dark wall of hard-edged glass facets, each plane a small window that bends one slow field of coloured light its own way, with bright seams along the cracks, glints at the corners and frost inside the planes.",
+ "sound": "Colder, drier and harder-edged than its neighbours: keep the low end tight and close rather than roomy, let the hats and the perc be the glassy high detail, hold the pad's voices near each other so each chord reads as one clear colour, and make changes as clean slow turns of a single setting rather than washes.",
+ "sees": {
+  "kick": "You are the cuts in the glass: on and level light the thin seams between the facets, tilt the planes further apart from each other and make the light turn faster behind the wall (off, the wall goes flatter, dimmer and slower); weight makes the facets larger; tone turns the seams from the colour of the pad's light towards white; drive sharpens the seams and deepens the contrast between bright and dark planes.",
+  "bass": "You sink facets into dark tinted wells: level darkens them further, depth sinks more of the wall, motion breaks the dark into more and smaller patches, drift makes the patches wander, tail gives them a soft border of half-sunk planes, grit scatters single facets in and out along the border, and note changes the tint of the deep panes (blue, wine, sea green, violet).",
+  "hats": "You are the small glints at the corners where three facets meet: level makes them brighter, density lights more corners, open lets each glint run out along the seams, tone turns them from warm white to icy white, and shuffle makes them twinkle more deeply and unevenly.",
+  "perc": "You cut a lattice of small studs into some facets, which split the light behind them into a grid: level makes the lattice stronger, hits cuts more facets, rotate moves the cut to other facets, length makes the lattice finer, decay makes the cut lines wider and softer, and timbre chooses which of the pad's lights the lattice catches (first lamp, second lamp, pale highlight, accent, or plain white).",
+  "line": "You are a thin warm beam lying across the wall, broken and shifted at every seam because each facet bends it differently: level makes it brighter, its height on the wall slowly follows your pitch, cutoff takes it from deep orange to pale gold, reso puts a thin hot core inside it, decay makes it wider, length tilts it more steeply, and delay adds fainter parallel beams beside it.",
+  "pad": "You are the light behind the glass: voicing changes the whole set of colours (bottle green, steel blue and amber; sapphire, rose and gold; amethyst, sea green and citrine; garnet, dark amber and acid green; copper, cobalt and pearl), melting from one to the next over your glide; level makes the colours fuller and tints the unlit planes; bright raises the lamps; motion makes the light sway inside each plane and turn faster.",
+  "space": "You change how the glass holds light: reverb puts a soft halo around the seams, the glints and the beam; delay draws a second faint line inside each seam and moves the beam's echoes further apart; filter below the middle lays a dim grey veil over the wall and above the middle bleaches it pale and cold; duck makes the whole wall breathe with the slow swell of the mix; noise adds grain.",
+  "texture": "You are the frost on the planes: kind melts between six frosts (air mists whole planes over and clears them, dust is twinkling pits, metal is fine parallel scratches with their own direction in each facet, tide is a pale band of planes crossing the wall, choir is a soft light in the middle of each plane, swell is rime growing in from the seams); level makes it stronger, tone warms and whitens it, motion makes it creep and twinkle faster, depth lets the rime reach further in and thins and softens the dust."
+ },
+ "dialect": {
+  "bpm": 132,
+  "root": 0,
+  "delaySteps": 5,
+  "hatMetal": 1.18,
+  "padDetune": 0.7,
+  "rumble": 0.88
+ },
+ "dialectWhy": "Higher hat metal and tighter pad voices give a glassy, clear-edged top, a smaller room behind the kick keeps the low end dry and hard like the seams, and a five-step echo sets the line's repeats at an angle to the bar, as the beam is bent at an angle in each facet.",
+ "phrases": 20,
+ "mix": {
+  "slot": 3,
+  "of": 4,
+  "note": "This track is the third of four in a mix. Your phrases 0 to 5 are heard under the previous track: a mixer fades your top end in slowly and hands you the low end (below 200 Hz) during your phrase 3, so kick and bass should be up by phrase 2 and the rest can come in behind them. From phrase 6 to 13 the track is heard alone: that is where its own idea has to be clear. From phrase 14 the next track is blended in over you the same way; do not empty the track yourself, stay full through phrase 16 and keep kick and bass on to the end. SECOND PASS: the other six parts are a recording of the first pass. Texture in this track: kinds 1 dust, 2 metal; it starts at kind 1. Line may start to fade in from phrase 6.",
+  "rulesNote": "Texture in this track: kinds 1 dust, 2 metal; it starts at kind 1. Line may start to fade in from phrase 6.",
+  "note01": "This track is the third of four in a mix. Your phrases 0 to 5 are heard under the previous track: a mixer fades your top end in slowly and hands you the low end (below 200 Hz) during your phrase 3, so kick and bass should be up by phrase 2 and the rest can come in behind them. From phrase 6 to 13 the track is heard alone: that is where its own idea has to be clear. From phrase 14 the next track is blended in over you the same way; do not empty the track yourself, stay full through phrase 16 and keep kick and bass on to the end."
+ },
+ "replay": {
+  "score": "/home/user/swarm4/runs/c/score-mix01.json",
+  "live": [
+   "texture",
+   "line"
+  ]
+ },
+ "rules": {
+  "texture": {
+   "kinds": [
+    1,
+    2
+   ],
+   "onFrom": 6,
+   "onTo": 8,
+   "maxLevel": 5
+  },
+  "line": {
+   "onFrom": 6
+  }
+ }
+}

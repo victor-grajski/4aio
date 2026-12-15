@@ -1,0 +1,502 @@
+{
+ "checks": [
+  {
+   "name": "eased changes: hard edges in the spectrum",
+   "value": 13,
+   "limit": "<= 2",
+   "basis": "verdict",
+   "ok": false,
+   "note": "at 15 s, 31 s, 44 s, 73 s, 87 s, 174 s, 189 s, 233 s, 234 s, 247 s, 249 s, 276 s, 278 s"
+  },
+  {
+   "name": "lead: level of the plucked voice against the mix (dB, about +-2)",
+   "value": -15.1,
+   "limit": "<= -17",
+   "basis": "verdict",
+   "ok": false,
+   "note": ""
+  },
+  {
+   "name": "low end: mono below 150 Hz (1 = fully mono)",
+   "value": 0.997,
+   "limit": ">= 0.95",
+   "basis": "sources",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "low end: bar-to-bar wobble of the sub level (dB)",
+   "value": 0.74,
+   "limit": "<= 0.5",
+   "basis": "verdict",
+   "ok": false,
+   "note": "weak: he did not fault either low end"
+  },
+  {
+   "name": "low end: strongest sub frequency (Hz)",
+   "value": 48.4,
+   "limit": "",
+   "basis": "none",
+   "ok": null,
+   "note": "should sit on the key note"
+  },
+  {
+   "name": "low end: how far the sub falls inside one beat (dB)",
+   "value": 12.0,
+   "limit": "",
+   "basis": "none",
+   "ok": null,
+   "note": ""
+  },
+  {
+   "name": "low end: sub minus low-mid (dB)",
+   "value": 8.5,
+   "limit": "",
+   "basis": "none",
+   "ok": null,
+   "note": ""
+  },
+  {
+   "name": "tempo (BPM)",
+   "value": 132.05,
+   "limit": "120..140",
+   "basis": "sources",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "a loop that runs against the bar (repeat length in sixteenths)",
+   "value": "12",
+   "limit": "",
+   "basis": "sources",
+   "ok": null,
+   "note": "strength 0.69 against 0.64 at 16"
+  },
+  {
+   "name": "sameness: change one bar apart (dB)",
+   "value": 0.57,
+   "limit": "",
+   "basis": "none",
+   "ok": null,
+   "note": ""
+  },
+  {
+   "name": "novelty: change 32 bars apart (dB)",
+   "value": 5.15,
+   "limit": "",
+   "basis": "none",
+   "ok": null,
+   "note": "needs reference tracks to set a band"
+  },
+  {
+   "name": "share of movement in 11 to 50 s cycles",
+   "value": 0.09,
+   "limit": "",
+   "basis": "sources",
+   "ok": null,
+   "note": "one thesis puts most slow modulation here"
+  },
+  {
+   "name": "mid band 350 Hz..1.4 kHz share of the mix (dB)",
+   "value": -15.5,
+   "limit": "",
+   "basis": "none",
+   "ok": null,
+   "note": ""
+  },
+  {
+   "name": "score: share of turns that change something",
+   "value": 0.56,
+   "limit": "<= 0.35",
+   "basis": "verdict",
+   "ok": false,
+   "note": "78 moves in 140 turns"
+  },
+  {
+   "name": "score: shortest glide (phrases; 0 = at once)",
+   "value": 0,
+   "limit": ">= 2",
+   "basis": "verdict",
+   "ok": false,
+   "note": ""
+  },
+  {
+   "name": "score: times the lead changes its notes or loop length",
+   "value": 3,
+   "limit": "",
+   "basis": "none",
+   "ok": null,
+   "note": "at phrases 8, 12, 16"
+  },
+  {
+   "name": "score: lead against the mix, by the engine's own meters (dB)",
+   "value": -15.1,
+   "limit": "<= -17",
+   "basis": "verdict",
+   "ok": false,
+   "note": ""
+  }
+ ],
+ "listen": {
+  "name": "audio/p01.wav",
+  "seconds": 299.9,
+  "bpm": 132.05,
+  "grid_offset_ms": 17.5,
+  "bars": 165,
+  "body_bars": 152,
+  "change_by_lag_db": {
+   "1": 3.6,
+   "2": 3.26,
+   "3": 2.24,
+   "4": 3.69,
+   "8": 4.21,
+   "16": 5.19,
+   "32": 7.07,
+   "64": 9.64
+  },
+  "drift_ratio_32_over_1": 1.96,
+  "hard_edges": {
+   "median_bar_change_db": 0.57,
+   "threshold_db": 1.72,
+   "count": 13,
+   "per_100_bars": 8.2,
+   "largest_db": 11.31,
+   "list": [
+    {
+     "bar": 8,
+     "time_s": 14.6,
+     "change_db": 2.15,
+     "on_8_bar_line": true,
+     "mostly_in": "sub <110"
+    },
+    {
+     "bar": 17,
+     "time_s": 30.9,
+     "change_db": 2.09,
+     "on_8_bar_line": false,
+     "mostly_in": "low 110-350"
+    },
+    {
+     "bar": 24,
+     "time_s": 43.6,
+     "change_db": 3.18,
+     "on_8_bar_line": true,
+     "mostly_in": "mid 350-1.4k"
+    },
+    {
+     "bar": 40,
+     "time_s": 72.7,
+     "change_db": 1.87,
+     "on_8_bar_line": true,
+     "mostly_in": "high 1.4-5k"
+    },
+    {
+     "bar": 48,
+     "time_s": 87.3,
+     "change_db": 2.41,
+     "on_8_bar_line": true,
+     "mostly_in": "air >5k"
+    },
+    {
+     "bar": 96,
+     "time_s": 174.5,
+     "change_db": 2.61,
+     "on_8_bar_line": true,
+     "mostly_in": "sub <110"
+    },
+    {
+     "bar": 104,
+     "time_s": 189.0,
+     "change_db": 3.99,
+     "on_8_bar_line": true,
+     "mostly_in": "high 1.4-5k"
+    },
+    {
+     "bar": 128,
+     "time_s": 232.7,
+     "change_db": 2.88,
+     "on_8_bar_line": true,
+     "mostly_in": "air >5k"
+    },
+    {
+     "bar": 129,
+     "time_s": 234.5,
+     "change_db": 2.12,
+     "on_8_bar_line": false,
+     "mostly_in": "air >5k"
+    },
+    {
+     "bar": 136,
+     "time_s": 247.2,
+     "change_db": 3.93,
+     "on_8_bar_line": true,
+     "mostly_in": "high 1.4-5k"
+    },
+    {
+     "bar": 137,
+     "time_s": 249.0,
+     "change_db": 1.77,
+     "on_8_bar_line": false,
+     "mostly_in": "high 1.4-5k"
+    },
+    {
+     "bar": 152,
+     "time_s": 276.3,
+     "change_db": 11.31,
+     "on_8_bar_line": true,
+     "mostly_in": "sub <110"
+    },
+    {
+     "bar": 153,
+     "time_s": 278.1,
+     "change_db": 2.25,
+     "on_8_bar_line": false,
+     "mostly_in": "mid 350-1.4k"
+    }
+   ]
+  },
+  "level_drift_by_lag_db": {
+   "1": 0.57,
+   "2": 0.65,
+   "4": 1.07,
+   "8": 2.27,
+   "16": 3.43,
+   "32": 5.15,
+   "64": 7.95
+  },
+  "movement_share": {
+   "faster_than_11s": 0.02,
+   "between_11_and_50s": 0.09,
+   "slower_than_50s": 0.88
+  },
+  "bar_to_bar_change_db": {
+   "median": 3.6,
+   "p95": 4.33,
+   "max": 6.36,
+   "surprise_ratio_max_over_median": 1.8,
+   "share_of_near_identical_bar_pairs": 0.0
+  },
+  "biggest_jumps": [
+   {
+    "bar": 72,
+    "time_s": 130.9,
+    "change_db": 4.83,
+    "x_median": 1.3,
+    "mostly_in": "mid 350-1.4k"
+   },
+   {
+    "bar": 96,
+    "time_s": 174.5,
+    "change_db": 5.75,
+    "x_median": 1.6,
+    "mostly_in": "mid 350-1.4k"
+   },
+   {
+    "bar": 104,
+    "time_s": 189.0,
+    "change_db": 6.36,
+    "x_median": 1.8,
+    "mostly_in": "high 1.4-5k"
+   },
+   {
+    "bar": 112,
+    "time_s": 203.6,
+    "change_db": 4.32,
+    "x_median": 1.2,
+    "mostly_in": "high 1.4-5k"
+   },
+   {
+    "bar": 120,
+    "time_s": 218.1,
+    "change_db": 4.59,
+    "x_median": 1.3,
+    "mostly_in": "high 1.4-5k"
+   },
+   {
+    "bar": 122,
+    "time_s": 221.8,
+    "change_db": 4.28,
+    "x_median": 1.2,
+    "mostly_in": "high 1.4-5k"
+   },
+   {
+    "bar": 125,
+    "time_s": 227.2,
+    "change_db": 4.34,
+    "x_median": 1.2,
+    "mostly_in": "high 1.4-5k"
+   },
+   {
+    "bar": 126,
+    "time_s": 229.0,
+    "change_db": 4.29,
+    "x_median": 1.2,
+    "mostly_in": "high 1.4-5k"
+   },
+   {
+    "bar": 127,
+    "time_s": 230.8,
+    "change_db": 4.31,
+    "x_median": 1.2,
+    "mostly_in": "high 1.4-5k"
+   },
+   {
+    "bar": 128,
+    "time_s": 232.7,
+    "change_db": 5.77,
+    "x_median": 1.6,
+    "mostly_in": "air >5k"
+   },
+   {
+    "bar": 129,
+    "time_s": 234.5,
+    "change_db": 5.33,
+    "x_median": 1.5,
+    "mostly_in": "air >5k"
+   },
+   {
+    "bar": 136,
+    "time_s": 247.2,
+    "change_db": 6.02,
+    "x_median": 1.7,
+    "mostly_in": "high 1.4-5k"
+   }
+  ],
+  "low_end": {
+   "beat_shape_db": [
+    -7.1,
+    -2.6,
+    -0.7,
+    -1.3,
+    -3.5,
+    -5.4,
+    -7.6,
+    -8.9,
+    -9.2,
+    -10.2,
+    -11.9,
+    -10.8
+   ],
+   "sub_trough_db": 12.0,
+   "sub_duty_within_6db": 0.44,
+   "offbeat_vs_hit_db": -7.4,
+   "strongest_sub_hz": 48.4,
+   "mono_correlation_below_150": 0.997,
+   "band_share_db": {
+    "sub <110": -0.8,
+    "low 110-350": -9.2,
+    "mid 350-1.4k": -15.5,
+    "high 1.4-5k": -23.0,
+    "air >5k": -20.7
+   },
+   "sub_minus_lowmid_db": 8.5,
+   "sub_level_wobble_db": 0.74,
+   "sub_level_range_db": 5.9
+  },
+  "pitched_voice": {
+   "distinct_notes_per_bar_median": 7.0,
+   "distinct_notes_per_bar_p90": 8.0,
+   "note_moves_per_bar_median": 12.0,
+   "span_semitones_median": 22.0,
+   "prominence_db_median": 35.0,
+   "share_of_steps_with_a_clear_pitch": 0.98,
+   "peak_share_of_mid_db_median": -5.8,
+   "steps_that_differ_from_previous_bar_median": 11.0,
+   "biggest_mid_band_switches": [
+    {
+     "bar": 72,
+     "time_s": 130.9,
+     "x_median": 1.4
+    },
+    {
+     "bar": 104,
+     "time_s": 189.0,
+     "x_median": 1.5
+    },
+    {
+     "bar": 122,
+     "time_s": 221.8,
+     "x_median": 1.4
+    },
+    {
+     "bar": 125,
+     "time_s": 227.2,
+     "x_median": 1.4
+    },
+    {
+     "bar": 126,
+     "time_s": 229.0,
+     "x_median": 1.4
+    },
+    {
+     "bar": 127,
+     "time_s": 230.8,
+     "x_median": 1.4
+    },
+    {
+     "bar": 129,
+     "time_s": 234.5,
+     "x_median": 1.4
+    },
+    {
+     "bar": 136,
+     "time_s": 247.2,
+     "x_median": 2.0
+    }
+   ],
+   "mid_band_surprise_ratio": 2.0
+  },
+  "entries_and_exits": {
+   "sub <110": {
+    "largest_bar_step_db": 18.01,
+    "p95_bar_step_db": 0.99,
+    "largest_4bar_step_db": 18.62,
+    "bars_for_fastest_6db_move": 1
+   },
+   "low 110-350": {
+    "largest_bar_step_db": 21.67,
+    "p95_bar_step_db": 0.7,
+    "largest_4bar_step_db": 26.66,
+    "bars_for_fastest_6db_move": 1
+   },
+   "mid 350-1.4k": {
+    "largest_bar_step_db": 10.72,
+    "p95_bar_step_db": 1.0,
+    "largest_4bar_step_db": 18.75,
+    "bars_for_fastest_6db_move": 1
+   },
+   "high 1.4-5k": {
+    "largest_bar_step_db": 18.36,
+    "p95_bar_step_db": 1.33,
+    "largest_4bar_step_db": 18.65,
+    "bars_for_fastest_6db_move": 1
+   },
+   "air >5k": {
+    "largest_bar_step_db": 8.22,
+    "p95_bar_step_db": 1.42,
+    "largest_4bar_step_db": 15.01,
+    "bars_for_fastest_6db_move": 1
+   },
+   "whole mix": {
+    "largest_bar_step_db": 20.25,
+    "p95_bar_step_db": 0.8,
+    "largest_4bar_step_db": 25.97,
+    "bars_for_fastest_6db_move": 1
+   }
+  },
+  "step_repeat_strength": {
+   "2": -0.22,
+   "3": 0.05,
+   "4": 0.44,
+   "5": -0.15,
+   "6": -0.04,
+   "7": -0.19,
+   "8": 0.54,
+   "9": -0.05,
+   "10": -0.15,
+   "12": 0.69,
+   "14": -0.21,
+   "16": 0.64
+  }
+ }
+}

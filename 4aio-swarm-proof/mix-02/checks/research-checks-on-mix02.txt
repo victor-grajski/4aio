@@ -1,0 +1,42 @@
+== Liquid layers (20 phrases)
+  PASS  moving noise sweep sounding: 0% of phrases (limit 25%), any noise band 0%
+  PASS  sweep cycles (rise and fall, or riser): 0 (limit 4)
+  INFO  opens on a noise band: False
+  PASS  texture against the mix: -31.3 dB (limit -18.0), loudest phrase -24.3
+  PASS  texture against the lead: -11.4 dB (limit +0.0); lead against the mix -18.8
+  PASS  lead pattern changes while it can be heard: 0 (limit 0), pattern mixed for 0 phrases
+        steps[12] 0 -> 2 over phrases 0 to 2 (silent)
+== Sand plate (20 phrases)
+  PASS  moving noise sweep sounding: 0% of phrases (limit 25%), any noise band 0%
+  PASS  sweep cycles (rise and fall, or riser): 0 (limit 4)
+  INFO  opens on a noise band: False
+  PASS  texture against the mix: -27.4 dB (limit -18.0), loudest phrase -16.6
+  PASS  texture against the lead: -12.1 dB (limit +0.0); lead against the mix -15.2
+  PASS  lead pattern changes while it can be heard: 0 (limit 0), pattern mixed for 0 phrases
+        length    0 -> 2 over phrases 0 to 2 (silent)
+        length    2 -> 3 over phrases 2 to 4 (silent)
+        steps[6]  0 -> 2 over phrases 4 to 6 (silent)
+== Cut glass (20 phrases)
+  PASS  moving noise sweep sounding: 0% of phrases (limit 25%), any noise band 0%
+  PASS  sweep cycles (rise and fall, or riser): 0 (limit 4)
+  INFO  opens on a noise band: False
+  PASS  texture against the mix: -31.0 dB (limit -18.0), loudest phrase -29.4
+  PASS  texture against the lead: -12.4 dB (limit +0.0); lead against the mix -17.3
+  PASS  lead pattern changes while it can be heard: 0 (limit 0), pattern mixed for 0 phrases
+        steps[12] 0 -> 2 over phrases 0 to 2 (silent)
+== Night window (20 phrases)
+  PASS  moving noise sweep sounding: 0% of phrases (limit 25%), any noise band 0%
+  PASS  sweep cycles (rise and fall, or riser): 0 (limit 4)
+  INFO  opens on a noise band: False
+  PASS  texture against the mix: -27.4 dB (limit -18.0), loudest phrase -26.0
+  PASS  texture against the lead: -9.6 dB (limit +0.0); lead against the mix -18.0
+  PASS  lead pattern changes while it can be heard: 0 (limit 0), pattern mixed for 0 phrases
+        steps[12] 0 -> 3 over phrases 0 to 2 (silent)
+== the mix (62 phrases)
+  PASS  moving noise sweep sounding: 0% of the mix (limit 25%); any noise band 0%
+  PASS  sweep cycles in the mix: 0 (limit 4)
+  PASS  blends where the incoming track opens on a noise band: 0 of 3 (limit 0)
+  PASS  lead pattern changes while heard, all tracks: 0
+        blend into track 2: two different lead patterns at once True, outgoing lead still changing 0
+        blend into track 3: two different lead patterns at once True, outgoing lead still changing 0
+        blend into track 4: two different lead patterns at once True, outgoing lead still changing 0

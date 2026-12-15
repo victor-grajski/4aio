@@ -1,0 +1,423 @@
+{
+ "limits": {
+  "sweep_share_max": 0.25,
+  "sweep_cycles_max": 4,
+  "opens_on_noise_max": 0,
+  "texture_vs_lead_max_db": 0.0,
+  "texture_vs_mix_max_db": -18.0,
+  "lead_changes_heard_max": 0
+ },
+ "tracks": [
+  {
+   "phrases": 20,
+   "noise_band_phrases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "moving_sweep_phrases": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "sweep_cycles": 10,
+   "opens_on_noise_band": true,
+   "texture_vs_mix_db": -16.1,
+   "texture_vs_mix_loudest_db": -12.0,
+   "lead_vs_mix_db": -18.5,
+   "texture_vs_lead_db": 0.6,
+   "lead_fades_in": [
+    2,
+    6
+   ],
+   "lead_pattern_changes": [
+    {
+     "what": "steps[6]",
+     "from_phrase": 10,
+     "to_phrase": 12,
+     "before": 0,
+     "after": 2,
+     "when": "heard"
+    }
+   ],
+   "lead_changes_heard": 1,
+   "lead_mixed_pattern_phrases": 2,
+   "lead_loop_at_end": {
+    "length": 0,
+    "steps": [
+     0,
+     -1,
+     -1,
+     0,
+     -1,
+     -1,
+     2,
+     -1,
+     -1,
+     0,
+     -1,
+     -1,
+     0,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "lead_loop_at_start": {
+    "length": 0,
+    "steps": [
+     0,
+     -1,
+     -1,
+     0,
+     -1,
+     -1,
+     0,
+     -1,
+     -1,
+     0,
+     -1,
+     -1,
+     0,
+     -1,
+     -1,
+     -1
+    ]
+   }
+  },
+  {
+   "phrases": 20,
+   "noise_band_phrases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "moving_sweep_phrases": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "sweep_cycles": 17,
+   "opens_on_noise_band": true,
+   "texture_vs_mix_db": -14.9,
+   "texture_vs_mix_loudest_db": -5.9,
+   "lead_vs_mix_db": -16.3,
+   "texture_vs_lead_db": 1.2,
+   "lead_fades_in": [
+    2,
+    6
+   ],
+   "lead_pattern_changes": [
+    {
+     "what": "length",
+     "from_phrase": 0,
+     "to_phrase": 2,
+     "before": 0,
+     "after": 3,
+     "when": "silent"
+    },
+    {
+     "what": "length",
+     "from_phrase": 13,
+     "to_phrase": 15,
+     "before": 3,
+     "after": 6,
+     "when": "heard"
+    }
+   ],
+   "lead_changes_heard": 1,
+   "lead_mixed_pattern_phrases": 2,
+   "lead_loop_at_end": {
+    "length": 6,
+    "steps": [
+     0,
+     -1,
+     -1,
+     0,
+     -1,
+     -1,
+     0,
+     -1,
+     -1,
+     0,
+     -1,
+     -1,
+     0,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "lead_loop_at_start": {
+    "length": 3,
+    "steps": [
+     0,
+     -1,
+     -1,
+     0,
+     -1,
+     -1,
+     0,
+     -1,
+     -1,
+     0,
+     -1,
+     -1,
+     0,
+     -1,
+     -1,
+     -1
+    ]
+   }
+  },
+  {
+   "phrases": 20,
+   "noise_band_phrases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "moving_sweep_phrases": [],
+   "sweep_cycles": 0,
+   "opens_on_noise_band": true,
+   "texture_vs_mix_db": -15.5,
+   "texture_vs_mix_loudest_db": -9.6,
+   "lead_vs_mix_db": -17.6,
+   "texture_vs_lead_db": 3.2,
+   "lead_fades_in": [
+    3,
+    5
+   ],
+   "lead_pattern_changes": [
+    {
+     "what": "steps[12]",
+     "from_phrase": 1,
+     "to_phrase": 3,
+     "before": 0,
+     "after": 1,
+     "when": "silent"
+    }
+   ],
+   "lead_changes_heard": 0,
+   "lead_mixed_pattern_phrases": 0,
+   "lead_loop_at_end": {
+    "length": 0,
+    "steps": [
+     0,
+     -1,
+     -1,
+     0,
+     -1,
+     -1,
+     0,
+     -1,
+     -1,
+     0,
+     -1,
+     -1,
+     1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "lead_loop_at_start": {
+    "length": 0,
+    "steps": [
+     0,
+     -1,
+     -1,
+     0,
+     -1,
+     -1,
+     0,
+     -1,
+     -1,
+     0,
+     -1,
+     -1,
+     1,
+     -1,
+     -1,
+     -1
+    ]
+   }
+  },
+  {
+   "phrases": 20,
+   "noise_band_phrases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "moving_sweep_phrases": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "sweep_cycles": 9,
+   "opens_on_noise_band": true,
+   "texture_vs_mix_db": -12.5,
+   "texture_vs_mix_loudest_db": -10.4,
+   "lead_vs_mix_db": -18.5,
+   "texture_vs_lead_db": 5.7,
+   "lead_fades_in": [
+    2,
+    6
+   ],
+   "lead_pattern_changes": [
+    {
+     "what": "length",
+     "from_phrase": 10,
+     "to_phrase": 12,
+     "before": 0,
+     "after": 3,
+     "when": "heard"
+    },
+    {
+     "what": "steps[6]",
+     "from_phrase": 12,
+     "to_phrase": 14,
+     "before": 0,
+     "after": 2,
+     "when": "heard"
+    }
+   ],
+   "lead_changes_heard": 2,
+   "lead_mixed_pattern_phrases": 4,
+   "lead_loop_at_end": {
+    "length": 3,
+    "steps": [
+     0,
+     -1,
+     -1,
+     0,
+     -1,
+     -1,
+     2,
+     -1,
+     -1,
+     0,
+     -1,
+     -1,
+     0,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "lead_loop_at_start": {
+    "length": 0,
+    "steps": [
+     0,
+     -1,
+     -1,
+     0,
+     -1,
+     -1,
+     0,
+     -1,
+     -1,
+     0,
+     -1,
+     -1,
+     0,
+     -1,
+     -1,
+     -1
+    ]
+   }
+  }
+ ],
+ "mix": {
+  "phrases": 62,
+  "moving_sweep_share": 0.45,
+  "noise_band_share": 0.71,
+  "sweep_cycles": 36,
+  "blends": [
+   {
+    "into_track": 2,
+    "incoming_opens_on_noise_band": true,
+    "two_lead_patterns_at_once": true,
+    "outgoing_lead_changes_in_blend": 0
+   },
+   {
+    "into_track": 3,
+    "incoming_opens_on_noise_band": true,
+    "two_lead_patterns_at_once": true,
+    "outgoing_lead_changes_in_blend": 1
+   },
+   {
+    "into_track": 4,
+    "incoming_opens_on_noise_band": true,
+    "two_lead_patterns_at_once": true,
+    "outgoing_lead_changes_in_blend": 0
+   }
+  ],
+  "blends_opening_on_noise": 3,
+  "lead_changes_heard": 4
+ }
+}

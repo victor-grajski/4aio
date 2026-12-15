@@ -1,0 +1,17 @@
+PASS  eased changes: hard edges in the spectrum                          0            <= 2       verdict  
+PASS  lead: level of the plucked voice against the mix (dB, about +-2)   -18.9        <= -17     verdict  
+PASS  low end: mono below 150 Hz (1 = fully mono)                        0.993        >= 0.95    sources  
+PASS  low end: bar-to-bar wobble of the sub level (dB)                   0.28         <= 0.5     verdict  weak: he did not fault either low end
+INFO  low end: strongest sub frequency (Hz)                              44.0                    none     should sit on the key note
+INFO  low end: how far the sub falls inside one beat (dB)                9.8                     none     
+INFO  low end: sub minus low-mid (dB)                                    8.3                     none     
+PASS  tempo (BPM)                                                        132.05       120..140   sources  
+INFO  a loop that runs against the bar (repeat length in sixteenths)     12                      sources  strength 0.64 against 0.49 at 16
+INFO  sameness: change one bar apart (dB)                                0.66                    none     
+INFO  novelty: change 32 bars apart (dB)                                 4.3                     none     needs reference tracks to set a band
+INFO  share of movement in 11 to 50 s cycles                             0.05                    sources  one thesis puts most slow modulation here
+INFO  mid band 350 Hz..1.4 kHz share of the mix (dB)                     -20.6                   none     
+PASS  score: share of turns that change something                        0.2          <= 0.35    verdict  44 moves in 224 turns
+PASS  score: shortest glide (phrases; 0 = at once)                       2            >= 2       verdict  
+INFO  score: times the lead changes its notes or loop length             1                       none     at phrases 9
+PASS  score: lead against the mix, by the engine's own meters (dB)       -19.2        <= -17     verdict  

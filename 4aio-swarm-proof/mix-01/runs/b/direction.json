@@ -1,0 +1,30 @@
+{
+ "name": "Sand plate",
+ "line": "Sand on a sounding plate: no surfaces at all, only separate grains of light on black, shaken into standing-wave figures of closed curves, rings and ripples, the grains streaming from one figure to the next as the sound changes.",
+ "sound": "Drier, closer and more resonant than its neighbours, like a struck plate ringing in a small room: keep reverb and tails short, keep hats and perc fine and dry, let the pad hold near-pure chords that beat slowly, and build tension by laying patterns of different lengths against each other (the five-step echo, short perc and line lengths) rather than by adding weight.",
+ "sees": {
+  "kick": "The kick is what shakes the plate: when it comes in every figure in the picture draws tight from loose scatter into sharp lines, and pale arcs of sand rise from a point below the frame like rings on a drum skin; weight sets the arcs wider apart and softens their trailing edge, tone lifts the point they spread from so they curve more, drive sharpens them and warms their white, level brightens them.",
+  "bass": "Heavy coarse grains in broad slow banks under everything: note changes the figure of the banks and their pigment (root ember, flat second plum, flat seventh indigo, minor third ochre), depth gathers the banks tighter, drift makes them sway, grit makes the grains tremble harder, tail loosens their edges, motion makes the figure turn over faster, level brightens them.",
+  "hats": "The finest sand combed into close wavy ripples that show in drifting patches: density packs the ripples closer and makes them travel faster, open spreads the patches until they cover most of the plate, tone turns the sand from warm buff to icy blue-white, shuffle makes the ripples wavier, level brightens them.",
+  "perc": "Small craters of sand, each sending rings outward, one crater per hit: hits sets how many there are (1 to 9), rotate swings them all round the middle of the picture, length shrinks them, timbre changes their pigment, lobes and ring spacing (low tom large and orange, hand drum coral, rim click pale straw, metal blue with many lobes, high blip small and green), decay loosens the rings, level brightens them.",
+  "line": "One bright stream of sand running in a long bend across the picture: every sounding step is a bump in the stream and higher notes make bigger bumps, so the sequence is its outline and a shorter length repeats the outline sooner; cutoff takes it from ember red to pale gold, reso draws the grains into a sharp core, decay thickens the stream, delay adds up to three fainter echo streams beside it, level brightens it, and the whole stream sits a little higher while the melody is high.",
+  "pad": "The plate figure itself, the largest thing in the picture: closed curves and lattices of fine grains in three pigments; each voicing is its own figure and its own palette (0 bone, verdigris, ultramarine; 1 saffron, rose, violet; 2 cyan, magenta, lemon; 3 sulphur, cinnabar, slate blue; 4 copper, turquoise, shell pink) and the sand streams from one to the next over the glide; bright makes it lighter and paler, motion makes the figure turn over faster and the grains tremble more, level brightens it.",
+  "space": "Reverb is a soft glow of dust hanging around every line; delay draws faint echo lines beside the pad's lines and spreads the line's echo streams apart; filter below 3 lays a warm dark veil that takes the fine sand first, above 3 it bleaches the picture pale and takes the heavy grains away; duck makes every figure loosen and gather again in one slow breath every four bars while the kick plays; noise fills the air with loose wandering dust.",
+  "texture": "The finest dust laid over everything, arranged differently by each kind and streaming from one arrangement to the next: air lies evenly and is lit in slow wide breaths, dust gathers into small clumps that glow in turn, metal is two combs of straight lines beating against each other, tide is one wide belt that climbs and falls, choir is soft ovals breathing round the middle, swell is slanted fronts travelling across; tone runs from cool blue to pale warm, motion speeds its movement, depth makes it tremble more and sit dimmer, level brightens it."
+ },
+ "dialect": {
+  "bpm": 132,
+  "root": -5,
+  "delaySteps": 5,
+  "hatMetal": 1.18,
+  "padDetune": 0.6,
+  "rumble": 0.85
+ },
+ "dialectWhy": "An echo of five sixteenths falls across the grid like grains thrown between the lines, higher hat metal sounds finer and sandier, pad voices set close together beat slowly like one ringing plate, and a smaller dark room keeps the low end tight and dry.",
+ "phrases": 20,
+ "mix": {
+  "slot": 2,
+  "of": 4,
+  "note": "This track is the second of four in a mix. Your phrases 0 to 5 are heard under the previous track: a mixer fades your top end in slowly and hands you the low end (below 200 Hz) during your phrase 3, so kick and bass should be up by phrase 2 and the rest can come in behind them. From phrase 6 to 13 the track is heard alone: that is where its own idea has to be clear. From phrase 14 the next track is blended in over you the same way; do not empty the track yourself, stay full through phrase 16 and keep kick and bass on to the end."
+ }
+}

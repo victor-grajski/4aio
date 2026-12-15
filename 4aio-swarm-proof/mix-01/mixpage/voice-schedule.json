@@ -1,0 +1,15 @@
+{
+  "lines": [
+    { "id": "01-river", "mode": "v", "phrase": 5, "bar": 0, "level": "mid", "echo": 2, "note": "First words, once the groove has settled, in a phrase where nobody else moves. The most liquid line there is, all vowels and glides, to say what the night is about." },
+    { "id": "12-moon", "mode": "both", "phrase": 9, "bar": 4, "level": "mid", "echo": 2, "note": "Liquid's breath: the filter has closed like a tide going out. The whisper under the voice is the water, and the echo ends just as the filter reopens." },
+    { "id": "10-wave", "mode": "v", "phrase": 13, "bar": 4, "level": "up", "echo": 3, "note": "Last phrase Liquid is heard alone, at its brightest, so one step up. 'Moving on' is the cue: Sand plate starts to fade in as the echoes die." },
+    { "id": "04-hum", "mode": "w", "phrase": 20, "bar": 4, "level": "mid", "echo": 2, "note": "The one whispered line, used as texture: breath as sand hiss, four bars after Sand plate is left alone and its bass comes up. The plate's tone under the figures." },
+    { "id": "09-gravity", "mode": "v", "phrase": 24, "bar": 4, "level": "low", "echo": 3, "note": "The kick has been gone four bars and the floor is weightless. The shortest cosmic line, kept low, with long echoes ticking where the drum was." },
+    { "id": "03-alone", "mode": "v", "phrase": 29, "bar": 2, "level": "mid", "echo": 1, "note": "The one line inside a blend: Cut glass is slipping in under Sand plate, so no track arrives alone. Short, one echo, over before the low end changes hands." },
+    { "id": "13-room", "mode": "v", "phrase": 34, "bar": 4, "level": "mid", "echo": 3, "note": "Cut glass alone for the first time, four bars in. A wall of glass that turns out to be space. Long echoes, because the echoes are the room." },
+    { "id": "15-galaxy", "mode": "both", "phrase": 38, "bar": 4, "level": "mid", "echo": 2, "note": "Cut glass's breath: highs shut, nothing else moving. Said in the dark so that when the filter reopens next phrase, the returning glitter is the galaxy." },
+    { "id": "11-many", "mode": "v", "phrase": 49, "bar": 0, "level": "mid", "echo": 1, "note": "After a long silence, Night window alone in a phrase with no moves. The far lamps, each one a warm room. One short echo so the three words stay apart." },
+    { "id": "08-morning", "mode": "v", "phrase": 53, "bar": 4, "level": "mid", "echo": 2, "note": "Night window's breath, filter closed. The widest line of the night, set so its echo runs into the reopening and the deeper bass." },
+    { "id": "16-linger", "mode": "both", "phrase": 60, "bar": 0, "level": "low", "echo": 3, "note": "Kick and pad are gone, only the tail is left. Low, whisper under the voice, long echoes. 'Morning' returns from the last line, now close by: the end of the night." }
+  ]
+}

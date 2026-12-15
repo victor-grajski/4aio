@@ -1,0 +1,42 @@
+== Liquid layers (20 phrases)
+  FLAG  moving noise sweep sounding: 50% of phrases (limit 25%), any noise band 90%
+  FLAG  sweep cycles (rise and fall, or riser): 10 (limit 4)
+  INFO  opens on a noise band: True
+  FLAG  texture against the mix: -16.1 dB (limit -18.0), loudest phrase -12.0
+  FLAG  texture against the lead: +0.6 dB (limit +0.0); lead against the mix -18.5
+  FLAG  lead pattern changes while it can be heard: 1 (limit 0), pattern mixed for 2 phrases
+        steps[6]  0 -> 2 over phrases 10 to 12 (heard)
+== Sand plate (20 phrases)
+  FLAG  moving noise sweep sounding: 45% of phrases (limit 25%), any noise band 75%
+  FLAG  sweep cycles (rise and fall, or riser): 17 (limit 4)
+  INFO  opens on a noise band: True
+  FLAG  texture against the mix: -14.9 dB (limit -18.0), loudest phrase -5.9
+  FLAG  texture against the lead: +1.2 dB (limit +0.0); lead against the mix -16.3
+  FLAG  lead pattern changes while it can be heard: 1 (limit 0), pattern mixed for 2 phrases
+        length    0 -> 3 over phrases 0 to 2 (silent)
+        length    3 -> 6 over phrases 13 to 15 (heard)
+== Cut glass (20 phrases)
+  PASS  moving noise sweep sounding: 0% of phrases (limit 25%), any noise band 30%
+  PASS  sweep cycles (rise and fall, or riser): 0 (limit 4)
+  INFO  opens on a noise band: True
+  FLAG  texture against the mix: -15.5 dB (limit -18.0), loudest phrase -9.6
+  FLAG  texture against the lead: +3.2 dB (limit +0.0); lead against the mix -17.6
+  PASS  lead pattern changes while it can be heard: 0 (limit 0), pattern mixed for 0 phrases
+        steps[12] 0 -> 1 over phrases 1 to 3 (silent)
+== Night window (20 phrases)
+  FLAG  moving noise sweep sounding: 45% of phrases (limit 25%), any noise band 85%
+  FLAG  sweep cycles (rise and fall, or riser): 9 (limit 4)
+  INFO  opens on a noise band: True
+  FLAG  texture against the mix: -12.5 dB (limit -18.0), loudest phrase -10.4
+  FLAG  texture against the lead: +5.7 dB (limit +0.0); lead against the mix -18.5
+  FLAG  lead pattern changes while it can be heard: 2 (limit 0), pattern mixed for 4 phrases
+        length    0 -> 3 over phrases 10 to 12 (heard)
+        steps[6]  0 -> 2 over phrases 12 to 14 (heard)
+== the mix (62 phrases)
+  FLAG  moving noise sweep sounding: 45% of the mix (limit 25%); any noise band 71%
+  FLAG  sweep cycles in the mix: 36 (limit 4)
+  FLAG  blends where the incoming track opens on a noise band: 3 of 3 (limit 0)
+  FLAG  lead pattern changes while heard, all tracks: 4
+        blend into track 2: two different lead patterns at once True, outgoing lead still changing 0
+        blend into track 3: two different lead patterns at once True, outgoing lead still changing 1
+        blend into track 4: two different lead patterns at once True, outgoing lead still changing 0

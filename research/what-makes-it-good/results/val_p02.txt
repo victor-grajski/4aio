@@ -1,0 +1,72 @@
+grid offset ms -8.6
+ 0 est  -16.0 truth  -71.9 Db5:14 Ab4:12 Gb4:9 C5:8 G4:7 Bb4:6 per None ac3/12/16 [0.01, 0.12, 0.11] cen 2119
+ 1 est  -23.5 truth  -85.9 G3:19 Db3:17 B2:14 Bb3:12 D3:8 Db4:7 per 8 ac3/12/16 [-0.02, 0.56, 0.64] cen 955
+ 2 est  -23.5 truth  -97.7 F3:56 Db3:9 C3:8 Bb3:8 A3:7 G3:7   per 16 ac3/12/16 [-0.21, 0.66, 0.7] cen 276
+ 3 est  -23.5 truth -103.2 F3:53 C3:10 Db3:8 A3:8 Bb3:6       per 4 ac3/12/16 [-0.23, 0.53, 0.55] cen 273
+ 4 est  -25.0 truth  -61.2 (none)                             per None ac3/12/16 [-0.22, 0.69, 0.66] cen None
+ 5 est  -23.9 truth  -36.4 F3:50 Gb3:17 Bb3:9 Db3:7 C3:7      per 12 ac3/12/16 [-0.2, 0.76, 0.68] cen 265
+ 6 est  -22.7 truth  -25.0 F3:54 F4:17                        per 16 ac3/12/16 [0.09, 0.36, 0.67] cen 300
+ 7 est  -19.9 truth  -19.2 F3:59 F4:33                        per 16 ac3/12/16 [0.4, -0.01, 0.8] cen 325
+ 8 est  -19.8 truth  -18.3 F3:52 F4:35                        per 16 ac3/12/16 [0.58, -0.07, 0.83] cen 373
+ 9 est  -19.5 truth  -18.1 F3:50 F4:39                        per 16 ac3/12/16 [0.44, -0.06, 0.78] cen 361
+10 est  -18.7 truth  -17.9 F4:37 F3:36 Bb3:9 A4:7             per 28 ac3/12/16 [0.14, 0.12, 0.17] cen 519
+11 est  -17.2 truth  -18.6 A4:30 F4:29 F3:18 Bb3:12           per 21 ac3/12/16 [0.01, 0.02, -0.09] cen 669
+12 est  -16.8 truth  -18.4 A4:33 F3:19 F4:15 B2:14 Eb3:12     per 21 ac3/12/16 [0.13, 0.24, -0.21] cen 662
+13 est  -17.5 truth  -18.7 A4:31 F4:23 F3:19 Bb3:11 B2:7      per 21 ac3/12/16 [0.17, 0.16, -0.28] cen 670
+14 est  -17.8 truth  -18.9 F4:29 A4:27 F3:22 B2:7             per 21 ac3/12/16 [0.26, 0.31, -0.26] cen 630
+15 est  -17.9 truth  -18.6 F4:33 A4:26 F3:25 B2:6             per 21 ac3/12/16 [0.27, 0.33, -0.27] cen 598
+16 est  -18.8 truth  -19.1 F3:22 F4:21 B2:19 Bb3:18 Bb4:9     per 21 ac3/12/16 [0.32, 0.35, -0.34] cen 482
+17 est  -18.6 truth  -19.1 F4:25 F3:18 B2:17 Bb3:16 Bb4:12    per 21 ac3/12/16 [0.18, 0.34, -0.29] cen 431
+18 est  -18.8 truth  -19.6 Bb3:26 F4:22 F3:16 B2:11 Bb4:11    per 21 ac3/12/16 [0.31, 0.16, -0.23] cen 471
+19 est  -18.8 truth  -20.3 F4:42 A4:23 F3:8                   per 21 ac3/12/16 [0.23, 0.07, -0.27] cen 690
+20 est  -19.0 truth  -21.0 F4:32 A4:27 F3:18 Eb3:8            per 21 ac3/12/16 [0.22, -0.0, -0.3] cen 717
+21 est  -19.1 truth  -21.0 F4:42 A4:30 F3:7                   per 21 ac3/12/16 [0.28, 0.05, -0.28] cen 704
+22 est  -18.0 truth  -20.3 F3:34 F4:23 A4:23 Eb3:8            per 21 ac3/12/16 [0.3, 0.01, -0.34] cen 673
+23 est  -17.8 truth  -20.1 F4:40 A4:21 F3:16 Bb3:7            per 21 ac3/12/16 [0.4, 0.06, -0.35] cen 675
+24 est  -18.6 truth  -20.2 F4:33 A4:30 F3:21                  per 21 ac3/12/16 [0.27, 0.06, -0.32] cen 681
+25 est  -19.7 truth  -21.2 F4:39 F3:22 Gb3:12 A4:8            per 12 ac3/12/16 [0.18, 0.47, -0.16] cen 495
+26 est  -21.5 truth  -23.8 F3:50 F4:19 G3:12 B2:7             per 12 ac3/12/16 [-0.02, 0.75, 0.16] cen 355
+27 est  -23.3 truth  -27.1 F3:50 F4:17 C3:13                  per 12 ac3/12/16 [-0.21, 0.75, 0.37] cen 339
+28 est  -23.7 truth  -32.6 F3:60 C3:11                        per 12 ac3/12/16 [-0.25, 0.86, 0.59] cen 280
+29 est  -24.2 truth  -36.9 (none)                             per None ac3/12/16 [-0.19, 0.63, 0.73] cen None
+30 est  -24.3 truth  -39.5 (none)                             per None ac3/12/16 [-0.1, 0.7, 0.8] cen None
+31 est  -18.9 truth  -41.8 Eb3:16 Bb3:15 F3:9 E3:7 Gb3:7 Eb4:7 per 4 ac3/12/16 [0.19, 0.62, 0.46] cen 521
+32 est   -6.8 truth    n/a B3:28 E3:16 A3:16 Ab3:11 C4:7      per None ac3/12/16 [0.71, 0.3, 0.17] cen 694
+LEVEL n=27 corr 0.74 mean err 3.59 dB mean abs err 3.91 dB max abs 22.9
+phrases reported as voice where the line is silent or below -45: [(0, -16.0), (1, -23.5), (2, -23.5), (3, -23.5)]
+CHANGES
+   14.5s ph  1.00 pitch   size 0.36 one-bar 0.44 took  6 bars eased  | score: {"0": ["kick on 0->1 over 4", "perc length 0->3 over 2", "pad on 0->1 over 4", "space filter 3->1 over 2"], "1": ["bass on 0->1 over 4"], "2": ["perc hits 3->1 over 2", "space filter
+   14.5s ph  1.00 rhythm  size 0.48 one-bar 0.28 took  5 bars eased  | score: {"0": ["kick on 0->1 over 4", "perc length 0->3 over 2", "pad on 0->1 over 4", "space filter 3->1 over 2"], "1": ["bass on 0->1 over 4"], "2": ["perc hits 3->1 over 2", "space filter
+   18.2s ph  1.25 level   size 5.77 one-bar 2.63 took  5 bars eased  | score: {"0": ["kick on 0->1 over 4", "perc length 0->3 over 2", "pad on 0->1 over 4", "space filter 3->1 over 2"], "1": ["bass on 0->1 over 4"], "2": ["perc hits 3->1 over 2", "space filter
+   21.8s ph  1.50 bright  size 1.59 one-bar 0.75 took  6 bars eased  | score: {"1": ["bass on 0->1 over 4"], "2": ["perc hits 3->1 over 2", "space filter 1->3 over 4"], "3": ["hats tone 2->1 over 2"]}
+   30.9s ph  2.12 pitch   size 0.58 one-bar 0.58 took  2 bars abrupt | score: {"1": ["bass on 0->1 over 4"], "2": ["perc hits 3->1 over 2", "space filter 1->3 over 4"], "3": ["hats tone 2->1 over 2"]}
+   40.0s ph  2.75 level   size 3.44 one-bar 3.44 took  4 bars eased  | score: {"2": ["perc hits 3->1 over 2", "space filter 1->3 over 4"], "3": ["hats tone 2->1 over 2"], "4": ["line on 0->1 over 4"]}
+   70.9s ph  4.88 pitch   size 0.40 one-bar 0.40 took  2 bars abrupt | score: {"4": ["line on 0->1 over 4"], "5": ["hats on 0->1 over 4"], "6": ["bass depth 1->2 over 4"]}
+   96.4s ph  6.62 bright  size 0.42 one-bar 0.42 took  2 bars abrupt | score: {"6": ["bass depth 1->2 over 4"], "8": ["perc on 0->1 over 4", "pad voicing 0->1 over 8", "space duck 2->3 over 4"]}
+   98.2s ph  6.75 pitch   size 0.34 one-bar 0.26 took  2 bars abrupt | score: {"6": ["bass depth 1->2 over 4"], "8": ["perc on 0->1 over 4", "pad voicing 0->1 over 8", "space duck 2->3 over 4"]}
+  105.4s ph  7.25 rhythm  size 0.42 one-bar 0.30 took  5 bars eased  | score: {"6": ["bass depth 1->2 over 4"], "8": ["perc on 0->1 over 4", "pad voicing 0->1 over 8", "space duck 2->3 over 4"]}
+  150.9s ph 10.38 rhythm  size 0.51 one-bar 0.44 took  3 bars abrupt | score: {"9": ["line length 0->1 over 4"], "10": ["kick weight 2->3 over 4", "bass tail 2->3 over 4", "hats density 1->2 over 4"]}
+  150.9s ph 10.38 bright  size 0.34 one-bar 0.03 took  6 bars eased  | score: {"9": ["line length 0->1 over 4"], "10": ["kick weight 2->3 over 4", "bass tail 2->3 over 4", "hats density 1->2 over 4"]}
+  154.5s ph 10.62 pitch   size 0.34 one-bar 0.34 took  2 bars abrupt | score: {"10": ["kick weight 2->3 over 4", "bass tail 2->3 over 4", "hats density 1->2 over 4"], "12": ["perc level 4->2 over 4"]}
+  174.5s ph 12.00 pitch   size 0.30 one-bar 0.30 took  2 bars abrupt | score: {"12": ["perc level 4->2 over 4"], "13": ["line cutoff 2->4 over 8", "space filter 3->1 over 4"]}
+  190.9s ph 13.12 pitch   size 0.35 one-bar 0.32 took  4 bars eased  | score: {"12": ["perc level 4->2 over 4"], "13": ["line cutoff 2->4 over 8", "space filter 3->1 over 4"], "14": ["bass grit 1->2 over 4", "hats level 4->6 over 4"]}
+  227.3s ph 15.62 bright  size 0.44 one-bar 0.37 took  2 bars abrupt | score: {"16": ["perc hits 1->2 over 4"], "17": ["kick drive 1->2 over 4"]}
+  232.7s ph 16.00 pitch   size 0.44 one-bar 0.40 took  2 bars abrupt | score: {"16": ["perc hits 1->2 over 4"], "17": ["kick drive 1->2 over 4"]}
+  260.0s ph 17.88 pitch   size 0.31 one-bar 0.31 took  1 bars abrupt | score: {"17": ["kick drive 1->2 over 4"], "18": ["bass motion 1->2 over 4", "hats open 0->1 over 4", "pad voicing 1->3 over 4", "space filter 1->3 over 4"]}
+  278.2s ph 19.12 pitch   size 0.37 one-bar 0.37 took  9 bars eased  | score: {"18": ["bass motion 1->2 over 4", "hats open 0->1 over 4", "pad voicing 1->3 over 4", "space filter 1->3 over 4"]}
+  278.2s ph 19.12 bright  size 0.49 one-bar 0.39 took  3 bars eased  | score: {"18": ["bass motion 1->2 over 4", "hats open 0->1 over 4", "pad voicing 1->3 over 4", "space filter 1->3 over 4"]}
+  316.4s ph 21.75 pitch   size 0.42 one-bar 0.35 took  4 bars eased  | score: {"21": ["kick level 4->3 over 2", "line delay 2->3 over 2"], "22": ["bass drift 1->2 over 2", "hats level 6->3 over 2", "space reverb 2->3 over 2"]}
+  365.4s ph 25.12 bright  size 0.32 one-bar 0.19 took 16 bars eased  | score: {"24": ["kick weight 3->1 over 4", "bass depth 2->0 over 4", "perc on 1->0 over 4", "line on 1->0 over 8", "pad voicing 3->0 over 4", "space filter 3->0 over 8"], "25": ["hats on 1->
+  369.1s ph 25.38 pitch   size 0.27 one-bar 0.15 took  5 bars eased  | score: {"24": ["kick weight 3->1 over 4", "bass depth 2->0 over 4", "perc on 1->0 over 4", "line on 1->0 over 8", "pad voicing 3->0 over 4", "space filter 3->0 over 8"], "25": ["hats on 1->
+  381.8s ph 26.25 rhythm  size 0.42 one-bar 0.28 took  5 bars eased  | score: {"25": ["hats on 1->0 over 4"]}
+  383.6s ph 26.38 bright  size 0.36 one-bar 0.34 took 15 bars eased  | score: {"25": ["hats on 1->0 over 4"]}
+  389.1s ph 26.75 pitch   size 0.29 one-bar 0.29 took  4 bars eased  | score: {"28": ["kick on 1->0 over 4", "bass on 1->0 over 4", "pad on 1->0 over 4"]}
+  398.2s ph 27.38 pitch   size 0.27 one-bar 0.27 took  2 bars abrupt | score: {"28": ["kick on 1->0 over 4", "bass on 1->0 over 4", "pad on 1->0 over 4"]}
+  412.7s ph 28.38 bright  size 0.35 one-bar 0.35 took  2 bars abrupt | score: {"28": ["kick on 1->0 over 4", "bass on 1->0 over 4", "pad on 1->0 over 4"]}
+  420.0s ph 28.88 pitch   size 0.45 one-bar 0.45 took  2 bars abrupt | score: {"28": ["kick on 1->0 over 4", "bass on 1->0 over 4", "pad on 1->0 over 4"]}
+  450.9s ph 31.00 bright  size 0.54 one-bar 0.51 took  3 bars eased  | score: {}
+  452.7s ph 31.12 pitch   size 0.40 one-bar 0.39 took  3 bars eased  | score: {}
+  456.4s ph 31.38 level   size 11.89 one-bar 9.20 took  4 bars eased  | score: {}
+  465.4s ph 32.00 rhythm  size 0.73 one-bar 0.14 took  4 bars abrupt | score: {}
+  465.4s ph 32.00 bright  size 0.31 one-bar 0.16 took  3 bars eased  | score: {}
+{"phrases_with_voice": 30, "of": 33, "voice_level_db_median": -18.9, "voice_level_db_loudest_phrase": -6.8, "notes_heard": ["A3", "A4", "Ab3", "Ab4", "B2", "B3", "Bb3", "Bb4", "C3", "C4", "C5", "D3", "Db3", "Db4", "Db5", "E3", "Eb3", "Eb4", "F3", "F4", "G3", "

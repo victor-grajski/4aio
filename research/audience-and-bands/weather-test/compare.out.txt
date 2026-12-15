@@ -1,0 +1,36 @@
+
+== set1: no audience
+moves 32 of 110 answered turns (29%)
+kick and bass moves toward heavier, phrases 12 to 27: 2  [p12 bass depth, p16 kick drive]
+kick and bass moves away from heavier, phrases 12 to 27: 3  [p21 kick level, p23 kick weight, p24 bass depth]
+tipped moves accepted: 0   tips refused: 0
+heaviness (0 to 1) at phrase 8, 12, 16, 20, 24, 27: 0.44  0.48  0.52  0.52  0.42  0.42   highest 0.52
+ladders at phrase 25: kick level 3 weight 2 drive 2 | bass level 5 depth 1 grit 1
+heard, phrases 8 to 11 -> 20 to 26: kick -12.1 -> -11.9 dB, bass -19.4 -> -18.9 dB, low band -15.4 -> -14.9 dB, master -14.4 -> -14.0 dB
+limiter: highest share of samples touched 4.3% (phrase 19), mean over phrases 20 to 26 1.3%
+biggest step in overall loudness, phrase to phrase (ends left out): 3.4 dB at phrase 28
+phrases with no new move: 15 of 32
+
+== set2: filtered signal, tips allowed
+moves 32 of 121 answered turns (26%)
+kick and bass moves toward heavier, phrases 12 to 27: 5  [p12 kick weight TIPPED, p12 bass level, p17 bass depth, p20 kick level TIPPED, p24 bass level TIPPED]
+kick and bass moves away from heavier, phrases 12 to 27: 0  []
+tipped moves accepted: 3   tips refused: 2
+heaviness (0 to 1) at phrase 8, 12, 16, 20, 24, 27: 0.38  0.44  0.44  0.50  0.52  0.52   highest 0.52
+ladders at phrase 25: kick level 5 weight 3 drive 1 | bass level 6 depth 2 grit 1
+heard, phrases 8 to 11 -> 20 to 26: kick -13.1 -> -11.0 dB, bass -20.6 -> -18.7 dB, low band -16.2 -> -14.2 dB, master -15.2 -> -13.3 dB
+limiter: highest share of samples touched 5.8% (phrase 26), mean over phrases 20 to 26 4.4%
+biggest step in overall loudness, phrase to phrase (ends left out): 1.3 dB at phrase 4
+phrases with no new move: 17 of 32
+
+== set3: raw message counts   (no player for: space)
+moves 27 of 101 answered turns (27%)
+kick and bass moves toward heavier, phrases 12 to 27: 2  [p13 kick weight, p17 bass depth]
+kick and bass moves away from heavier, phrases 12 to 27: 2  [p22 kick weight, p24 bass depth]
+tipped moves accepted: 0   tips refused: 1
+heaviness (0 to 1) at phrase 8, 12, 16, 20, 24, 27: 0.44  0.44  0.48  0.52  0.44  0.44   highest 0.52
+ladders at phrase 25: kick level 4 weight 3 drive 1 | bass level 5 depth 1 grit 1
+heard, phrases 8 to 11 -> 20 to 26: kick -12.2 -> -11.6 dB, bass -19.5 -> -19.0 dB, low band -15.4 -> -14.8 dB, master -14.5 -> -13.9 dB
+limiter: highest share of samples touched 1.9% (phrase 22), mean over phrases 20 to 26 1.6%
+biggest step in overall loudness, phrase to phrase (ends left out): 3.4 dB at phrase 28
+phrases with no new move: 16 of 32

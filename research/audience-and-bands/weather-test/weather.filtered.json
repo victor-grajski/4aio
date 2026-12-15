@@ -1,0 +1,278 @@
+[
+ {
+  "about_phrases": null,
+  "weather": "nothing heard yet",
+  "strength": 0,
+  "voices": 0
+ },
+ {
+  "about_phrases": null,
+  "weather": "nothing heard yet",
+  "strength": 0,
+  "voices": 0
+ },
+ {
+  "about_phrases": null,
+  "weather": "nothing heard yet",
+  "strength": 0,
+  "voices": 0
+ },
+ {
+  "about_phrases": null,
+  "weather": "nothing heard yet",
+  "strength": 0,
+  "voices": 0
+ },
+ {
+  "about_phrases": [
+   0,
+   3
+  ],
+  "weather": "stay",
+  "strength": 1,
+  "voices": 15
+ },
+ {
+  "about_phrases": [
+   0,
+   3
+  ],
+  "weather": "stay",
+  "strength": 1,
+  "voices": 15
+ },
+ {
+  "about_phrases": [
+   0,
+   3
+  ],
+  "weather": "stay",
+  "strength": 1,
+  "voices": 15
+ },
+ {
+  "about_phrases": [
+   0,
+   3
+  ],
+  "weather": "stay",
+  "strength": 1,
+  "voices": 15
+ },
+ {
+  "about_phrases": [
+   4,
+   7
+  ],
+  "weather": "no clear lean",
+  "strength": 0,
+  "voices": 23
+ },
+ {
+  "about_phrases": [
+   4,
+   7
+  ],
+  "weather": "no clear lean",
+  "strength": 0,
+  "voices": 23
+ },
+ {
+  "about_phrases": [
+   4,
+   7
+  ],
+  "weather": "no clear lean",
+  "strength": 0,
+  "voices": 23
+ },
+ {
+  "about_phrases": [
+   4,
+   7
+  ],
+  "weather": "no clear lean",
+  "strength": 0,
+  "voices": 23
+ },
+ {
+  "about_phrases": [
+   8,
+   11
+  ],
+  "weather": "heavier",
+  "strength": 1,
+  "voices": 61
+ },
+ {
+  "about_phrases": [
+   8,
+   11
+  ],
+  "weather": "heavier",
+  "strength": 1,
+  "voices": 61
+ },
+ {
+  "about_phrases": [
+   8,
+   11
+  ],
+  "weather": "heavier",
+  "strength": 1,
+  "voices": 61
+ },
+ {
+  "about_phrases": [
+   8,
+   11
+  ],
+  "weather": "heavier",
+  "strength": 1,
+  "voices": 61
+ },
+ {
+  "about_phrases": [
+   12,
+   15
+  ],
+  "weather": "heavier",
+  "strength": 1,
+  "voices": 67
+ },
+ {
+  "about_phrases": [
+   12,
+   15
+  ],
+  "weather": "heavier",
+  "strength": 1,
+  "voices": 67
+ },
+ {
+  "about_phrases": [
+   12,
+   15
+  ],
+  "weather": "heavier",
+  "strength": 1,
+  "voices": 67
+ },
+ {
+  "about_phrases": [
+   12,
+   15
+  ],
+  "weather": "heavier",
+  "strength": 1,
+  "voices": 67
+ },
+ {
+  "about_phrases": [
+   16,
+   19
+  ],
+  "weather": "heavier",
+  "strength": 1,
+  "voices": 64
+ },
+ {
+  "about_phrases": [
+   16,
+   19
+  ],
+  "weather": "heavier",
+  "strength": 1,
+  "voices": 64
+ },
+ {
+  "about_phrases": [
+   16,
+   19
+  ],
+  "weather": "heavier",
+  "strength": 1,
+  "voices": 64
+ },
+ {
+  "about_phrases": [
+   16,
+   19
+  ],
+  "weather": "heavier",
+  "strength": 1,
+  "voices": 64
+ },
+ {
+  "about_phrases": [
+   20,
+   23
+  ],
+  "weather": "heavier",
+  "strength": 1,
+  "voices": 59
+ },
+ {
+  "about_phrases": [
+   20,
+   23
+  ],
+  "weather": "heavier",
+  "strength": 1,
+  "voices": 59
+ },
+ {
+  "about_phrases": [
+   20,
+   23
+  ],
+  "weather": "heavier",
+  "strength": 1,
+  "voices": 59
+ },
+ {
+  "about_phrases": [
+   20,
+   23
+  ],
+  "weather": "heavier",
+  "strength": 1,
+  "voices": 59
+ },
+ {
+  "about_phrases": [
+   24,
+   27
+  ],
+  "weather": "heavier",
+  "strength": 1,
+  "voices": 24
+ },
+ {
+  "about_phrases": [
+   24,
+   27
+  ],
+  "weather": "heavier",
+  "strength": 1,
+  "voices": 24
+ },
+ {
+  "about_phrases": [
+   24,
+   27
+  ],
+  "weather": "heavier",
+  "strength": 1,
+  "voices": 24
+ },
+ {
+  "about_phrases": [
+   24,
+   27
+  ],
+  "weather": "heavier",
+  "strength": 1,
+  "voices": 24
+ }
+]

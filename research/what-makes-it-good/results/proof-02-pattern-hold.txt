@@ -1,0 +1,16 @@
+== track 1 (32 phrases)
+  SILENT    perc  length    0 -> 3  phrases 0 to 2  at -120 dB  
+  SILENT    perc  hits      3 -> 1  phrases 2 to 4  at -120 dB  
+  FADING IN line  length    0 -> 1  phrases 9 to 13  at -33 dB  1 phrase(s) after its fade-in ends
+  FADING IN hats  density   1 -> 2  phrases 10 to 14  at -35 dB  1 phrase(s) after its fade-in ends
+  STEADY    perc  hits      1 -> 2  phrases 16 to 20  at -29 dB  
+  STEADY    bass  motion    1 -> 2  phrases 18 to 22  at -18 dB  
+  FADING IN hats  open      0 -> 1  phrases 18 to 22  at -25 dB  0 phrase(s) after its level rise ends
+== pattern changes by part: silent / fading in / rising / steady / phrases of shuffled pattern
+  perc  2 / 0 / 0 / 1 / 4
+  line  0 / 1 / 0 / 0 / 4
+  hats  0 / 2 / 0 / 0 / 8
+  bass  0 / 0 / 0 / 1 / 4
+  FLAG  pattern changes while a part is fading in: 3 (limit 0)
+  PASS  pattern changes while a part is still rising: 0 (limit 0)
+  INFO  pattern changes while heard at a settled level: 2; while silent: 2; phrases with a shuffled pattern, all parts: 20

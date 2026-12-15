@@ -1,0 +1,31 @@
+tracks: a = runs/a/score.json (160 events), b = runs/b/score.json (160 events), c = runs/c/score.json (160 events), d = runs/d/score.json (160 events)
+script check: protocol.js, blend.js and the four painters load with no module and no require (self.SW, self.SWBlend, self.SWPaint)
+bake a: rendered 299.9 s in 8.4 s
+bake b: rendered 299.9 s in 8.1 s
+bake c: rendered 299.9 s in 8.6 s
+bake d: rendered 299.9 s in 7.1 s
+mix: 910.82 s in 5.7 s (q = 1, the default; no mixpage/config.json)
+voice: 11 line(s) on the page; the voice mixer placed 11 from mixpage/voice-schedule.json (fields of a placed line: id, text, mode, phrase, bar, t, seconds, level, echo, note, by)
+wav and mp3 written in 16.2 s
+word check: no AI model or company name in index.html, data.json or the scripts
+
+================ mix page build ================
+length          910.82 s (15:10), 62 phrases of 14.5455 s
+peak            0.92016 (mixer bus), 0.91754 after the voice step
+kneeShare       0.000047 (share of samples above the 0.7 knee)
+nonFinite       0 (mixer), 0 in the written file
+largest bar step full 2.73 dB at bar 9, low 2.74 dB at bar 9, high 2.11 dB at bar 10 (first 8 and last 16 bars left out)
+transition a > b   phrases 14 to 20, q 1, low end swap centred on overlap phrase 2 (mix phrase 16)
+transition b > c   phrases 28 to 34, q 1, low end swap centred on overlap phrase 2 (mix phrase 30)
+transition c > d   phrases 42 to 48, q 1, low end swap centred on overlap phrase 2 (mix phrase 44)
+voice: 11 line(s) on the page; the voice mixer placed 11 from mixpage/voice-schedule.json (fields of a placed line: id, text, mode, phrase, bar, t, seconds, level, echo, note, by)
+track a         "Liquid layers", F (minor with a flat second available), starts at phrase 0 = 0 s, 34 moves
+track b         "Sand plate", C (minor with a flat second available), starts at phrase 14 = 203.6364 s, 47 moves
+track c         "Cut glass", F (minor with a flat second available), starts at phrase 28 = 407.2727 s, 42 moves
+track d         "Night window", Bb (minor with a flat second available), starts at phrase 42 = 610.9091 s, 48 moves
+files           index.html 28 kB, data.json 587 kB, protocol.js 18 kB, blend.js 8 kB, paint-a.js 23 kB, paint-b.js 45 kB, paint-c.js 37 kB, paint-d.js 38 kB
+                mix.mp3 20.85 MB, work/mix.wav 166.78 MB
+build time      55.5 s
+
+no warnings
+exit 0

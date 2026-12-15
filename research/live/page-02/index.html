@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swarm live room 02</title>
+<meta name="claude:search" content="The second live version of the swarm set: hypnotic techno made in the page while it plays, now with two pictures that dissolve into each other. Light and fog (a glowing window in a hazy room, with shafts of light and a drifting veil) is drawn on the graphics chip at full size and follows the set; Liquid is the slow liquid surface from the first room. Press Start, choose the picture and who plays the seven parts, and read how hard the computer is working.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root {
+  /* layout: one left-aligned column; the canvas first, then who plays, then the seats and the moves side by side, then reading matter */
+  color-scheme: dark;
+  --ground: #0b0c0e;
+  --panel: #14161a;
+  --rule: #2a2d33;
+  --text: #dcd9d3;
+  --muted: #8f9194;
+  --pale: #b9c0c6;
+  --accent: #d5381f;
+  --glide: #c9b441;
+  --display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--ground); color: var(--text); font: 400 16px/1.55 var(--body); -webkit-text-size-adjust: 100%; }
+main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 64px; display: flex; flex-direction: column; gap: 34px; }
+h1 { font: 600 44px/1 var(--display); letter-spacing: 0.02em; text-transform: uppercase; margin: 0 0 8px; text-wrap: balance; }
+h2 { font: 600 22px/1.15 var(--display); letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 12px; color: var(--pale); text-wrap: balance; }
+p { margin: 0 0 10px; max-width: 66ch; }
+.lede { color: var(--muted); margin: 0; }
+.stage { display: flex; flex-direction: column; gap: 12px; }
+canvas { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0b0c0e; border: 1px solid var(--rule); image-rendering: auto; }
+canvas[hidden] { display: none; }
+canvas:fullscreen { border: 0; object-fit: contain; background: #000; }
+.transport { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+button, select { font: inherit; color: inherit; }
+#start { font: 600 18px/1 var(--display); letter-spacing: 0.1em; text-transform: uppercase; background: var(--accent); color: #fff; border: 0; padding: 12px 26px; min-width: 132px; cursor: pointer; }
+#start:hover { filter: brightness(1.12); }
+#start:disabled { background: var(--rule); color: var(--muted); cursor: default; }
+.quiet { background: transparent; border: 1px solid var(--rule); padding: 8px 12px; font-size: 13px; color: var(--pale); cursor: pointer; }
+.quiet:hover { border-color: var(--muted); }
+select.quiet { appearance: none; -webkit-appearance: none; padding-right: 12px; background: var(--ground); }
+select.quiet:disabled { color: var(--muted); cursor: default; }
+button:focus-visible, select:focus-visible, input:focus-visible, .scroll:focus-visible { outline: 2px solid var(--pale); outline-offset: 2px; }
+#clock { font: 400 15px var(--mono); font-variant-numeric: tabular-nums; }
+#where, #next { font: 400 13px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.push { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+.hint { font-size: 13px; color: var(--muted); margin: 0; }
+#msg { color: var(--glide); font-size: 14px; margin: 0; min-height: 1.5em; }
+
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend { padding: 0; }
+.modes { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule); }
+.modes label { display: block; padding: 12px 18px 12px 0; border-bottom: 1px solid var(--rule); cursor: pointer; }
+.modes label[hidden] { display: none; }
+.modes input { accent-color: var(--accent); margin: 0 8px 0 0; }
+.modes .nm { font-weight: 500; color: #fff; }
+.modes .ds { display: block; font-size: 14px; color: var(--muted); margin-top: 4px; max-width: 34ch; }
+.modes input:disabled ~ .nm, .modes input:disabled ~ .ds { opacity: 0.6; }
+
+.cols { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; align-items: start; }
+.cols > section { min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; vertical-align: top; padding: 7px 12px 7px 0; border-bottom: 1px solid var(--rule); }
+thead th { font: 400 12px var(--mono); color: var(--muted); border-top: 1px solid var(--rule); }
+tbody th { font: 500 14px var(--mono); color: #fff; white-space: nowrap; }
+td.on { white-space: nowrap; color: var(--pale); }
+td.on.off { color: var(--muted); }
+td.st { font: 400 12px/1.5 var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+td.gl { color: var(--glide); white-space: nowrap; }
+td.nx { color: var(--pale); font: 400 12px/1.5 var(--mono); }
+tr.gliding th { color: var(--glide); }
+td.empty, li.empty { color: var(--muted); }
+.scroll { max-height: 330px; overflow-y: auto; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+#log { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+#log li { padding: 7px 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 78px 48px 1fr; gap: 2px 8px; }
+#log li:last-child { border-bottom: 0; }
+#log li.empty { display: block; }
+#log .ph { font: 400 12px var(--mono); color: var(--muted); }
+#log .pt { font: 500 12px var(--mono); color: #fff; }
+#log .mv { font: 400 12px var(--mono); color: var(--pale); }
+#log .nt { grid-column: 3; color: var(--muted); font-style: italic; }
+#log li.bad .mv { color: var(--accent); }
+#health { font: 400 13px/1.7 var(--mono); color: var(--pale); margin: 0; max-width: none; }
+.facts { display: grid; grid-template-columns: minmax(160px, 0.6fr) 2fr; border-top: 1px solid var(--rule); }
+.facts > div { padding: 10px 18px 10px 0; border-bottom: 1px solid var(--rule); font-size: 14px; }
+.facts .k { font: 400 12px/1.8 var(--mono); color: var(--muted); }
+.facts .v { color: var(--pale); max-width: 70ch; }
+.facts b { font-weight: 500; color: #fff; }
+@media (max-width: 820px) {
+  h1 { font-size: 34px; }
+  .modes { grid-template-columns: 1fr; }
+  .cols { grid-template-columns: 1fr; }
+  .facts { grid-template-columns: 1fr; }
+  .facts .k { border-bottom: 0; padding-bottom: 0; }
+  .push { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Swarm live room 02</h1>
+    <p class="lede">The same live set as room 01, with a second picture. Light and fog is drawn on the graphics chip at full size and follows the set as it plays. Liquid is the picture from room 01. Left to drift, one dissolves slowly into the other about every two minutes.</p>
+  </header>
+
+  <section class="stage" aria-label="The set">
+    <canvas id="cvgl" width="1280" height="720" role="img" aria-label="The picture: a glowing window deep in a hazy room, dissolving at times into a slow liquid surface. Both follow the sound." hidden></canvas>
+    <canvas id="cv" width="480" height="270" role="img" aria-label="The picture: a slow liquid abstract surface that follows the sound"></canvas>
+    <div class="transport">
+      <button id="start" type="button">Start</button>
+      <span id="clock">0:00</span>
+      <span id="where">not started</span>
+      <span id="next"></span>
+      <span class="push">
+        <label class="hint" for="pic">Picture</label>
+        <select id="pic" class="quiet">
+          <option value="drift">Drift between both</option>
+          <option value="fog">Light and fog</option>
+          <option value="liquid" selected>Liquid</option>
+        </select>
+        <label class="hint" for="size">Size</label>
+        <select id="size" class="quiet"></select>
+        <button id="full" type="button" class="quiet">Full screen</button>
+      </span>
+    </div>
+    <p id="msg" role="status" aria-live="polite"></p>
+    <p class="hint" id="picnote" hidden></p>
+    <p class="hint" id="calm" hidden>Your system asks for reduced motion, so the picture moves slowly and does not pulse with the kick.</p>
+  </section>
+
+  <fieldset>
+    <legend><h2>Who plays the seven parts</h2></legend>
+    <div class="modes">
+      <label><input type="radio" name="mode" value="code" checked><span class="nm">Code players, no end</span>
+        <span class="ds">Seven small rule and dice players, no model behind them. Plays until you end it and is never the same twice.</span></label>
+      <label><input type="radio" name="mode" value="recorded"><span class="nm">Recorded agent session</span>
+        <span class="ds">The moves seven agent players made at real tempo in the room test on December 12. About five and a half minutes, then it ends by itself.</span></label>
+      <label id="mode-agents" hidden><input type="radio" name="mode" value="agents"><span class="nm">Agent players, no end</span>
+        <span class="ds">Each seat is asked from this page, about two short model calls every 14.5 seconds, which count against your Claude usage. This is the first time this way runs.</span></label>
+    </div>
+  </fieldset>
+
+  <div class="cols">
+    <section aria-label="Seats">
+      <h2>Seats</h2>
+      <table>
+        <thead><tr><th scope="col">Part</th><th scope="col">Now</th><th scope="col">Settings it is heading to</th><th scope="col">Glide</th><th scope="col">Next</th></tr></thead>
+        <tbody id="seats"></tbody>
+      </table>
+    </section>
+    <section aria-label="Moves">
+      <h2>Moves, newest first</h2>
+      <div class="scroll" tabindex="0"><ol id="log"></ol></div>
+      <p class="hint" style="margin-top:8px">A move shows here when its phrase closes, about a second and a half before you hear it begin.</p>
+    </section>
+  </div>
+
+  <section aria-label="How hard the computer is working">
+    <h2>How this computer is coping</h2>
+    <p id="health">The numbers show once the set is playing.</p>
+    <p class="hint">These are the numbers the live research needs from a real laptop: engine load, how fast the graphics chip draws, and whether the sound ever dropped out.</p>
+  </section>
+
+  <section aria-label="What is live and what is not">
+    <h2>What is live here and what is not</h2>
+    <div class="facts">
+      <div class="k">Live</div>
+      <div class="v"><b>The sound.</b> The same engine as proof 02 runs in this page and stays about a second and a half ahead of the speakers. There is no audio file.</div>
+      <div class="k">Live, new</div>
+      <div class="v"><b>Light and fog.</b> The direction map's first draft of this picture, rewritten as one program for the graphics chip, so it is drawn for every frame at full size. It reads four slow curves, and here they come from the running set: the kick and bass are the floor of light and how low the window sits, the hats and the line are the thin bright blades, the percussion is the drifting veil, and a closing filter or the kick dropping out squeezes the window to a slit. When the pressure lets go the room floods with colour for some seconds. That mapping is a first guess.</div>
+      <div class="k">Live</div>
+      <div class="v"><b>Liquid.</b> The painter from proof 02 and room 01, still painted on the processor at a low size, from meters taken as the sound is made. The graphics chip only enlarges it and dissolves it into the other picture.</div>
+      <div class="k">Live</div>
+      <div class="v"><b>The dissolve.</b> Left to drift, the picture is Light and fog for five phrases, dissolves over three, is Liquid for five and dissolves back. A change you choose yourself dissolves over eight seconds. Nothing cuts.</div>
+      <div class="k">Live</div>
+      <div class="v"><b>The clock.</b> A phrase is eight bars, 14.5 seconds. Moves are taken until the top of the phrase and then it closes. The clock never waits for a player, and a player with no move ready holds.</div>
+      <div class="k">Decided earlier</div>
+      <div class="v"><b>The recorded session.</b> Its moves were made by seven agent players in a room that ran at real tempo. Only the decisions are replayed. The sound and the picture are still made here as it plays.</div>
+      <div class="k">Not agents</div>
+      <div class="v"><b>The code players.</b> They follow a slow rise and fall with some dice, so the set can run for hours with nobody deciding. They have no taste and cannot hear.</div>
+      <div class="k">First run</div>
+      <div class="v"><b>The agent players.</b> Each seat gets a small packet (its settings, the other seats, what the last phrases measured, recent moves) and answers with one move. An answer that comes more than one phrase late is dropped. This way has only run against a stand-in so far.</div>
+      <div class="k">Not here yet</div>
+      <div class="v">Liquid is not on the graphics chip yet. The two pictures keep their own colours, so the dissolve is also a change of palette. Nobody else can join. The mix's textures and voices are not in this engine. Ending takes until the next phrase top, then a fade and a nine second tail.</div>
+      <div class="k">Checked</div>
+      <div class="v">The sound path is the one you played in room 01. The Light and fog program was run on a software graphics chip and compared with the direction map's own frames at 14 moments: the largest difference was a third of one brightness step out of 255. It has not run on a real graphics chip before yours, so the page draws one test frame first and falls back to Liquid on the processor if that frame comes out wrong.</div>
+    </div>
+  </section>
+</main>
+<script src="protocol.js"></script>
+<script src="audio.js"></script>
+<script src="paint.js"></script>
+<script src="live.js"></script>
+<script src="fog.js"></script>
+<script src="picture.js"></script>
+<script src="players.js"></script>
+<script src="run-a.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

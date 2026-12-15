@@ -1,0 +1,6 @@
+# v2_interference
+
+## Post 1: CLAIM
+- Going for: a flat, exact standing-wave field. Two wide soft ring systems (wave-tank fronts from two slowly drifting centres) and one plane grating are ADDED like real waves, so the picture is their beating: calm black nodal lines, lobes of bright ripple, and large stripe-free moire forms that bloom and travel much faster than the layers that make them. Sine profiles only, stripes wide (about 1/12 of frame height), nothing fine, nothing that buzzes.
+- Palette: near monochrome, blue-black ground and cold steel ripples, ivory on the crest peaks, and ONE accent, a hot vermilion, that lives only in the big beat forms (where two layers fall in phase).
+- Texture layer (tex): a sheet of uneven GLASS slid between the layers. It bends one layer's phase with a slow irregular lens field, so the exact lattice starts to swim and the moire figures curl; a different, soft, non-periodic material over the crystalline one. low = how many waves interfere and how heavy the lobes are (in the breath only one thin ring system is left); top = small bright nodes where all crests coincide; tension = the two centres converge, the rings turn and travel INWARD, an aperture closes; release = they open outward again.

@@ -1,0 +1,53 @@
+{
+ "seconds": 64.0,
+ "brightness_mean": 0.312,
+ "brightness_min_max": [
+  0.098,
+  0.424
+ ],
+ "contrast_p5_p95": [
+  0.036,
+  0.686
+ ],
+ "colourfulness": 0.224,
+ "hue_spread": 0.077,
+ "detail": 0.0153,
+ "spatial_centroid_cycles_per_width": 4.0,
+ "periodicity_peak_share": 0.3193,
+ "change_at_lag": {
+  "1/24 s": 0.0026,
+  "0.25 s": 0.0113,
+  "1 s": 0.035,
+  "4 s": 0.086,
+  "16 s": 0.15
+ },
+ "slow_to_fast_ratio": 56.9,
+ "flicker_global_pct": 0.292,
+ "flicker_local_pct": 0.287,
+ "follows": {
+  "brightness": {
+   "low": 0.93,
+   "top": 0.41,
+   "tex": -0.42,
+   "tension": -0.87
+  },
+  "colour": {
+   "low": 0.77,
+   "top": 0.09,
+   "tex": -0.58,
+   "tension": -0.72
+  },
+  "detail": {
+   "low": 0.65,
+   "top": 0.2,
+   "tex": -0.3,
+   "tension": -0.55
+  },
+  "motion": {
+   "low": 0.13,
+   "top": 0.2,
+   "tex": 0.16,
+   "tension": -0.1
+  }
+ }
+}
